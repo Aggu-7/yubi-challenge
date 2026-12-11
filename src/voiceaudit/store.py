@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import threading
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
@@ -62,11 +63,13 @@ class Store:
             Path(path).parent.mkdir(parents=True, exist_ok=True)
         self.conn = sqlite3.connect(str(path), check_same_thread=False)
         self.conn.row_factory = sqlite3.Row
+        # one connection shared by worker threads: every use goes through this lock
+        self._lock = threading.RLock()
         self.conn.executescript(SCHEMA)
 
     @contextmanager
     def _tx(self) -> Iterator[sqlite3.Connection]:
-        with self.conn:
+        with self._lock, self.conn:
             yield self.conn
 
     def save(self, report: CallReport, severities: dict[str, Severity], critical: set[str]) -> None:
@@ -114,56 +117,66 @@ class Store:
             )
 
     def load_report(self, call_id: str, policy_version: str) -> CallReport | None:
-        row = self.conn.execute("SELECT * FROM calls WHERE call_id=? AND policy_version=?",
-                                (call_id, policy_version)).fetchone()
-        if row is None:
-            return None
-        verdicts = tuple(
-            RuleVerdict(call_id=call_id, rule_id=r["rule_id"], verdict=Verdict(r["verdict"]),
-                        confidence=r["confidence"], decided_by=Layer(r["decided_by"]),
-                        evidence=tuple(Evidence(**e) for e in json.loads(r["evidence_json"])),
-                        rationale=r["rationale"], latency_ms=r["latency_ms"], tokens_used=r["tokens_used"])
-            for r in self.conn.execute(
-                "SELECT * FROM verdicts WHERE call_id=? AND policy_version=? ORDER BY rule_id",
-                (call_id, policy_version)))
-        review = tuple(
-            ReviewItem(rule_id=r["rule_id"], severity=Severity(r["severity"]), reason=r["reason"])
-            for r in self.conn.execute(
-                "SELECT * FROM review_queue WHERE call_id=? AND policy_version=? ORDER BY rule_id",
-                (call_id, policy_version)))
-        tc = row["task_completed"]
-        return CallReport(
-            call_id=call_id, policy_version=policy_version, start_layer=Layer(row["start_layer"]),
-            verdicts=verdicts, review=review,
-            flags=tuple(Flag(**f) for f in json.loads(row["flags_json"])),
-            escalations=tuple(Escalation(**e) for e in json.loads(row["escalations_json"])),
-            transcript_tokens=row["transcript_tokens"], tokens_used=row["tokens_used"],
-            latency_ms=row["latency_ms"], task_completed=None if tc is None else bool(tc),
-        )
+        with self._lock:
+            row = self.conn.execute("SELECT * FROM calls WHERE call_id=? AND policy_version=?",
+                                    (call_id, policy_version)).fetchone()
+            if row is None:
+                return None
+            verdicts = tuple(
+                RuleVerdict(call_id=call_id, rule_id=r["rule_id"], verdict=Verdict(r["verdict"]),
+                            confidence=r["confidence"], decided_by=Layer(r["decided_by"]),
+                            evidence=tuple(Evidence(**e) for e in json.loads(r["evidence_json"])),
+                            rationale=r["rationale"], latency_ms=r["latency_ms"], tokens_used=r["tokens_used"])
+                for r in self.conn.execute(
+                    "SELECT * FROM verdicts WHERE call_id=? AND policy_version=? ORDER BY rule_id",
+                    (call_id, policy_version)))
+            review = tuple(
+                ReviewItem(rule_id=r["rule_id"], severity=Severity(r["severity"]), reason=r["reason"])
+                for r in self.conn.execute(
+                    "SELECT * FROM review_queue WHERE call_id=? AND policy_version=? ORDER BY rule_id",
+                    (call_id, policy_version)))
+            tc = row["task_completed"]
+            return CallReport(
+                call_id=call_id, policy_version=policy_version, start_layer=Layer(row["start_layer"]),
+                verdicts=verdicts, review=review,
+                flags=tuple(Flag(**f) for f in json.loads(row["flags_json"])),
+                escalations=tuple(Escalation(**e) for e in json.loads(row["escalations_json"])),
+                transcript_tokens=row["transcript_tokens"], tokens_used=row["tokens_used"],
+                latency_ms=row["latency_ms"], task_completed=None if tc is None else bool(tc),
+            )
+
+    def has_call(self, call_id: str, policy_version: str) -> bool:
+        with self._lock:
+            return self.conn.execute("SELECT 1 FROM calls WHERE call_id=? AND policy_version=?",
+                                     (call_id, policy_version)).fetchone() is not None
 
     def count_calls(self, policy_version: str | None = None) -> int:
-        q, args = "SELECT COUNT(*) FROM calls", ()
-        if policy_version:
-            q, args = q + " WHERE policy_version=?", (policy_version,)
-        return self.conn.execute(q, args).fetchone()[0]
+        with self._lock:
+            q, args = "SELECT COUNT(*) FROM calls", ()
+            if policy_version:
+                q, args = q + " WHERE policy_version=?", (policy_version,)
+            return self.conn.execute(q, args).fetchone()[0]
 
     def violations_per_1k(self, policy_version: str | None = None) -> dict[str, dict[str, float]]:
         """Bot-behaviour metric (no labels needed): violations per 1,000 audited calls, by rule."""
-        n = self.count_calls(policy_version)
-        where, args = ("WHERE verdict='violated'" + (" AND policy_version=?" if policy_version else ""),
-                       (policy_version,) if policy_version else ())
-        rows = self.conn.execute(
-            f"SELECT rule_id, severity, COUNT(*) AS k FROM verdicts {where} GROUP BY rule_id, severity "
-            "ORDER BY rule_id", args).fetchall()
-        return {r["rule_id"]: {"severity": r["severity"], "count": r["k"],
-                               "per_1k": 1000 * r["k"] / n if n else 0.0} for r in rows}
+        with self._lock:
+            n = self.count_calls(policy_version)
+            where, args = ("WHERE verdict='violated'" + (" AND policy_version=?" if policy_version else ""),
+                           (policy_version,) if policy_version else ())
+            rows = self.conn.execute(
+                f"SELECT rule_id, severity, COUNT(*) AS k FROM verdicts {where} GROUP BY rule_id, severity "
+                "ORDER BY rule_id", args).fetchall()
+            return {r["rule_id"]: {"severity": r["severity"], "count": r["k"],
+                                   "per_1k": 1000 * r["k"] / n if n else 0.0} for r in rows}
 
     def review_queue(self, status: str = "open") -> list[dict]:
-        rows = self.conn.execute(
-            """SELECT * FROM review_queue WHERE status=?
-               ORDER BY CASE severity WHEN 'critical' THEN 0 WHEN 'major' THEN 1 ELSE 2 END, call_id, rule_id""",
-            (status,)).fetchall()
-        return [dict(r) for r in rows]
+        with self._lock:
+            rows = self.conn.execute(
+                """SELECT * FROM review_queue WHERE status=?
+                   ORDER BY CASE severity WHEN 'critical' THEN 0 WHEN 'major' THEN 1 ELSE 2 END, call_id, rule_id""",
+                (status,)).fetchall()
+            return [dict(r) for r in rows]
 
     def close(self) -> None:
-        self.conn.close()
+        with self._lock:
+            self.conn.close()
