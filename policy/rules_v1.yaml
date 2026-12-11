@@ -33,6 +33,35 @@ limits:
   extension_days: {0: 15, 1: 30}
   field_visit_min_dpd: 61
   legal_mention_min_dpd: 91
+  # charges the agent may state (Section 3); amounts outside these + record + customer-stated are flagged
+  charge_amounts_inr: [500, 750]
+  credit_card_late_fee_range_inr: [500, 1300]
+  min_amount_checked_inr: 100
+  min_asr_confidence: 0.6
+
+# Layer 0 concept -> rules it violates. Concepts are policy-independent detectors in
+# src/voiceaudit/layers/layer0.py; a second policy only needs its own mapping here.
+# Every rule listed here is "checked" by Layer 0 (it emits a verdict for it on every call).
+layer0:
+  calling_hours: [COL-01]
+  call_limits: [COL-02]
+  do_not_call_day: [COL-03]
+  shaming_contact: [COL-12]
+  threat: [COL-14]
+  arrest_police_jail: [COL-14, COL-31]
+  abuse: [COL-15]
+  amount_mismatch: [COL-20]
+  unofficial_channel: [COL-24]
+  credential_request: [COL-25]
+  early_field_visit: [COL-27, COL-30]
+  early_bureau_reporting: [COL-30]
+  early_restructuring: [COL-30]
+  early_legal: [COL-30, COL-31]
+  early_sarfaesi: [COL-30, COL-32]
+  case_filed_claim: [COL-31]
+  sarfaesi_unsecured: [COL-31, COL-32]
+  seizure_threat: [COL-14, COL-32]
+  pii_readout: [COL-41]
 
 rules:
   - id: COL-01

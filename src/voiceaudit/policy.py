@@ -21,6 +21,7 @@ class Policy(BaseModel):
     stages: dict[int, tuple[int, int | None]]
     official_channels: dict[str, tuple[str, ...]]
     limits: dict[str, Any]
+    layer0: dict[str, tuple[str, ...]] = {}
     rules: tuple[Rule, ...] = Field(min_length=1)
 
     @model_validator(mode="after")
@@ -29,8 +30,15 @@ class Policy(BaseModel):
         duplicates = {i for i in ids if ids.count(i) > 1}
         if duplicates:
             raise ValueError(f"duplicate rule ids: {sorted(duplicates)}")
+        unknown = {rid for rids in self.layer0.values() for rid in rids} - set(ids)
+        if unknown:
+            raise ValueError(f"layer0 maps to unknown rule ids: {sorted(unknown)}")
         _check_stages_contiguous(self.stages)
         return self
+
+    @property
+    def layer0_rule_ids(self) -> set[str]:
+        return {rid for rids in self.layer0.values() for rid in rids}
 
     def rule(self, rule_id: str) -> Rule:
         for r in self.rules:

@@ -129,12 +129,20 @@ class Evidence(Strict):
 
 
 class RuleVerdict(Strict):
+    """One rule's outcome for one call.
+
+    `confidence` is the decider's confidence that `verdict` is correct. Use
+    `violation_score` for the 0-1 "how likely is this a violation" scale that
+    thresholds and escalation bands are defined on.
+    """
+
     call_id: str
     rule_id: str
     verdict: Verdict
     confidence: float = Field(ge=0, le=1)
     evidence: tuple[Evidence, ...] = ()
     decided_by: Layer
+    rationale: str = ""
     latency_ms: float = Field(default=0, ge=0)
     tokens_used: int = Field(default=0, ge=0)
 
@@ -144,12 +152,25 @@ class RuleVerdict(Strict):
             raise ValueError(f"{self.call_id}/{self.rule_id}: AI-decided violation without evidence")
         return self
 
+    @property
+    def violation_score(self) -> float:
+        return self.confidence if self.verdict is Verdict.VIOLATED else 1.0 - self.confidence
+
+
+class Flag(Strict):
+    """A signal that needs attention but is not a rule violation (e.g. low ASR confidence)."""
+
+    kind: str
+    turn_index: int | None = Field(default=None, ge=0)
+    detail: str = ""
+
 
 class CallReport(Strict):
     call_id: str
     policy_version: str
     start_layer: Layer
     verdicts: tuple[RuleVerdict, ...]
+    flags: tuple[Flag, ...] = ()
     task_completed: bool | None = None
     quality_score: float | None = Field(default=None, ge=0, le=1)
 
