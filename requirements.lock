@@ -1,5 +1,8 @@
 annotated-types==0.7.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
 colorama==0.4.6 ; sys_platform == "win32"
+idna==3.22
 iniconfig==2.0.0
 packaging==24.2
 pluggy==1.5.0
@@ -7,4 +10,8 @@ pydantic==2.10.4
 pydantic_core==2.27.2
 pytest==8.3.4
 PyYAML==6.0.2
+regex==2026.12.10
+requests==2.34.2
+tiktoken==0.14.0
 typing_extensions==4.12.2
+urllib3==2.8.0

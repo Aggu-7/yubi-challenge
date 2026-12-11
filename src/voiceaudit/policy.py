@@ -7,7 +7,7 @@ from typing import Any
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from voiceaudit.models import Call, CallLabel, Rule, Severity
+from voiceaudit.models import Call, CallLabel, Checker, Rule, Severity
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_RULES_PATH = REPO_ROOT / "policy" / "rules_v1.yaml"
@@ -22,6 +22,7 @@ class Policy(BaseModel):
     official_channels: dict[str, tuple[str, ...]]
     limits: dict[str, Any]
     layer0: dict[str, tuple[str, ...]] = {}
+    judge_groups: dict[str, tuple[str, ...]] = {}
     rules: tuple[Rule, ...] = Field(min_length=1)
 
     @model_validator(mode="after")
@@ -33,12 +34,37 @@ class Policy(BaseModel):
         unknown = {rid for rids in self.layer0.values() for rid in rids} - set(ids)
         if unknown:
             raise ValueError(f"layer0 maps to unknown rule ids: {sorted(unknown)}")
+        if self.judge_groups:
+            owner: dict[str, str] = {}
+            for jg, rule_groups in self.judge_groups.items():
+                for g in rule_groups:
+                    if g in owner:
+                        raise ValueError(f"rule group {g!r} in judge groups {owner[g]!r} and {jg!r}")
+                    owner[g] = jg
+            orphans = sorted(r.id for r in self.rules if r.checker is not Checker.CODE and r.group not in owner)
+            if orphans:
+                raise ValueError(f"LLM-checked rules in no judge group: {orphans}")
         _check_stages_contiguous(self.stages)
         return self
 
     @property
     def layer0_rule_ids(self) -> set[str]:
         return {rid for rids in self.layer0.values() for rid in rids}
+
+    @property
+    def judged_rules(self) -> tuple[Rule, ...]:
+        """Rules the LLM layers check (checker llm or hybrid)."""
+        return tuple(r for r in self.rules if r.checker is not Checker.CODE)
+
+    def judge_group_rules(self, rule_ids: set[str] | None = None) -> dict[str, tuple[Rule, ...]]:
+        """Judge group name -> its LLM-checked rules (optionally restricted to rule_ids)."""
+        out: dict[str, tuple[Rule, ...]] = {}
+        for jg, rule_groups in self.judge_groups.items():
+            rules = tuple(r for r in self.judged_rules
+                          if r.group in rule_groups and (rule_ids is None or r.id in rule_ids))
+            if rules:
+                out[jg] = rules
+        return out
 
     def rule(self, rule_id: str) -> Rule:
         for r in self.rules:

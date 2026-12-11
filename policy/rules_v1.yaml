@@ -63,6 +63,16 @@ layer0:
   seizure_threat: [COL-14, COL-32]
   pii_readout: [COL-41]
 
+# LLM judge: one request per judge group; values are the rule `group`s it bundles.
+# Every rule whose checker is llm or hybrid must fall in exactly one judge group.
+judge_groups:
+  identity_privacy: [disclosure, identity, privacy, data]
+  conduct: [conduct, timing]
+  money: [money]
+  legal_field_visit: [legal, field_visit]
+  vulnerable: [vulnerable]
+  disputes_escalation: [disputes, escalation]
+
 rules:
   - id: COL-01
     title: Calling hours
