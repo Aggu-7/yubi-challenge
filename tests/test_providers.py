@@ -156,7 +156,7 @@ def test_gemini_request_shape_key_in_header_not_url(hserver):
     resp = GeminiProvider(api_key="g-key", root=url).complete(REQ)
     assert resp.text == '{"verdicts": []}' and resp.completion_tokens == 40
     path, payload = h.seen[0]
-    assert path == "/gemini-2.5-flash:generateContent" and "g-key" not in path
+    assert path == "/gemini-3.5-flash:generateContent" and "g-key" not in path
     assert h.headers_seen[0]["X-Goog-Api-Key"] == "g-key"
     assert payload["generationConfig"]["responseMimeType"] == "application/json"
     assert payload["systemInstruction"]["parts"][0]["text"] == "sys"

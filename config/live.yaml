@@ -20,10 +20,10 @@ layers:
   layer1: {provider: ollama, model: "llama3.1:8b"}
   layer2: {provider: groq, model: "openai/gpt-oss-20b"}
   layer3: {provider: groq, model: "openai/gpt-oss-120b"}
-  tiebreaker: {provider: gemini, model: "gemini-2.5-flash"}
+  tiebreaker: {provider: gemini, model: "gemini-3.5-flash"}
 
 rate_limits:
   # per provider+model bucket; null = unlimited
   "groq:openai/gpt-oss-20b": {rpm: 30, rpd: 1000, tpm: 8000, tpd: 200000}
   "groq:openai/gpt-oss-120b": {rpm: 30, rpd: 1000, tpm: 8000, tpd: 200000}
-  "gemini:gemini-2.5-flash": {rpm: 5, rpd: 20, tpm: 250000, tpd: null}
+  "gemini:gemini-3.5-flash": {rpm: 5, rpd: 20, tpm: 250000, tpd: null}

@@ -62,12 +62,16 @@ class Provider(ABC):
         return f"{type(self).__name__}(model={self.model!r})"
 
 
+# generic client name: some API edges (Cloudflare 1010) block the default "Python-urllib" agent
+USER_AGENT = "voiceaudit/0.1"
+
+
 def post_json(url: str, payload: dict[str, Any], headers: dict[str, str] | None = None,
               timeout_s: float = 120.0) -> tuple[dict[str, Any], float]:
     """POST JSON with the standard library; map HTTP failures to ProviderError. Returns (body, latency_ms)."""
     data = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(url, data=data, method="POST",
-                                 headers={"Content-Type": "application/json", **(headers or {})})
+                                 headers={"Content-Type": "application/json", "User-Agent": USER_AGENT, **(headers or {})})
     start = time.perf_counter()
     try:
         with urllib.request.urlopen(req, timeout=timeout_s) as resp:

@@ -10,7 +10,7 @@ import os
 from voiceaudit.providers.base import LLMRequest, LLMResponse, Provider, ProviderError, post_json
 
 API_ROOT = "https://generativelanguage.googleapis.com/v1beta/models"
-DEFAULT_MODEL = "gemini-2.5-flash"
+DEFAULT_MODEL = "gemini-3.5-flash"
 
 
 class GeminiProvider(Provider):
