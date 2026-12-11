@@ -159,7 +159,8 @@ def test_token_count_sets_minimum_start_layer(policy):
 
 
 def test_long_call_is_chunked_and_evidence_keeps_global_turns(policy):
-    filler = [("agent" if i % 2 == 0 else "customer", f"Line {i} " + "words " * 40) for i in range(30)]
+    filler = [("agent" if i % 2 == 0 else "customer", f"Line {i} " + " ".join(f"word{j}" for j in range(40)))
+              for i in range(30)]  # distinct words: the filler filter would collapse "words words ..."
     call = make_call(*filler, ("customer", "I lost my job last month."),
                      ("agent", "I understand, but the EMI still needs to be paid today."))
     routing = Routing(l1_max_tokens=100, l2_max_tokens=200, chunk_above_tokens=600, chunk_tokens=300,

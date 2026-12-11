@@ -33,6 +33,7 @@ from voiceaudit.models import (
     Verdict,
 )
 from voiceaudit.policy import Policy
+from voiceaudit.preprocess.filler import filter_call
 from voiceaudit.preprocess.format import TokenCounter, format_transcript
 from voiceaudit.providers import Provider, get_provider
 from voiceaudit.providers.ratelimit import RateLimitedProvider, RateLimiter
@@ -93,6 +94,10 @@ class Pipeline:
         started = time.perf_counter()
         cfg = self.config
         run = _Run()
+        if cfg.preprocess.filler_filter:
+            # every later step (Layer 0, judges, evidence check) sees the filtered text;
+            # turn indices are unchanged, so labels and evidence still line up
+            call = filter_call(call)
         tokens = self.counter.count(format_transcript(call))
         first = start_layer(tokens, cfg.routing)
         chunks: list[tuple[Turn, ...] | None] = (

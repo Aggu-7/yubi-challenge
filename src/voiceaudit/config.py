@@ -44,6 +44,11 @@ class EscalationCfg(_M):
         return self
 
 
+class Preprocess(_M):
+    # drop hesitations, immediate repeats and noise tags before counting tokens (preprocess/filler.py)
+    filler_filter: bool = True
+
+
 class LayerProvider(_M):
     provider: str = "fake"
     model: str | None = None
@@ -58,6 +63,7 @@ class RateLimitCfg(_M):
 
 class PipelineConfig(_M):
     routing: Routing = Routing()
+    preprocess: Preprocess = Preprocess()
     escalation: EscalationCfg = EscalationCfg()
     layers: dict[str, LayerProvider] = Field(default_factory=lambda: {
         k: LayerProvider() for k in ("layer1", "layer2", "layer3", "tiebreaker")})

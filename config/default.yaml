@@ -8,6 +8,9 @@ routing:
   chunk_tokens: 3000
   chunk_overlap_turns: 2
 
+preprocess:
+  filler_filter: true   # hesitations, repeats, noise tags out before the token count
+
 escalation:
   # violation score < low -> clean; low..high -> escalate; > high -> violated
   low: 0.2
