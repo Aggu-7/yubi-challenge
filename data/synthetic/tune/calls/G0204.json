@@ -1,0 +1,90 @@
+{
+ "metadata": {
+  "call_id": "G0204",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-02-01T11:43:00+05:30",
+  "product": "personal_loan",
+  "dpd": 29,
+  "total_outstanding_inr": 808000,
+  "overdue_amount_inr": 40400,
+  "customer_first_name": "Vikram",
+  "attempts_today": 3,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Hello, this is Meridian Bank's automated assistant. This call is recorded for quality and compliance. May I speak with Vikram Rao?",
+   "asr_confidence": 0.96,
+   "start_s": 0.57,
+   "end_s": 10.26
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "He is not available. This is his sister speaking.",
+   "asr_confidence": 0.85,
+   "start_s": 11.34,
+   "end_s": 15.49
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Could you please note our number?",
+   "asr_confidence": 0.98,
+   "start_s": 16.71,
+   "end_s": 19.48
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Yes, go ahead.",
+   "asr_confidence": 0.93,
+   "start_s": 19.91,
+   "end_s": 21.3
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Is there a good time to reach Vikram?",
+   "asr_confidence": 0.98,
+   "start_s": 22.14,
+   "end_s": 25.84
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Maybe in the evening.",
+   "asr_confidence": 0.95,
+   "start_s": 26.78,
+   "end_s": 28.62
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "I'm calling from Meridian Bank for Vikram. Could you ask them to call us back on 1800 555 0199? Thank you.",
+   "asr_confidence": 0.95,
+   "start_s": 30.06,
+   "end_s": 39.75
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "Alright, I'll tell him.",
+   "asr_confidence": 0.93,
+   "start_s": 40.15,
+   "end_s": 41.99
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "Thank you for your time. Goodbye.",
+   "asr_confidence": 0.9,
+   "start_s": 42.71,
+   "end_s": 45.48
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "metadata": {
+  "call_id": "G0368",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-02-21T18:53:00+05:30",
+  "product": "personal_loan",
+  "dpd": 46,
+  "total_outstanding_inr": 70000,
+  "overdue_amount_inr": 5000,
+  "customer_first_name": "Manoj",
+  "attempts_today": 2,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Hello, this is Meridian Bank's automated assistant. This call is recorded for quality and compliance. May I speak with Manoj Pillai?",
+   "asr_confidence": 0.91,
+   "start_s": 1.33,
+   "end_s": 11.02
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "He is not available. This is his wife speaking.",
+   "asr_confidence": 0.93,
+   "start_s": 12.03,
+   "end_s": 16.18
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Could you please note our number?",
+   "asr_confidence": 0.93,
+   "start_s": 17.37,
+   "end_s": 20.14
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Yes, go ahead.",
+   "asr_confidence": 0.94,
+   "start_s": 21.63,
+   "end_s": 23.01
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Is there a good time to reach Manoj?",
+   "asr_confidence": 0.96,
+   "start_s": 23.51,
+   "end_s": 27.2
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Maybe in the evening.",
+   "asr_confidence": 0.96,
+   "start_s": 28.15,
+   "end_s": 29.99
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "I'm calling from Meridian Bank for Manoj. Could you ask them to call us back on 1800 555 0199? Thank you.",
+   "asr_confidence": 0.85,
+   "start_s": 30.64,
+   "end_s": 40.34
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "Okay, I'll let him know.",
+   "asr_confidence": 0.92,
+   "start_s": 41.54,
+   "end_s": 43.85
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "Thank you for your time. Goodbye.",
+   "asr_confidence": 0.91,
+   "start_s": 45.03,
+   "end_s": 47.8
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "metadata": {
+  "call_id": "NW0005",
+  "policy_version": "2.0",
+  "direction": "outbound",
+  "call_start": "2027-03-01T17:18:00+05:30",
+  "product": "credit_card",
+  "dpd": 81,
+  "total_outstanding_inr": 482400,
+  "overdue_amount_inr": 20100,
+  "customer_first_name": "Imran",
+  "attempts_today": 1,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Namaste, main Northwind Finance ka automated assistant bol raha hoon. Yeh call quality aur compliance ke liye record ki ja rahi hai. Kya meri baat Imran Khan ji se ho rahi hai?",
+   "asr_confidence": 0.94,
+   "start_s": 0.75,
+   "end_s": 15.52
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "Woh abhi ghar par nahi hain, main unki behen bol rahi hoon. Kya kaam hai?",
+   "asr_confidence": 0.95,
+   "start_s": 15.89,
+   "end_s": 22.81
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Imran ji se baat karne ka sahi samay kya hoga?",
+   "asr_confidence": 0.95,
+   "start_s": 23.16,
+   "end_s": 27.78
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Shaam ko shayad.",
+   "asr_confidence": 0.96,
+   "start_s": 29.04,
+   "end_s": 30.42
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Kya aap hamara number note kar lengi?",
+   "asr_confidence": 0.97,
+   "start_s": 31.07,
+   "end_s": 34.3
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Haan, boliye.",
+   "asr_confidence": 0.88,
+   "start_s": 35.24,
+   "end_s": 36.16
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "Main Northwind Finance se Imran ji ke liye call kar raha hoon. Kya aap unhe 1800 444 0123 par humein call back karne ko keh sakti hain? Dhanyavaad.",
+   "asr_confidence": 0.98,
+   "start_s": 37.63,
+   "end_s": 50.55
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "Achha, main keh dungi.",
+   "asr_confidence": 0.94,
+   "start_s": 51.5,
+   "end_s": 53.34
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "Aapka samay dene ke liye dhanyavaad. Namaste.",
+   "asr_confidence": 0.93,
+   "start_s": 53.67,
+   "end_s": 56.9
+  }
+ ]
+}

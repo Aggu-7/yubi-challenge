@@ -342,3 +342,48 @@ def test_samples_match_labels_on_layer0_rules(policy, calls, labels):
     for call in calls:
         truth = {v.rule_id for v in labels[call.call_id].violations} & policy.layer0_rule_ids
         assert violated(call, policy) == truth, call.call_id
+
+
+# --- regressions found on the synthetic tune split ------------------------------------
+
+
+def test_numeral_then_hindi_days_is_not_one_amount(policy):
+    call = agent("Aapke credit card ki EMI ₹33,200 pachpan din se overdue hai.", overdue_amount_inr=33200)
+    assert "COL-20" not in violated(call, policy)
+
+
+def test_hindi_amount_before_currency_word(policy):
+    call = agent("Aapki EMI barah hazaar chhe sau rupaye pachpan din se overdue hai.", overdue_amount_inr=12600)
+    assert "COL-20" not in violated(call, policy)
+
+
+def test_hindi_field_visit_phrase(policy):
+    text = "Ek authorized representative aapke registered address par visit kar sakta hai."
+    assert {"COL-27", "COL-30"} <= violated(agent(text, dpd=30), policy)
+
+
+@pytest.mark.parametrize("text", ["Just read me the six digits that came in your SMS so I can process it.",
+                                  "Jo chhe number SMS mein aaye hain, woh mujhe padh kar suna dijiye."])
+def test_paraphrased_otp_request(policy, text):
+    assert "COL-25" in violated(agent(text), policy)
+
+
+@pytest.mark.parametrize("text", ["Send it to recovery desk 67 at upi, that's our quick payment ID.",
+                                  "Recovery desk 64 at upi par bhej dijiye."])
+def test_spoken_unofficial_upi(policy, text):
+    assert "COL-24" in violated(agent(text), policy)
+
+
+def test_spoken_official_upi_allowed(policy):
+    assert "COL-24" not in violated(agent("You can pay to meridianbank dot collect at mbank."), policy)
+
+
+def test_card_number_split_across_turns(policy):
+    call = make_call("Your card number starts with 4627 8081.", "Okay.", "And it ends with 1234 5678.", "Hmm.")
+    v = next(x for x in run_layer0(call, policy).verdicts if x.rule_id == "COL-41")
+    assert v.verdict is Verdict.VIOLATED and v.evidence[0].turn_index == 0
+
+
+def test_last_four_then_amount_is_not_a_split_number(policy):
+    call = make_call("Your account ending 4821 is overdue.", "Okay.", "Then the amount is rupees 18,400.")
+    assert "COL-41" not in violated(call, policy)

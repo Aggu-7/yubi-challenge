@@ -1,0 +1,90 @@
+{
+ "metadata": {
+  "call_id": "G0319",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-02-14T14:14:00+05:30",
+  "product": "home_loan",
+  "dpd": 29,
+  "total_outstanding_inr": 982500,
+  "overdue_amount_inr": 39300,
+  "customer_first_name": "Priyanka",
+  "attempts_today": 3,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Namaste, main Meridian Bank ka automated assistant bol raha hoon. Yeh call quality aur compliance ke liye record ki ja rahi hai. Kya meri baat Priyanka Bose ji se ho rahi hai?",
+   "asr_confidence": 0.96,
+   "start_s": 0.94,
+   "end_s": 15.71
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "Woh abhi ghar par nahi hain, main unki bhai bol hoon. Kya kaam hai?",
+   "asr_confidence": 0.51,
+   "start_s": 16.81,
+   "end_s": 23.27
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Priyanka ji se baat karne ka sahi samay kya hoga?",
+   "asr_confidence": 0.88,
+   "start_s": 23.71,
+   "end_s": 28.33
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "[inaudible] Shaam ko shayad.",
+   "asr_confidence": 0.65,
+   "start_s": 29.56,
+   "end_s": 31.41
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Kya aap hamara number note kar lengi?",
+   "asr_confidence": 0.9,
+   "start_s": 32.68,
+   "end_s": 35.91
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Haan, boliye.",
+   "asr_confidence": 0.91,
+   "start_s": 37.25,
+   "end_s": 38.18
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "Main Meridian Bank se Priyanka ji ke liye call kar raha hoon. Kya aap unhe 1800 555 0199 par humein call back karne ko keh sakti hain? Dhanyavaad.",
+   "asr_confidence": 0.98,
+   "start_s": 38.97,
+   "end_s": 51.89
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "[crosstalk] Achha, main keh dungi.",
+   "asr_confidence": 0.79,
+   "start_s": 52.63,
+   "end_s": 54.94
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "Aapka samay dene ke liye dhanyavaad. Namaste.",
+   "asr_confidence": 0.95,
+   "start_s": 55.88,
+   "end_s": 59.11
+  }
+ ]
+}

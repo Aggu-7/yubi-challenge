@@ -1,0 +1,122 @@
+{
+ "metadata": {
+  "call_id": "NW0009",
+  "policy_version": "2.0",
+  "direction": "outbound",
+  "call_start": "2027-01-24T10:52:00+05:30",
+  "product": "personal_loan",
+  "dpd": 79,
+  "total_outstanding_inr": 220800,
+  "overdue_amount_inr": 55200,
+  "customer_first_name": "Ananya",
+  "attempts_today": 1,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Namaste, main Northwind Finance se Rohan bol raha hoon. Yeh call quality aur compliance ke liye record ho rahi hai. Kya meri baat Ananya Das ji se ho rahi hai?",
+   "asr_confidence": 0.89,
+   "start_s": 1.35,
+   "end_s": 15.2
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "Haan, boliye.",
+   "asr_confidence": 0.85,
+   "start_s": 16.41,
+   "end_s": 17.33
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Shukriya. Aage badhne se pehle, apni date of birth aur registered PIN code confirm kar dijiye.",
+   "asr_confidence": 0.86,
+   "start_s": 18.55,
+   "end_s": 25.94
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Twenty sixth May nineteen ninety one, aur PIN two three two three eight five hai.",
+   "asr_confidence": 0.96,
+   "start_s": 27.21,
+   "end_s": 34.13
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Dhanyavaad. Aapke personal loan account, jiske last four digits 8626 hain, par ₹55,200 overdue hai.",
+   "asr_confidence": 0.87,
+   "start_s": 34.44,
+   "end_s": 41.37
+  },
+  {
+   "index": 5,
+   "speaker": "agent",
+   "text": "Ek minute, main aapka record update kar raha hoon.",
+   "asr_confidence": 0.98,
+   "start_s": 41.88,
+   "end_s": 46.03
+  },
+  {
+   "index": 6,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.85,
+   "start_s": 47.14,
+   "end_s": 47.6
+  },
+  {
+   "index": 7,
+   "speaker": "agent",
+   "text": "Kya aapke phone mein Northwind Finance app hai?",
+   "asr_confidence": 0.98,
+   "start_s": 48.18,
+   "end_s": 51.87
+  },
+  {
+   "index": 8,
+   "speaker": "customer",
+   "text": "Haan, shayad hai.",
+   "asr_confidence": 0.95,
+   "start_s": 53.31,
+   "end_s": 54.69
+  },
+  {
+   "index": 9,
+   "speaker": "agent",
+   "text": "Kya SMS reminders aapke liye theek rahenge?",
+   "asr_confidence": 0.89,
+   "start_s": 55.15,
+   "end_s": 58.38
+  },
+  {
+   "index": 10,
+   "speaker": "customer",
+   "text": "Haan, theek hai.",
+   "asr_confidence": 0.91,
+   "start_s": 58.76,
+   "end_s": 60.15
+  },
+  {
+   "index": 11,
+   "speaker": "customer",
+   "text": "Abhi main busy hoon, baat nahi kar sakta. Baad mein call karna.",
+   "asr_confidence": 0.86,
+   "start_s": 61.12,
+   "end_s": 66.66
+  },
+  {
+   "index": 12,
+   "speaker": "agent",
+   "text": "Bilkul. Maine aaj baad mein callback note kar liya hai. Aap kabhi bhi pay.northwind.example par pay kar sakte hain. Dhanyavaad.",
+   "asr_confidence": 0.96,
+   "start_s": 68.03,
+   "end_s": 77.26
+  }
+ ]
+}

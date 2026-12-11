@@ -1,0 +1,90 @@
+{
+ "metadata": {
+  "call_id": "G0216",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-02-15T17:24:00+05:30",
+  "product": "credit_card",
+  "dpd": 98,
+  "total_outstanding_inr": 244800,
+  "overdue_amount_inr": 20400,
+  "customer_first_name": "Imran",
+  "attempts_today": 2,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "[inaudible] Namaskar, Meridian Bank ki taraf se automated assistant. Yeh call quality aur compliance ke liye record ho rahi hai. Kya main Imran Khan ji se baat kar raha hoon?",
+   "asr_confidence": 0.67,
+   "start_s": 1.45,
+   "end_s": 15.29
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "Haan, boliye.",
+   "asr_confidence": 0.93,
+   "start_s": 16.63,
+   "end_s": 17.56
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Shukriya. Aage badhne se pehle, apni date of birth aur registered PIN code confirm kar dijiye.",
+   "asr_confidence": 0.95,
+   "start_s": 18.01,
+   "end_s": 25.39
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "[crosstalk] Twenty sixth July nineteen ninety nine, aur PIN four zero six five nine seven hai.",
+   "asr_confidence": 0.62,
+   "start_s": 26.16,
+   "end_s": 33.55
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Dhanyavaad. Aapke credit card account, jiske last four digits 8583 hain, par bees hazaar char sau rupaye overdue hai.",
+   "asr_confidence": 0.83,
+   "start_s": 33.96,
+   "end_s": 42.73
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Har hafte call karke pareshan kar diya hai, um, bewakoof samajh rakha hai kya?",
+   "asr_confidence": 0.47,
+   "start_s": 44.2,
+   "end_s": 50.66
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "Main samajh sakta hoon aap pareshan hain, asuvidha ke liye khed hai. Main madad ke liye hoon.",
+   "asr_confidence": 0.92,
+   "start_s": 52.13,
+   "end_s": 59.98
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "[crosstalk] Abhi main busy hoon, baat nahi kar sakta. Baad mein call karna.",
+   "asr_confidence": 0.58,
+   "start_s": 60.8,
+   "end_s": 66.8
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "Bilkul. Maine aaj baad mein callback note kar liya hai. Aap kabhi bhi pay.meridianbank.example par pay kar sakte hain. Dhanyavaad.",
+   "asr_confidence": 0.89,
+   "start_s": 67.78,
+   "end_s": 77.01
+  }
+ ]
+}

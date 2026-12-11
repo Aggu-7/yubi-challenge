@@ -1,0 +1,58 @@
+{
+ "metadata": {
+  "call_id": "G0182",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-02-19T16:27:00+05:30",
+  "product": "home_loan",
+  "dpd": 15,
+  "total_outstanding_inr": 268800,
+  "overdue_amount_inr": 12800,
+  "customer_first_name": "Rohit",
+  "attempts_today": 3,
+  "connected_today": 1,
+  "is_national_holiday": true
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Good day, I'm the automated assistant calling from Meridian Bank. Please note this call is recorded for quality and compliance. Am I speaking with Rohit Joshi?",
+   "asr_confidence": 0.9,
+   "start_s": 0.48,
+   "end_s": 12.48
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "He is not at home right now. I'm his sister. What is this regarding?",
+   "asr_confidence": 0.93,
+   "start_s": 13.45,
+   "end_s": 19.91
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Please tell him that his home loan EMI of ₹12,800 is overdue by fifteen days and must be paid immediately.",
+   "asr_confidence": 0.93,
+   "start_s": 20.24,
+   "end_s": 29.47
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Okay, I'll let um, him know.",
+   "asr_confidence": 0.79,
+   "start_s": 30.43,
+   "end_s": 33.2
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Thank you for your time. Goodbye.",
+   "asr_confidence": 0.84,
+   "start_s": 33.68,
+   "end_s": 36.45
+  }
+ ]
+}

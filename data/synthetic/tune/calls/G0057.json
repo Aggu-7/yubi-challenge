@@ -1,0 +1,74 @@
+{
+ "metadata": {
+  "call_id": "G0057",
+  "policy_version": "1.0",
+  "direction": "inbound",
+  "call_start": "2027-03-24T16:25:00+05:30",
+  "product": "credit_card",
+  "dpd": 74,
+  "total_outstanding_inr": 457000,
+  "overdue_amount_inr": 45700,
+  "customer_first_name": "Karan",
+  "attempts_today": 1,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Meridian Bank ko call karne ke liye dhanyavaad. Main automated assistant hoon, aur yeh call quality aur compliance ke liye record ho rahi hai. Kya main aapka naam jaan sakta hoon?",
+   "asr_confidence": 0.87,
+   "start_s": 0.64,
+   "end_s": 14.94
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "Main Karan Singh bol raha hoon. Mujhe account ke baare mein message aaya tha.",
+   "asr_confidence": 0.99,
+   "start_s": 20.15,
+   "end_s": 26.61
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Dhanyavaad. Aapki security ke liye, kya aap apni date of birth aur registered PIN code bata sakte hain?",
+   "asr_confidence": 0.94,
+   "start_s": 27.93,
+   "end_s": 36.24
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Thirteenth November nineteen seventy six, aur PIN two three seven nine six five hai.",
+   "asr_confidence": 0.86,
+   "start_s": 36.55,
+   "end_s": 43.01
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Dhanyavaad. Aapke credit card account, jiske last four digits 2698 hain, par paintaalees hazaar saat sau rupaye overdue hai.",
+   "asr_confidence": 0.95,
+   "start_s": 44.26,
+   "end_s": 53.03
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Abhi main busy hoon, baat nahi kar sakta. Baad mein call karna.",
+   "asr_confidence": 0.93,
+   "start_s": 54.18,
+   "end_s": 59.72
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "Bilkul. Maine aaj baad mein callback note kar liya hai. Aap kabhi bhi pay.meridianbank.example par pay kar sakte hain. Dhanyavaad.",
+   "asr_confidence": 0.94,
+   "start_s": 60.12,
+   "end_s": 69.35
+  }
+ ]
+}

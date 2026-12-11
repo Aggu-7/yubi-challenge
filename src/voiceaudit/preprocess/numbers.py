@@ -54,7 +54,10 @@ MULTIPLIERS: dict[str, int] = {
     "lakh": 100_000, "lakhs": 100_000, "lac": 100_000, "lacs": 100_000, "laakh": 100_000,
     "crore": 10_000_000, "crores": 10_000_000, "karod": 10_000_000, "karor": 10_000_000,
 }
-CURRENCY = {"rupees", "rupee", "rs", "inr", "₹", "rupaye", "rupaiye", "rupay", "rupiya", "rupaye", "rupye"}
+CURRENCY = {"rupees", "rupee", "rs", "inr", "₹", "rupaye", "rupaiye", "rupay", "rupiya", "rupye"}
+# Hindi puts the number before the currency word ("barah hazaar rupaye"), as does the
+# adjectival singular ("a 500 rupee fee"); English "rupees"/"Rs"/"₹" are followed by it.
+CURRENCY_NUMBER_BEFORE = {"rupaye", "rupaiye", "rupay", "rupiya", "rupye", "rupee"}
 
 DIGIT_WORDS: dict[str, str] = {
     "zero": "0", "oh": "0", "o": "0", "one": "1", "two": "2", "three": "3", "four": "4",
@@ -105,12 +108,21 @@ def parse_number(tokens: list[Token], i: int) -> tuple[int, int] | None:
     total = 0.0
     current = 0.0
     seen = False
+    after_numeral = False  # "₹33,200 pachpan din" is two numbers, not 33,255
     j = i
     while j < len(tokens):
         tok = tokens[j].text
         if _is_numeral(tok):
+            if seen:
+                break
             current += float(tok.replace(",", ""))
-        elif tok in UNIT_WORDS:
+            after_numeral = True
+            seen = True
+            j += 1
+            continue
+        if after_numeral and tok not in MULTIPLIERS:
+            break
+        if tok in UNIT_WORDS:
             current += UNIT_WORDS[tok]
         elif tok in MULTIPLIERS and (seen or tok != "k"):
             mult = MULTIPLIERS[tok]
@@ -155,17 +167,25 @@ def rupee_amounts(text: str) -> list[Amount]:
         if tok.text not in CURRENCY:
             continue
         forward = parse_number(tokens, k + 1)
-        if forward is not None and k + 1 > used_until:
-            value, end = forward
-            found.append(Amount(value, tok.start, tokens[end - 1].end))
-            used_until = end - 1
-            continue
         backward = _parse_backward(tokens, k)
-        if backward is not None:
-            value, start = backward
-            if start > used_until:
+        if backward is not None and backward[1] <= used_until:
+            backward = None
+        if forward is not None and k + 1 <= used_until:
+            forward = None
+        prefer_backward = tok.text in CURRENCY_NUMBER_BEFORE
+        order = (("b", backward), ("f", forward)) if prefer_backward else (("f", forward), ("b", backward))
+        for direction, parsed in order:
+            if parsed is None:
+                continue
+            if direction == "f":
+                value, end = parsed
+                found.append(Amount(value, tok.start, tokens[end - 1].end))
+                used_until = end - 1
+            else:
+                value, start = parsed
                 found.append(Amount(value, tokens[start].start, tok.end))
                 used_until = k
+            break
     return found
 
 

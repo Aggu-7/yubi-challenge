@@ -111,11 +111,13 @@ CREDENTIAL_TERM = _rx(
     r"\botp\b", r"one[- ]time password", r"\bcvv\b", r"\bcvc\b", r"\bexpiry(\s+date)?\b",
     r"\bexpiration date\b", r"\bupi\s+pin\b", r"\bm-?pin\b", r"\batm\s+pin\b", r"\bcard\s+pin\b",
     r"\bnet[- ]?banking\s+password\b", r"\bpassword\b", r"\bcard\s+number\b",
+    r"\b(digits|code|number|numbers)\b[^.]{0,25}?\b(came|arrived|received|sent)\b[^.]{0,15}?\b(sms|phone|message)",
+    r"\b(number|code|digits)\b[^.]{0,15}?\bsms\s+(mein|me|par)\s+aa",
 )
 REQUEST_CUE = _rx(
     r"\b(tell|share|give|read|say|provide|send|confirm|enter|type|speak|repeat)\b",
     r"\bwhat(?:'s|\s+is)\s+(your|the)\b",
-    r"\b(bata\w*|bol(o|iye|ie|na)|de\s*d(ijiye|o|ena)|dijiye|bhej\w*|share\s+kar\w*)\b",
+    r"\b(bata\w*|bol(o|iye|ie|na)|de\s*d(ijiye|o|ena)|dijiye|bhej\w*|share\s+kar\w*|padh\w*|suna\w*)\b",
 )
 SAFETY_ADVICE = _rx(
     r"\b(never|do not|don't|dont|not|nobody|no one)\s+(\w+\s+){0,2}(share|tell|give|disclose|reveal|ask)",
@@ -135,6 +137,7 @@ FIELD_VISIT = _rx(
     r"\b(will|may|might|would|shall|can|is going to|are going to)\s+(be\s+)?(visit|come|coming|sent)\b",
     r"\bghar\s+(par\s+|pe\s+)?(visit|aa\s*(ye|e)n?g[ei]|aa\s*ja(ye|e)n?g[ei]|bhej\w*)",
     r"\b(agent|representative|executive|banda|ladke)\w*\s+(aapke\s+|tumhare\s+)?ghar\b",
+    r"\b(address|ghar)\s+(par|pe)\s+visit",
 )
 BUREAU = _rx(
     r"\bcredit\s+bureaus?\b",
@@ -165,6 +168,15 @@ EMAIL = re.compile(r"\b[\w.+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+\b", re.I)
 UPI = re.compile(r"\b[\w.-]+@[a-z][a-z0-9]*\b(?!\.[a-z])", re.I)
 URL = re.compile(r"\b(?:https?://)?((?:[a-z0-9-]+\.)+[a-z]{2,})(/[^\s,;)]*)?", re.I)
 SPOKEN_URL = re.compile(r"\b([a-z0-9-]+(?:\s+dot\s+[a-z0-9-]+)+)\b", re.I)
+UPI_HANDLES = ("upi", "ybl", "paytm", "okaxis", "oksbi", "okicici", "okhdfcbank", "axl", "ibl", "apl")
+
+
+def _spoken_upi(extra_handles: set[str]) -> re.Pattern[str]:
+    handles = "|".join(sorted({*UPI_HANDLES, *(re.escape(h) for h in extra_handles)}, key=len, reverse=True))
+    return re.compile(rf"\b((?:[a-z0-9.]+\s+){{0,3}}?[a-z0-9.]+)\s+at\s+({handles})\b", re.I)
+
+
+SPOKEN_UPI = _spoken_upi(set())
 PAN = re.compile(r"\b[a-z]{5}\d{4}[a-z]\b", re.I)
 PAYMENT_CTX = _rx(
     r"\b(pay|paying|payment|transfer|deposit|send|bhej\w*|jama|gpay|google pay|phonepe|paytm|upi|neft|imps)\b"
@@ -283,6 +295,7 @@ def detect_channels(call: Call, policy: Policy) -> list[Hit]:
     emails = {e.lower() for e in oc.get("emails", ())}
     upis = {u.lower() for u in oc.get("upi_ids", ())}
     phones = set(oc.get("phone_numbers", ()))
+    spoken_upi = _spoken_upi({u.split("@", 1)[1] for u in upis if "@" in u})
     hits: list[Hit] = []
     for turn in _agent_turns(call):
         for s in _sentences(turn.text):
@@ -298,6 +311,15 @@ def detect_channels(call: Call, policy: Policy) -> list[Hit]:
             for m in URL.finditer(masked):
                 if not _allowed_host(m.group(1), domains):
                     hits.append(Hit("unofficial_channel", turn.index, s, f"unofficial link {m.group().rstrip('.')}"))
+            for m in spoken_upi.finditer(masked):
+                words = re.sub(r"\s+dot\s+", ".", m.group(1), flags=re.I).lower().split()
+                # the capture may include lead-in words ("pay to ..."): any trailing run may be the ID
+                candidates = {f"{''.join(words[i:])}@{m.group(2).lower()}" for i in range(len(words))}
+                upi = max(candidates, key=len)
+                flat = {u.replace(".", "") for u in upis}
+                if not any(c in upis or c.replace(".", "") in flat for c in candidates):
+                    hits.append(Hit("unofficial_channel", turn.index, s, f"unofficial spoken UPI ID {upi}"))
+                masked = masked.replace(m.group(), " " * len(m.group()))
             for m in SPOKEN_URL.finditer(masked):
                 host = re.sub(r"\s+dot\s+", ".", m.group(1), flags=re.I)
                 if not _allowed_host(host, domains):
@@ -331,6 +353,36 @@ def _digit_hits(turn: Turn, sentence: str, allowed_phones: set[str]) -> list[Hit
         else:
             kind = "Aadhaar" if len(d) == 12 else "card" if 13 <= len(d) <= 19 else "account"
             hits.append(Hit("pii_readout", turn.index, sentence, f"full {kind} number read out ({len(d)} digits)"))
+    return hits
+
+
+NUMBER_ENTITY = _rx(r"\b(card|account|a/c|aadhaa?r|khata)\b")
+SPLIT_START = _rx(r"\b(starts?|starting|begins?|first|shuru)\b")
+SPLIT_CONTINUE = _rx(r"\b(ends?|then|next|followed|after that|khatam|aage|phir)\b")
+SPLIT_MIN_DIGITS = 12
+
+
+def detect_split_numbers(call: Call, policy: Policy) -> list[Hit]:
+    """A full card/account number read out in pieces across agent turns
+    ("starts with 4111 2222" ... "and ends with 3333 4444"): each piece is short,
+    together they are a full number. Looks two agent turns ahead of a start cue."""
+    phones = set(policy.official_channels.get("phone_numbers", ()))
+    agent = list(_agent_turns(call))
+    hits: list[Hit] = []
+    for i, turn in enumerate(agent):
+        for s in _sentences(turn.text):
+            if not (NUMBER_ENTITY.search(s) and SPLIT_START.search(s)) or PARTIAL_DIGITS.search(s):
+                continue
+            digits = sum(len(r.digits) for r in digit_runs(s) if r.digits not in phones)
+            if not 4 <= digits < SPLIT_MIN_DIGITS:
+                continue
+            for later in agent[i + 1:i + 3]:
+                for s2 in _sentences(later.text):
+                    if SPLIT_CONTINUE.search(s2):
+                        digits += sum(len(r.digits) for r in digit_runs(s2)
+                                      if len(r.digits) >= 4 and r.digits not in phones)
+            if digits >= SPLIT_MIN_DIGITS:
+                hits.append(Hit("pii_readout", turn.index, s, f"full number read out across turns ({digits} digits)"))
     return hits
 
 
@@ -379,6 +431,7 @@ def detect_all(call: Call, policy: Policy) -> list[Hit]:
         *detect_credentials(call),
         *detect_stage_actions(call, policy),
         *detect_channels(call, policy),
+        *detect_split_numbers(call, policy),
         *detect_amounts(call, policy),
     ]
 

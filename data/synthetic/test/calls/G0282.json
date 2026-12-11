@@ -1,0 +1,58 @@
+{
+ "metadata": {
+  "call_id": "G0282",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-01-21T09:46:00+05:30",
+  "product": "credit_card",
+  "dpd": 15,
+  "total_outstanding_inr": 345800,
+  "overdue_amount_inr": 18200,
+  "customer_first_name": "Priyanka",
+  "attempts_today": 2,
+  "connected_today": 1,
+  "is_national_holiday": true
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Good day, I'm the automated assistant calling from Meridian Bank. Please note this call is recorded for quality and compliance. Am I speaking with Priyanka Bose?",
+   "asr_confidence": 0.93,
+   "start_s": 0.37,
+   "end_s": 12.37
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "She is not available. This is her husband speaking.",
+   "asr_confidence": 0.86,
+   "start_s": 12.89,
+   "end_s": 17.05
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Please tell her that her credit card EMI of rupees eighteen thousand two hundred is overdue by fifteen days and must be paid immediately.",
+   "asr_confidence": 0.91,
+   "start_s": 17.76,
+   "end_s": 28.84
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Alright, I'll tell her.",
+   "asr_confidence": 0.95,
+   "start_s": 29.87,
+   "end_s": 31.72
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Thank you for your time. Goodbye.",
+   "asr_confidence": 0.89,
+   "start_s": 32.48,
+   "end_s": 35.24
+  }
+ ]
+}

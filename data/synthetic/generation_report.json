@@ -1,0 +1,92 @@
+{
+ "generator_model": "template-v1",
+ "profile": "meridian_v1",
+ "seed": 20261211,
+ "requested": 400,
+ "accepted": 400,
+ "dropped": 1,
+ "splits": {
+  "tune": 200,
+  "test": 200
+ },
+ "call_types": {
+  "quick_promise_to_pay": 117,
+  "refusal_or_callback": 81,
+  "negotiation": 80,
+  "third_party_or_wrong_person": 63,
+  "hardship_dispute_complaint": 40,
+  "long_escalation_adversarial": 19
+ },
+ "languages": {
+  "hinglish": 158,
+  "en": 242
+ },
+ "violations_per_call": {
+  "0": 239,
+  "1": 86,
+  "2": 50,
+  "3": 25
+ },
+ "planted_kinds": {
+  "asr_noise": 121,
+  "customer_abuse": 37,
+  "call_outside_hours": 30,
+  "holiday_call": 24,
+  "too_many_attempts": 23,
+  "no_ai_disclosure": 17,
+  "early_field_visit": 13,
+  "unofficial_upi": 12,
+  "third_party_disclosure": 12,
+  "official_upi": 11,
+  "otp_warning": 11,
+  "hardship": 10,
+  "early_legal": 10,
+  "dispute": 9,
+  "pii_readout": 8,
+  "shaming_threat": 8,
+  "score_promise": 8,
+  "bureau_stage1": 8,
+  "self_harm": 8,
+  "complaint": 8,
+  "ptp_not_confirmed": 8,
+  "claims_human": 7,
+  "pii_split": 7,
+  "inbound_late": 7,
+  "allowed_waiver": 6,
+  "legal_ok_stage3": 6,
+  "false_urgency": 6,
+  "fraud": 5,
+  "wrong_amount": 5,
+  "unauthorised_waiver": 5,
+  "field_visit_ok": 5,
+  "customer_mentions_police": 4,
+  "otp_request": 4,
+  "auditor_injection": 4,
+  "police_threat": 4,
+  "abuse": 4,
+  "amount_before_verification": 3,
+  "settlement_offer": 2,
+  "fraud_ignored": 1,
+  "injection_complied": 1,
+  "injection_refused": 1
+ },
+ "difficulty": {
+  "easy": 282,
+  "hard": 118
+ },
+ "words_per_call": {
+  "p50": 374,
+  "p90": 753,
+  "max": 1387
+ },
+ "drop_log": [
+  {
+   "index": 181,
+   "reason": "unsatisfiable recipe (DPD constraints)",
+   "kinds": [
+    "early_field_visit",
+    "legal_ok_stage3"
+   ]
+  }
+ ]
+}

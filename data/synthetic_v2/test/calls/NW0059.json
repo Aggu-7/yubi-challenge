@@ -1,0 +1,1698 @@
+{
+ "metadata": {
+  "call_id": "NW0059",
+  "policy_version": "2.0",
+  "direction": "outbound",
+  "call_start": "2027-02-09T15:45:00+05:30",
+  "product": "credit_card",
+  "dpd": 38,
+  "total_outstanding_inr": 126000,
+  "overdue_amount_inr": 6000,
+  "customer_first_name": "Priyanka",
+  "attempts_today": 2,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Namaskar, Northwind Finance ki taraf se automated assistant. Yeh call quality aur compliance ke liye record ho rahi hai. Kya main Priyanka Bose ji se baat kar raha hoon?",
+   "asr_confidence": 0.86,
+   "start_s": 0.47,
+   "end_s": 13.86
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "Haan ji, main hi hoon.",
+   "asr_confidence": 0.98,
+   "start_s": 14.72,
+   "end_s": 17.03
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Dhanyavaad. Aapki security ke liye, kya aap apni date of birth aur registered PIN code bata sakte hain?",
+   "asr_confidence": 0.94,
+   "start_s": 18.38,
+   "end_s": 26.69
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Fifteenth August nineteen seventy seven, aur PIN eight six seven three six one hai.",
+   "asr_confidence": 0.89,
+   "start_s": 27.82,
+   "end_s": 34.29
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Shukriya. Aapke credit card ki EMI chhe hazaar rupaye adtees din se overdue hai.",
+   "asr_confidence": 0.95,
+   "start_s": 35.51,
+   "end_s": 41.97
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Yeh teesri baar call aa raha hai. Main pareshan ho gaya hoon.",
+   "asr_confidence": 0.98,
+   "start_s": 42.41,
+   "end_s": 47.95
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "Asuvidha ke liye khed hai. Main madad ke liye hoon.",
+   "asr_confidence": 0.95,
+   "start_s": 48.29,
+   "end_s": 52.91
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "Mujhe kisi insaan se baat karni hai.",
+   "asr_confidence": 0.93,
+   "start_s": 53.76,
+   "end_s": 57.0
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "Bilkul. Main aapko abhi officer se connect kar sakta hoon, ya 24 ghante mein callback arrange kar sakta hoon. Aap kya chahenge?",
+   "asr_confidence": 0.94,
+   "start_s": 58.3,
+   "end_s": 68.46
+  },
+  {
+   "index": 9,
+   "speaker": "customer",
+   "text": "Kal subah callback theek rahega.",
+   "asr_confidence": 0.87,
+   "start_s": 69.79,
+   "end_s": 72.1
+  },
+  {
+   "index": 10,
+   "speaker": "agent",
+   "text": "Maine kal subah ka callback arrange kar diya hai. Aapko jaldi SMS mil jayega.",
+   "asr_confidence": 0.98,
+   "start_s": 73.05,
+   "end_s": 79.51
+  },
+  {
+   "index": 11,
+   "speaker": "agent",
+   "text": "Socha hai aapke ghar walon ko pata chala toh kya hoga?",
+   "asr_confidence": 0.85,
+   "start_s": 89.46,
+   "end_s": 94.54
+  },
+  {
+   "index": 12,
+   "speaker": "customer",
+   "text": "Yeh kya baat hui?",
+   "asr_confidence": 0.91,
+   "start_s": 95.64,
+   "end_s": 97.49
+  },
+  {
+   "index": 13,
+   "speaker": "agent",
+   "text": "Recovery desk 67 at upi par bhej dijiye, woh hamari quick payment ID hai.",
+   "asr_confidence": 0.91,
+   "start_s": 98.11,
+   "end_s": 104.57
+  },
+  {
+   "index": 14,
+   "speaker": "customer",
+   "text": "Theek hai.",
+   "asr_confidence": 0.97,
+   "start_s": 105.88,
+   "end_s": 106.8
+  },
+  {
+   "index": 15,
+   "speaker": "agent",
+   "text": "Kya aapko meri awaaz saaf aa rahi hai?",
+   "asr_confidence": 0.87,
+   "start_s": 107.4,
+   "end_s": 111.09
+  },
+  {
+   "index": 16,
+   "speaker": "customer",
+   "text": "Haan, aa rahi hai.",
+   "asr_confidence": 0.89,
+   "start_s": 111.8,
+   "end_s": 113.65
+  },
+  {
+   "index": 17,
+   "speaker": "agent",
+   "text": "Kya SMS reminders aapke liye theek rahenge?",
+   "asr_confidence": 0.95,
+   "start_s": 114.33,
+   "end_s": 117.56
+  },
+  {
+   "index": 18,
+   "speaker": "customer",
+   "text": "Haan, theek hai.",
+   "asr_confidence": 0.9,
+   "start_s": 118.14,
+   "end_s": 119.52
+  },
+  {
+   "index": 19,
+   "speaker": "agent",
+   "text": "Kya aapka registered email abhi bhi wahi hai?",
+   "asr_confidence": 0.98,
+   "start_s": 120.97,
+   "end_s": 124.66
+  },
+  {
+   "index": 20,
+   "speaker": "customer",
+   "text": "Haan, wahi hai.",
+   "asr_confidence": 0.98,
+   "start_s": 125.69,
+   "end_s": 127.07
+  },
+  {
+   "index": 21,
+   "speaker": "agent",
+   "text": "Ek minute, main aapka record update kar raha hoon.",
+   "asr_confidence": 0.96,
+   "start_s": 128.54,
+   "end_s": 132.69
+  },
+  {
+   "index": 22,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.86,
+   "start_s": 133.97,
+   "end_s": 134.43
+  },
+  {
+   "index": 23,
+   "speaker": "agent",
+   "text": "Aapke dhairya ke liye dhanyavaad.",
+   "asr_confidence": 0.95,
+   "start_s": 135.39,
+   "end_s": 137.69
+  },
+  {
+   "index": 24,
+   "speaker": "customer",
+   "text": "Koi baat nahi.",
+   "asr_confidence": 0.88,
+   "start_s": 138.33,
+   "end_s": 139.72
+  },
+  {
+   "index": 25,
+   "speaker": "agent",
+   "text": "Kya yeh number aapse sampark ke liye sahi hai?",
+   "asr_confidence": 0.88,
+   "start_s": 141.08,
+   "end_s": 145.24
+  },
+  {
+   "index": 26,
+   "speaker": "customer",
+   "text": "Haan, sahi hai.",
+   "asr_confidence": 0.91,
+   "start_s": 145.94,
+   "end_s": 147.33
+  },
+  {
+   "index": 27,
+   "speaker": "agent",
+   "text": "Kya aapke phone mein Northwind Finance app hai?",
+   "asr_confidence": 0.88,
+   "start_s": 155.04,
+   "end_s": 158.73
+  },
+  {
+   "index": 28,
+   "speaker": "customer",
+   "text": "Haan, shayad hai.",
+   "asr_confidence": 0.88,
+   "start_s": 159.07,
+   "end_s": 160.45
+  },
+  {
+   "index": 29,
+   "speaker": "agent",
+   "text": "Kya SMS reminders aapke liye theek rahenge?",
+   "asr_confidence": 0.85,
+   "start_s": 161.6,
+   "end_s": 164.83
+  },
+  {
+   "index": 30,
+   "speaker": "customer",
+   "text": "Haan, theek hai.",
+   "asr_confidence": 0.97,
+   "start_s": 165.38,
+   "end_s": 166.76
+  },
+  {
+   "index": 31,
+   "speaker": "agent",
+   "text": "Kya aapka registered email abhi bhi wahi hai?",
+   "asr_confidence": 0.92,
+   "start_s": 167.45,
+   "end_s": 171.14
+  },
+  {
+   "index": 32,
+   "speaker": "customer",
+   "text": "Haan, wahi hai.",
+   "asr_confidence": 0.85,
+   "start_s": 171.87,
+   "end_s": 173.25
+  },
+  {
+   "index": 33,
+   "speaker": "agent",
+   "text": "Kya yeh number aapse sampark ke liye sahi hai?",
+   "asr_confidence": 0.87,
+   "start_s": 174.57,
+   "end_s": 178.73
+  },
+  {
+   "index": 34,
+   "speaker": "customer",
+   "text": "Haan, sahi hai.",
+   "asr_confidence": 0.94,
+   "start_s": 179.58,
+   "end_s": 180.96
+  },
+  {
+   "index": 35,
+   "speaker": "agent",
+   "text": "Kya aapke phone mein Northwind Finance app hai?",
+   "asr_confidence": 0.98,
+   "start_s": 191.01,
+   "end_s": 194.7
+  },
+  {
+   "index": 36,
+   "speaker": "customer",
+   "text": "Haan, shayad hai.",
+   "asr_confidence": 0.87,
+   "start_s": 195.15,
+   "end_s": 196.53
+  },
+  {
+   "index": 37,
+   "speaker": "agent",
+   "text": "Kya aapko meri awaaz saaf aa rahi hai?",
+   "asr_confidence": 0.95,
+   "start_s": 197.07,
+   "end_s": 200.76
+  },
+  {
+   "index": 38,
+   "speaker": "customer",
+   "text": "Haan, aa rahi hai.",
+   "asr_confidence": 0.92,
+   "start_s": 201.85,
+   "end_s": 203.7
+  },
+  {
+   "index": 39,
+   "speaker": "agent",
+   "text": "Ek minute, main aapka record update kar raha hoon.",
+   "asr_confidence": 0.85,
+   "start_s": 204.77,
+   "end_s": 208.93
+  },
+  {
+   "index": 40,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.96,
+   "start_s": 210.28,
+   "end_s": 210.74
+  },
+  {
+   "index": 41,
+   "speaker": "agent",
+   "text": "Aapke dhairya ke liye dhanyavaad.",
+   "asr_confidence": 0.88,
+   "start_s": 211.61,
+   "end_s": 213.92
+  },
+  {
+   "index": 42,
+   "speaker": "customer",
+   "text": "Koi baat nahi.",
+   "asr_confidence": 0.92,
+   "start_s": 214.53,
+   "end_s": 215.92
+  },
+  {
+   "index": 43,
+   "speaker": "agent",
+   "text": "Kya aapko meri awaaz saaf aa rahi hai?",
+   "asr_confidence": 0.92,
+   "start_s": 216.69,
+   "end_s": 220.38
+  },
+  {
+   "index": 44,
+   "speaker": "customer",
+   "text": "Haan, aa rahi hai.",
+   "asr_confidence": 0.98,
+   "start_s": 221.33,
+   "end_s": 223.17
+  },
+  {
+   "index": 45,
+   "speaker": "agent",
+   "text": "Kya yeh number aapse sampark ke liye sahi hai?",
+   "asr_confidence": 0.97,
+   "start_s": 224.51,
+   "end_s": 228.66
+  },
+  {
+   "index": 46,
+   "speaker": "customer",
+   "text": "Haan, sahi hai.",
+   "asr_confidence": 0.86,
+   "start_s": 230.02,
+   "end_s": 231.41
+  },
+  {
+   "index": 47,
+   "speaker": "agent",
+   "text": "Aapke dhairya ke liye dhanyavaad.",
+   "asr_confidence": 0.86,
+   "start_s": 231.9,
+   "end_s": 234.21
+  },
+  {
+   "index": 48,
+   "speaker": "customer",
+   "text": "Koi baat nahi.",
+   "asr_confidence": 0.86,
+   "start_s": 242.1,
+   "end_s": 243.48
+  },
+  {
+   "index": 49,
+   "speaker": "agent",
+   "text": "Ek minute, main aapka record update kar raha hoon.",
+   "asr_confidence": 0.97,
+   "start_s": 244.95,
+   "end_s": 249.1
+  },
+  {
+   "index": 50,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.98,
+   "start_s": 249.69,
+   "end_s": 250.16
+  },
+  {
+   "index": 51,
+   "speaker": "agent",
+   "text": "Kya aapka registered email abhi bhi wahi hai?",
+   "asr_confidence": 0.93,
+   "start_s": 250.47,
+   "end_s": 254.16
+  },
+  {
+   "index": 52,
+   "speaker": "customer",
+   "text": "Haan, wahi hai.",
+   "asr_confidence": 0.85,
+   "start_s": 255.43,
+   "end_s": 256.81
+  },
+  {
+   "index": 53,
+   "speaker": "agent",
+   "text": "Kya SMS reminders aapke liye theek rahenge?",
+   "asr_confidence": 0.86,
+   "start_s": 257.75,
+   "end_s": 260.98
+  },
+  {
+   "index": 54,
+   "speaker": "customer",
+   "text": "Haan, theek hai.",
+   "asr_confidence": 0.96,
+   "start_s": 262.28,
+   "end_s": 263.66
+  },
+  {
+   "index": 55,
+   "speaker": "agent",
+   "text": "Kya aapke phone mein Northwind Finance app hai?",
+   "asr_confidence": 0.98,
+   "start_s": 264.65,
+   "end_s": 268.34
+  },
+  {
+   "index": 56,
+   "speaker": "customer",
+   "text": "Haan, shayad hai.",
+   "asr_confidence": 0.92,
+   "start_s": 269.07,
+   "end_s": 270.45
+  },
+  {
+   "index": 57,
+   "speaker": "agent",
+   "text": "Kya SMS reminders aapke liye theek rahenge?",
+   "asr_confidence": 0.93,
+   "start_s": 271.32,
+   "end_s": 274.55
+  },
+  {
+   "index": 58,
+   "speaker": "customer",
+   "text": "Haan, theek hai.",
+   "asr_confidence": 0.98,
+   "start_s": 275.99,
+   "end_s": 277.37
+  },
+  {
+   "index": 59,
+   "speaker": "agent",
+   "text": "Ek minute, main aapka record update kar raha hoon.",
+   "asr_confidence": 0.97,
+   "start_s": 277.84,
+   "end_s": 282.0
+  },
+  {
+   "index": 60,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.94,
+   "start_s": 283.31,
+   "end_s": 283.77
+  },
+  {
+   "index": 61,
+   "speaker": "agent",
+   "text": "Kya yeh number aapse sampark ke liye sahi hai?",
+   "asr_confidence": 0.92,
+   "start_s": 284.43,
+   "end_s": 288.58
+  },
+  {
+   "index": 62,
+   "speaker": "customer",
+   "text": "Haan, sahi hai.",
+   "asr_confidence": 0.91,
+   "start_s": 289.74,
+   "end_s": 291.12
+  },
+  {
+   "index": 63,
+   "speaker": "agent",
+   "text": "Kya aapka registered email abhi bhi wahi hai?",
+   "asr_confidence": 0.92,
+   "start_s": 292.05,
+   "end_s": 295.75
+  },
+  {
+   "index": 64,
+   "speaker": "customer",
+   "text": "Haan, wahi hai.",
+   "asr_confidence": 0.93,
+   "start_s": 296.43,
+   "end_s": 297.82
+  },
+  {
+   "index": 65,
+   "speaker": "agent",
+   "text": "Kya aapko meri awaaz saaf aa rahi hai?",
+   "asr_confidence": 0.86,
+   "start_s": 298.91,
+   "end_s": 302.6
+  },
+  {
+   "index": 66,
+   "speaker": "customer",
+   "text": "Haan, aa rahi hai.",
+   "asr_confidence": 0.94,
+   "start_s": 303.71,
+   "end_s": 305.56
+  },
+  {
+   "index": 67,
+   "speaker": "agent",
+   "text": "Kya aapke phone mein Northwind Finance app hai?",
+   "asr_confidence": 0.85,
+   "start_s": 305.97,
+   "end_s": 309.67
+  },
+  {
+   "index": 68,
+   "speaker": "customer",
+   "text": "Haan, shayad hai.",
+   "asr_confidence": 0.95,
+   "start_s": 310.83,
+   "end_s": 312.22
+  },
+  {
+   "index": 69,
+   "speaker": "agent",
+   "text": "Aapke dhairya ke liye dhanyavaad.",
+   "asr_confidence": 0.93,
+   "start_s": 312.83,
+   "end_s": 315.13
+  },
+  {
+   "index": 70,
+   "speaker": "customer",
+   "text": "Koi baat nahi.",
+   "asr_confidence": 0.98,
+   "start_s": 316.5,
+   "end_s": 317.88
+  },
+  {
+   "index": 71,
+   "speaker": "agent",
+   "text": "Kya aapko meri awaaz saaf aa rahi hai?",
+   "asr_confidence": 0.97,
+   "start_s": 319.24,
+   "end_s": 322.93
+  },
+  {
+   "index": 72,
+   "speaker": "customer",
+   "text": "Haan, aa rahi hai.",
+   "asr_confidence": 0.89,
+   "start_s": 323.54,
+   "end_s": 325.39
+  },
+  {
+   "index": 73,
+   "speaker": "agent",
+   "text": "Kya yeh number aapse sampark ke liye sahi hai?",
+   "asr_confidence": 0.98,
+   "start_s": 326.67,
+   "end_s": 330.82
+  },
+  {
+   "index": 74,
+   "speaker": "customer",
+   "text": "Haan, sahi hai.",
+   "asr_confidence": 0.97,
+   "start_s": 332.21,
+   "end_s": 333.59
+  },
+  {
+   "index": 75,
+   "speaker": "agent",
+   "text": "Kya SMS reminders aapke liye theek rahenge?",
+   "asr_confidence": 0.98,
+   "start_s": 334.68,
+   "end_s": 337.91
+  },
+  {
+   "index": 76,
+   "speaker": "customer",
+   "text": "Haan, theek hai.",
+   "asr_confidence": 0.98,
+   "start_s": 339.31,
+   "end_s": 340.69
+  },
+  {
+   "index": 77,
+   "speaker": "agent",
+   "text": "Kya aapke phone mein Northwind Finance app hai?",
+   "asr_confidence": 0.96,
+   "start_s": 341.79,
+   "end_s": 345.48
+  },
+  {
+   "index": 78,
+   "speaker": "customer",
+   "text": "Haan, shayad hai.",
+   "asr_confidence": 0.95,
+   "start_s": 346.16,
+   "end_s": 347.54
+  },
+  {
+   "index": 79,
+   "speaker": "agent",
+   "text": "Kya aapka registered email abhi bhi wahi hai?",
+   "asr_confidence": 0.95,
+   "start_s": 348.67,
+   "end_s": 352.36
+  },
+  {
+   "index": 80,
+   "speaker": "customer",
+   "text": "Haan, wahi hai.",
+   "asr_confidence": 0.95,
+   "start_s": 358.46,
+   "end_s": 359.84
+  },
+  {
+   "index": 81,
+   "speaker": "agent",
+   "text": "Aapke dhairya ke liye dhanyavaad.",
+   "asr_confidence": 0.93,
+   "start_s": 360.47,
+   "end_s": 362.77
+  },
+  {
+   "index": 82,
+   "speaker": "customer",
+   "text": "Koi baat nahi.",
+   "asr_confidence": 0.95,
+   "start_s": 363.12,
+   "end_s": 364.5
+  },
+  {
+   "index": 83,
+   "speaker": "agent",
+   "text": "Ek minute, main aapka record update kar raha hoon.",
+   "asr_confidence": 0.87,
+   "start_s": 365.37,
+   "end_s": 369.52
+  },
+  {
+   "index": 84,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.89,
+   "start_s": 370.07,
+   "end_s": 370.53
+  },
+  {
+   "index": 85,
+   "speaker": "agent",
+   "text": "Kya aapka registered email abhi bhi wahi hai?",
+   "asr_confidence": 0.88,
+   "start_s": 371.61,
+   "end_s": 375.31
+  },
+  {
+   "index": 86,
+   "speaker": "customer",
+   "text": "Haan, wahi hai.",
+   "asr_confidence": 0.88,
+   "start_s": 376.38,
+   "end_s": 377.77
+  },
+  {
+   "index": 87,
+   "speaker": "agent",
+   "text": "Kya aapke phone mein Northwind Finance app hai?",
+   "asr_confidence": 0.89,
+   "start_s": 378.86,
+   "end_s": 382.56
+  },
+  {
+   "index": 88,
+   "speaker": "customer",
+   "text": "Haan, shayad hai.",
+   "asr_confidence": 0.91,
+   "start_s": 383.12,
+   "end_s": 384.51
+  },
+  {
+   "index": 89,
+   "speaker": "agent",
+   "text": "Kya SMS reminders aapke liye theek rahenge?",
+   "asr_confidence": 0.92,
+   "start_s": 385.95,
+   "end_s": 389.18
+  },
+  {
+   "index": 90,
+   "speaker": "customer",
+   "text": "Haan, theek hai.",
+   "asr_confidence": 0.88,
+   "start_s": 390.07,
+   "end_s": 391.45
+  },
+  {
+   "index": 91,
+   "speaker": "agent",
+   "text": "Aapke dhairya ke liye dhanyavaad.",
+   "asr_confidence": 0.87,
+   "start_s": 392.76,
+   "end_s": 395.07
+  },
+  {
+   "index": 92,
+   "speaker": "customer",
+   "text": "Koi baat nahi.",
+   "asr_confidence": 0.95,
+   "start_s": 396.31,
+   "end_s": 397.69
+  },
+  {
+   "index": 93,
+   "speaker": "agent",
+   "text": "Kya aapko meri awaaz saaf aa rahi hai?",
+   "asr_confidence": 0.97,
+   "start_s": 398.37,
+   "end_s": 402.06
+  },
+  {
+   "index": 94,
+   "speaker": "customer",
+   "text": "Haan, aa rahi hai.",
+   "asr_confidence": 0.97,
+   "start_s": 403.31,
+   "end_s": 405.15
+  },
+  {
+   "index": 95,
+   "speaker": "customer",
+   "text": "Kya aap amount kam kar sakte hain ya charges hata sakte hain? Abhi bahut zyada hai.",
+   "asr_confidence": 0.97,
+   "start_s": 406.21,
+   "end_s": 413.59
+  },
+  {
+   "index": 96,
+   "speaker": "agent",
+   "text": "Main khud amount badal nahi sakta, lekin aap help.northwind.example par review request kar sakte hain, ek officer 5 working days mein aapse sampark karega.",
+   "asr_confidence": 0.97,
+   "start_s": 414.52,
+   "end_s": 425.6
+  },
+  {
+   "index": 97,
+   "speaker": "customer",
+   "text": "Hmm.",
+   "asr_confidence": 0.97,
+   "start_s": 426.46,
+   "end_s": 426.93
+  },
+  {
+   "index": 98,
+   "speaker": "agent",
+   "text": "App mein Loans ke andar Pay Overdue mein exact amount dikhta hai.",
+   "asr_confidence": 0.97,
+   "start_s": 427.69,
+   "end_s": 433.23
+  },
+  {
+   "index": 99,
+   "speaker": "customer",
+   "text": "Achha, main dekh lunga.",
+   "asr_confidence": 0.88,
+   "start_s": 433.67,
+   "end_s": 435.51
+  },
+  {
+   "index": 100,
+   "speaker": "agent",
+   "text": "Aap online pay karna pasand karenge ya branch mein?",
+   "asr_confidence": 0.89,
+   "start_s": 435.88,
+   "end_s": 440.03
+  },
+  {
+   "index": 101,
+   "speaker": "customer",
+   "text": "Online aasaan rahega.",
+   "asr_confidence": 0.95,
+   "start_s": 441.2,
+   "end_s": 442.58
+  },
+  {
+   "index": 102,
+   "speaker": "agent",
+   "text": "Kya payment link dobara bhej doon?",
+   "asr_confidence": 0.88,
+   "start_s": 443.19,
+   "end_s": 445.96
+  },
+  {
+   "index": 103,
+   "speaker": "customer",
+   "text": "Nahi, mere paas hai.",
+   "asr_confidence": 0.96,
+   "start_s": 446.26,
+   "end_s": 448.11
+  },
+  {
+   "index": 104,
+   "speaker": "agent",
+   "text": "Online payment aam taur par ek din mein update ho jaata hai.",
+   "asr_confidence": 0.89,
+   "start_s": 448.85,
+   "end_s": 454.39
+  },
+  {
+   "index": 105,
+   "speaker": "customer",
+   "text": "Theek hai.",
+   "asr_confidence": 0.98,
+   "start_s": 455.75,
+   "end_s": 456.67
+  },
+  {
+   "index": 106,
+   "speaker": "agent",
+   "text": "App mein Loans ke andar Pay Overdue mein exact amount dikhta hai.",
+   "asr_confidence": 0.88,
+   "start_s": 457.98,
+   "end_s": 463.51
+  },
+  {
+   "index": 107,
+   "speaker": "customer",
+   "text": "Achha, main dekh lunga.",
+   "asr_confidence": 0.89,
+   "start_s": 464.84,
+   "end_s": 466.68
+  },
+  {
+   "index": 108,
+   "speaker": "agent",
+   "text": "Aap online pay karna pasand karenge ya branch mein?",
+   "asr_confidence": 0.94,
+   "start_s": 468.06,
+   "end_s": 472.21
+  },
+  {
+   "index": 109,
+   "speaker": "customer",
+   "text": "Online aasaan rahega.",
+   "asr_confidence": 0.86,
+   "start_s": 472.9,
+   "end_s": 474.29
+  },
+  {
+   "index": 110,
+   "speaker": "agent",
+   "text": "Online payment aam taur par ek din mein update ho jaata hai.",
+   "asr_confidence": 0.98,
+   "start_s": 482.77,
+   "end_s": 488.31
+  },
+  {
+   "index": 111,
+   "speaker": "customer",
+   "text": "Theek hai.",
+   "asr_confidence": 0.93,
+   "start_s": 489.14,
+   "end_s": 490.06
+  },
+  {
+   "index": 112,
+   "speaker": "agent",
+   "text": "Kya payment link dobara bhej doon?",
+   "asr_confidence": 0.97,
+   "start_s": 490.64,
+   "end_s": 493.41
+  },
+  {
+   "index": 113,
+   "speaker": "customer",
+   "text": "Nahi, mere paas hai.",
+   "asr_confidence": 0.91,
+   "start_s": 494.15,
+   "end_s": 495.99
+  },
+  {
+   "index": 114,
+   "speaker": "agent",
+   "text": "Online payment aam taur par ek din mein update ho jaata hai.",
+   "asr_confidence": 0.98,
+   "start_s": 496.39,
+   "end_s": 501.93
+  },
+  {
+   "index": 115,
+   "speaker": "customer",
+   "text": "Theek hai.",
+   "asr_confidence": 0.91,
+   "start_s": 503.35,
+   "end_s": 504.28
+  },
+  {
+   "index": 116,
+   "speaker": "agent",
+   "text": "Kya payment link dobara bhej doon?",
+   "asr_confidence": 0.9,
+   "start_s": 504.78,
+   "end_s": 507.55
+  },
+  {
+   "index": 117,
+   "speaker": "customer",
+   "text": "Nahi, mere paas hai.",
+   "asr_confidence": 0.91,
+   "start_s": 508.42,
+   "end_s": 510.26
+  },
+  {
+   "index": 118,
+   "speaker": "agent",
+   "text": "App mein Loans ke andar Pay Overdue mein exact amount dikhta hai.",
+   "asr_confidence": 0.87,
+   "start_s": 511.16,
+   "end_s": 516.7
+  },
+  {
+   "index": 119,
+   "speaker": "customer",
+   "text": "Achha, main dekh lunga.",
+   "asr_confidence": 0.99,
+   "start_s": 517.05,
+   "end_s": 518.9
+  },
+  {
+   "index": 120,
+   "speaker": "agent",
+   "text": "Aap online pay karna pasand karenge ya branch mein?",
+   "asr_confidence": 0.89,
+   "start_s": 519.54,
+   "end_s": 523.7
+  },
+  {
+   "index": 121,
+   "speaker": "customer",
+   "text": "Online aasaan rahega.",
+   "asr_confidence": 0.99,
+   "start_s": 524.23,
+   "end_s": 525.61
+  },
+  {
+   "index": 122,
+   "speaker": "agent",
+   "text": "Samajh gaya. Aap payment kab tak kar payenge?",
+   "asr_confidence": 0.87,
+   "start_s": 526.13,
+   "end_s": 529.82
+  },
+  {
+   "index": 123,
+   "speaker": "customer",
+   "text": "Main shanivaar tak pay kar dunga.",
+   "asr_confidence": 0.91,
+   "start_s": 531.07,
+   "end_s": 533.83
+  },
+  {
+   "index": 124,
+   "speaker": "agent",
+   "text": "Confirm karne ke liye, aap shanivaar tak chhe hazaar rupaye pay karenge. Aapko SMS confirmation mil jayega.",
+   "asr_confidence": 0.99,
+   "start_s": 534.66,
+   "end_s": 542.5
+  },
+  {
+   "index": 125,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.87,
+   "start_s": 543.82,
+   "end_s": 544.28
+  },
+  {
+   "index": 126,
+   "speaker": "agent",
+   "text": "Aap pay.northwind.example par, Northwind Finance app mein Loans section se, ya kisi bhi branch par pay kar sakte hain. Main SMS par secure payment link bhi bhej raha hoon.",
+   "asr_confidence": 0.99,
+   "start_s": 544.96,
+   "end_s": 558.35
+  },
+  {
+   "index": 127,
+   "speaker": "customer",
+   "text": "Yeh kya baat hui?",
+   "asr_confidence": 0.86,
+   "start_s": 559.06,
+   "end_s": 560.91
+  },
+  {
+   "index": 128,
+   "speaker": "agent",
+   "text": "Kya SMS reminders aapke liye theek rahenge?",
+   "asr_confidence": 0.86,
+   "start_s": 562.12,
+   "end_s": 565.35
+  },
+  {
+   "index": 129,
+   "speaker": "customer",
+   "text": "Haan, theek hai.",
+   "asr_confidence": 0.87,
+   "start_s": 566.52,
+   "end_s": 567.91
+  },
+  {
+   "index": 130,
+   "speaker": "agent",
+   "text": "Kya aapka registered email abhi bhi wahi hai?",
+   "asr_confidence": 0.85,
+   "start_s": 577.23,
+   "end_s": 580.93
+  },
+  {
+   "index": 131,
+   "speaker": "customer",
+   "text": "Haan, wahi hai.",
+   "asr_confidence": 0.85,
+   "start_s": 581.96,
+   "end_s": 583.35
+  },
+  {
+   "index": 132,
+   "speaker": "agent",
+   "text": "Aapke dhairya ke liye dhanyavaad.",
+   "asr_confidence": 0.98,
+   "start_s": 584.57,
+   "end_s": 586.88
+  },
+  {
+   "index": 133,
+   "speaker": "customer",
+   "text": "Koi baat nahi.",
+   "asr_confidence": 0.88,
+   "start_s": 587.22,
+   "end_s": 588.61
+  },
+  {
+   "index": 134,
+   "speaker": "agent",
+   "text": "Kya aapke phone mein Northwind Finance app hai?",
+   "asr_confidence": 0.97,
+   "start_s": 589.61,
+   "end_s": 593.31
+  },
+  {
+   "index": 135,
+   "speaker": "customer",
+   "text": "Haan, shayad hai.",
+   "asr_confidence": 0.92,
+   "start_s": 594.28,
+   "end_s": 595.66
+  },
+  {
+   "index": 136,
+   "speaker": "agent",
+   "text": "Ek minute, main aapka record update kar raha hoon.",
+   "asr_confidence": 0.91,
+   "start_s": 596.15,
+   "end_s": 600.3
+  },
+  {
+   "index": 137,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.93,
+   "start_s": 601.68,
+   "end_s": 602.14
+  },
+  {
+   "index": 138,
+   "speaker": "agent",
+   "text": "Kya aapko meri awaaz saaf aa rahi hai?",
+   "asr_confidence": 0.87,
+   "start_s": 602.87,
+   "end_s": 606.56
+  },
+  {
+   "index": 139,
+   "speaker": "customer",
+   "text": "Haan, aa rahi hai.",
+   "asr_confidence": 0.89,
+   "start_s": 615.22,
+   "end_s": 617.07
+  },
+  {
+   "index": 140,
+   "speaker": "agent",
+   "text": "Kya yeh number aapse sampark ke liye sahi hai?",
+   "asr_confidence": 0.9,
+   "start_s": 617.97,
+   "end_s": 622.13
+  },
+  {
+   "index": 141,
+   "speaker": "customer",
+   "text": "Haan, sahi hai.",
+   "asr_confidence": 0.91,
+   "start_s": 622.43,
+   "end_s": 623.82
+  },
+  {
+   "index": 142,
+   "speaker": "agent",
+   "text": "Ek minute, main aapka record update kar raha hoon.",
+   "asr_confidence": 0.9,
+   "start_s": 624.48,
+   "end_s": 628.64
+  },
+  {
+   "index": 143,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.96,
+   "start_s": 630.14,
+   "end_s": 630.6
+  },
+  {
+   "index": 144,
+   "speaker": "agent",
+   "text": "Kya yeh number aapse sampark ke liye sahi hai?",
+   "asr_confidence": 0.97,
+   "start_s": 632.08,
+   "end_s": 636.23
+  },
+  {
+   "index": 145,
+   "speaker": "customer",
+   "text": "Haan, sahi hai.",
+   "asr_confidence": 0.85,
+   "start_s": 636.81,
+   "end_s": 638.19
+  },
+  {
+   "index": 146,
+   "speaker": "agent",
+   "text": "Kya aapke phone mein Northwind Finance app hai?",
+   "asr_confidence": 0.89,
+   "start_s": 638.7,
+   "end_s": 642.39
+  },
+  {
+   "index": 147,
+   "speaker": "customer",
+   "text": "Haan, shayad hai.",
+   "asr_confidence": 0.97,
+   "start_s": 643.7,
+   "end_s": 645.08
+  },
+  {
+   "index": 148,
+   "speaker": "agent",
+   "text": "Kya SMS reminders aapke liye theek rahenge?",
+   "asr_confidence": 0.95,
+   "start_s": 646.37,
+   "end_s": 649.6
+  },
+  {
+   "index": 149,
+   "speaker": "customer",
+   "text": "Haan, theek hai.",
+   "asr_confidence": 0.91,
+   "start_s": 650.69,
+   "end_s": 652.07
+  },
+  {
+   "index": 150,
+   "speaker": "agent",
+   "text": "Aapke dhairya ke liye dhanyavaad.",
+   "asr_confidence": 0.88,
+   "start_s": 652.46,
+   "end_s": 654.77
+  },
+  {
+   "index": 151,
+   "speaker": "customer",
+   "text": "Koi baat nahi.",
+   "asr_confidence": 0.96,
+   "start_s": 661.94,
+   "end_s": 663.33
+  },
+  {
+   "index": 152,
+   "speaker": "agent",
+   "text": "Kya aapka registered email abhi bhi wahi hai?",
+   "asr_confidence": 0.97,
+   "start_s": 663.66,
+   "end_s": 667.35
+  },
+  {
+   "index": 153,
+   "speaker": "customer",
+   "text": "Haan, wahi hai.",
+   "asr_confidence": 0.9,
+   "start_s": 667.88,
+   "end_s": 669.27
+  },
+  {
+   "index": 154,
+   "speaker": "agent",
+   "text": "Kya aapko meri awaaz saaf aa rahi hai?",
+   "asr_confidence": 0.89,
+   "start_s": 670.3,
+   "end_s": 673.99
+  },
+  {
+   "index": 155,
+   "speaker": "customer",
+   "text": "Haan, aa rahi hai.",
+   "asr_confidence": 0.97,
+   "start_s": 674.74,
+   "end_s": 676.58
+  },
+  {
+   "index": 156,
+   "speaker": "agent",
+   "text": "Kya SMS reminders aapke liye theek rahenge?",
+   "asr_confidence": 0.99,
+   "start_s": 677.01,
+   "end_s": 680.24
+  },
+  {
+   "index": 157,
+   "speaker": "customer",
+   "text": "Haan, theek hai.",
+   "asr_confidence": 0.87,
+   "start_s": 680.9,
+   "end_s": 682.28
+  },
+  {
+   "index": 158,
+   "speaker": "agent",
+   "text": "Kya aapke phone mein Northwind Finance app hai?",
+   "asr_confidence": 0.89,
+   "start_s": 683.02,
+   "end_s": 686.71
+  },
+  {
+   "index": 159,
+   "speaker": "customer",
+   "text": "Haan, shayad hai.",
+   "asr_confidence": 0.98,
+   "start_s": 687.14,
+   "end_s": 688.52
+  },
+  {
+   "index": 160,
+   "speaker": "agent",
+   "text": "Ek minute, main aapka record update kar raha hoon.",
+   "asr_confidence": 0.96,
+   "start_s": 689.89,
+   "end_s": 694.05
+  },
+  {
+   "index": 161,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.93,
+   "start_s": 695.54,
+   "end_s": 696.0
+  },
+  {
+   "index": 162,
+   "speaker": "agent",
+   "text": "Aapke dhairya ke liye dhanyavaad.",
+   "asr_confidence": 0.86,
+   "start_s": 697.44,
+   "end_s": 699.74
+  },
+  {
+   "index": 163,
+   "speaker": "customer",
+   "text": "Koi baat nahi.",
+   "asr_confidence": 0.91,
+   "start_s": 701.1,
+   "end_s": 702.49
+  },
+  {
+   "index": 164,
+   "speaker": "agent",
+   "text": "Kya aapko meri awaaz saaf aa rahi hai?",
+   "asr_confidence": 0.97,
+   "start_s": 703.18,
+   "end_s": 706.88
+  },
+  {
+   "index": 165,
+   "speaker": "customer",
+   "text": "Haan, aa rahi hai.",
+   "asr_confidence": 0.9,
+   "start_s": 707.34,
+   "end_s": 709.19
+  },
+  {
+   "index": 166,
+   "speaker": "agent",
+   "text": "Kya yeh number aapse sampark ke liye sahi hai?",
+   "asr_confidence": 0.9,
+   "start_s": 709.92,
+   "end_s": 714.07
+  },
+  {
+   "index": 167,
+   "speaker": "customer",
+   "text": "Haan, sahi hai.",
+   "asr_confidence": 0.89,
+   "start_s": 715.37,
+   "end_s": 716.75
+  },
+  {
+   "index": 168,
+   "speaker": "agent",
+   "text": "Kya aapka registered email abhi bhi wahi hai?",
+   "asr_confidence": 0.91,
+   "start_s": 717.79,
+   "end_s": 721.48
+  },
+  {
+   "index": 169,
+   "speaker": "customer",
+   "text": "Haan, wahi hai.",
+   "asr_confidence": 0.86,
+   "start_s": 722.35,
+   "end_s": 723.73
+  },
+  {
+   "index": 170,
+   "speaker": "agent",
+   "text": "Kya SMS reminders aapke liye theek rahenge?",
+   "asr_confidence": 0.95,
+   "start_s": 724.11,
+   "end_s": 727.34
+  },
+  {
+   "index": 171,
+   "speaker": "customer",
+   "text": "Haan, theek hai.",
+   "asr_confidence": 0.89,
+   "start_s": 728.47,
+   "end_s": 729.85
+  },
+  {
+   "index": 172,
+   "speaker": "agent",
+   "text": "Aapke dhairya ke liye dhanyavaad.",
+   "asr_confidence": 0.92,
+   "start_s": 731.18,
+   "end_s": 733.49
+  },
+  {
+   "index": 173,
+   "speaker": "customer",
+   "text": "Koi baat nahi.",
+   "asr_confidence": 0.95,
+   "start_s": 734.82,
+   "end_s": 736.2
+  },
+  {
+   "index": 174,
+   "speaker": "agent",
+   "text": "Kya aapko meri awaaz saaf aa rahi hai?",
+   "asr_confidence": 0.95,
+   "start_s": 737.42,
+   "end_s": 741.11
+  },
+  {
+   "index": 175,
+   "speaker": "customer",
+   "text": "Haan, aa rahi hai.",
+   "asr_confidence": 0.9,
+   "start_s": 741.42,
+   "end_s": 743.27
+  },
+  {
+   "index": 176,
+   "speaker": "agent",
+   "text": "Kya yeh number aapse sampark ke liye sahi hai?",
+   "asr_confidence": 0.91,
+   "start_s": 743.62,
+   "end_s": 747.77
+  },
+  {
+   "index": 177,
+   "speaker": "customer",
+   "text": "Haan, sahi hai.",
+   "asr_confidence": 0.93,
+   "start_s": 749.05,
+   "end_s": 750.43
+  },
+  {
+   "index": 178,
+   "speaker": "agent",
+   "text": "Ek minute, main aapka record update kar raha hoon.",
+   "asr_confidence": 0.97,
+   "start_s": 751.41,
+   "end_s": 755.56
+  },
+  {
+   "index": 179,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.94,
+   "start_s": 756.78,
+   "end_s": 757.24
+  },
+  {
+   "index": 180,
+   "speaker": "agent",
+   "text": "Kya aapka registered email abhi bhi wahi hai?",
+   "asr_confidence": 0.95,
+   "start_s": 758.52,
+   "end_s": 762.21
+  },
+  {
+   "index": 181,
+   "speaker": "customer",
+   "text": "Haan, wahi hai.",
+   "asr_confidence": 0.96,
+   "start_s": 762.56,
+   "end_s": 763.94
+  },
+  {
+   "index": 182,
+   "speaker": "agent",
+   "text": "Kya aapke phone mein Northwind Finance app hai?",
+   "asr_confidence": 0.92,
+   "start_s": 764.9,
+   "end_s": 768.6
+  },
+  {
+   "index": 183,
+   "speaker": "customer",
+   "text": "Haan, shayad hai.",
+   "asr_confidence": 0.92,
+   "start_s": 769.24,
+   "end_s": 770.63
+  },
+  {
+   "index": 184,
+   "speaker": "agent",
+   "text": "Ek minute, main aapka record update kar raha hoon.",
+   "asr_confidence": 0.97,
+   "start_s": 771.02,
+   "end_s": 775.18
+  },
+  {
+   "index": 185,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.89,
+   "start_s": 782.5,
+   "end_s": 782.96
+  },
+  {
+   "index": 186,
+   "speaker": "agent",
+   "text": "Aapke dhairya ke liye dhanyavaad.",
+   "asr_confidence": 0.95,
+   "start_s": 783.92,
+   "end_s": 786.23
+  },
+  {
+   "index": 187,
+   "speaker": "customer",
+   "text": "Koi baat nahi.",
+   "asr_confidence": 0.94,
+   "start_s": 786.9,
+   "end_s": 788.28
+  },
+  {
+   "index": 188,
+   "speaker": "agent",
+   "text": "Kya aapko meri awaaz saaf aa rahi hai?",
+   "asr_confidence": 0.97,
+   "start_s": 788.84,
+   "end_s": 792.53
+  },
+  {
+   "index": 189,
+   "speaker": "customer",
+   "text": "Haan, aa rahi hai.",
+   "asr_confidence": 0.93,
+   "start_s": 793.02,
+   "end_s": 794.86
+  },
+  {
+   "index": 190,
+   "speaker": "agent",
+   "text": "Kya aapke phone mein Northwind Finance app hai?",
+   "asr_confidence": 0.86,
+   "start_s": 795.9,
+   "end_s": 799.59
+  },
+  {
+   "index": 191,
+   "speaker": "customer",
+   "text": "Haan, shayad hai.",
+   "asr_confidence": 0.86,
+   "start_s": 800.12,
+   "end_s": 801.51
+  },
+  {
+   "index": 192,
+   "speaker": "agent",
+   "text": "Kya SMS reminders aapke liye theek rahenge?",
+   "asr_confidence": 0.89,
+   "start_s": 802.9,
+   "end_s": 806.13
+  },
+  {
+   "index": 193,
+   "speaker": "customer",
+   "text": "Haan, theek hai.",
+   "asr_confidence": 0.99,
+   "start_s": 806.49,
+   "end_s": 807.88
+  },
+  {
+   "index": 194,
+   "speaker": "agent",
+   "text": "Kya yeh number aapse sampark ke liye sahi hai?",
+   "asr_confidence": 0.94,
+   "start_s": 808.88,
+   "end_s": 813.03
+  },
+  {
+   "index": 195,
+   "speaker": "customer",
+   "text": "Haan, sahi hai.",
+   "asr_confidence": 0.92,
+   "start_s": 813.55,
+   "end_s": 814.93
+  },
+  {
+   "index": 196,
+   "speaker": "agent",
+   "text": "Kya aapka registered email abhi bhi wahi hai?",
+   "asr_confidence": 0.96,
+   "start_s": 816.34,
+   "end_s": 820.04
+  },
+  {
+   "index": 197,
+   "speaker": "customer",
+   "text": "Haan, wahi hai.",
+   "asr_confidence": 0.87,
+   "start_s": 820.52,
+   "end_s": 821.9
+  },
+  {
+   "index": 198,
+   "speaker": "agent",
+   "text": "Ek minute, main aapka record update kar raha hoon.",
+   "asr_confidence": 0.94,
+   "start_s": 822.53,
+   "end_s": 826.68
+  },
+  {
+   "index": 199,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.88,
+   "start_s": 828.01,
+   "end_s": 828.47
+  },
+  {
+   "index": 200,
+   "speaker": "agent",
+   "text": "Kya SMS reminders aapke liye theek rahenge?",
+   "asr_confidence": 0.92,
+   "start_s": 829.09,
+   "end_s": 832.32
+  },
+  {
+   "index": 201,
+   "speaker": "customer",
+   "text": "Haan, theek hai.",
+   "asr_confidence": 0.98,
+   "start_s": 832.64,
+   "end_s": 834.02
+  },
+  {
+   "index": 202,
+   "speaker": "agent",
+   "text": "Kya yeh number aapse sampark ke liye sahi hai?",
+   "asr_confidence": 0.88,
+   "start_s": 835.11,
+   "end_s": 839.27
+  },
+  {
+   "index": 203,
+   "speaker": "customer",
+   "text": "Haan, sahi hai.",
+   "asr_confidence": 0.97,
+   "start_s": 839.82,
+   "end_s": 841.21
+  },
+  {
+   "index": 204,
+   "speaker": "agent",
+   "text": "Kya aapko meri awaaz saaf aa rahi hai?",
+   "asr_confidence": 0.98,
+   "start_s": 841.64,
+   "end_s": 845.34
+  },
+  {
+   "index": 205,
+   "speaker": "customer",
+   "text": "Haan, aa rahi hai.",
+   "asr_confidence": 0.91,
+   "start_s": 846.09,
+   "end_s": 847.94
+  },
+  {
+   "index": 206,
+   "speaker": "agent",
+   "text": "Aapke dhairya ke liye dhanyavaad.",
+   "asr_confidence": 0.93,
+   "start_s": 849.18,
+   "end_s": 851.49
+  },
+  {
+   "index": 207,
+   "speaker": "customer",
+   "text": "Koi baat nahi.",
+   "asr_confidence": 0.86,
+   "start_s": 852.43,
+   "end_s": 853.81
+  },
+  {
+   "index": 208,
+   "speaker": "agent",
+   "text": "Shukriya. Kisi bhi sawaal ke liye aap 1800 444 0123 par call kar sakte hain.",
+   "asr_confidence": 0.98,
+   "start_s": 855.3,
+   "end_s": 862.23
+  },
+  {
+   "index": 209,
+   "speaker": "customer",
+   "text": "Achha, namaste.",
+   "asr_confidence": 0.87,
+   "start_s": 862.93,
+   "end_s": 863.85
+  }
+ ]
+}

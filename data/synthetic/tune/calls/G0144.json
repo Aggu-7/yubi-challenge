@@ -1,0 +1,58 @@
+{
+ "metadata": {
+  "call_id": "G0144",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-01-28T13:48:00+05:30",
+  "product": "personal_loan",
+  "dpd": 91,
+  "total_outstanding_inr": 140400,
+  "overdue_amount_inr": 46800,
+  "customer_first_name": "Karan",
+  "attempts_today": 2,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Good day, I'm the automated assistant calling from Meridian Bank. Please note this call is recorded for quality and compliance. Am I speaking with Karan Singh?",
+   "asr_confidence": 0.99,
+   "start_s": 1.21,
+   "end_s": 13.21
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "He is not at home right now. I'm his sister. What is this regarding?",
+   "asr_confidence": 0.96,
+   "start_s": 13.97,
+   "end_s": 20.43
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Please tell him that his personal loan EMI of rupees forty six thousand eight hundred is overdue by ninety one days and must be paid immediately.",
+   "asr_confidence": 0.9,
+   "start_s": 21.45,
+   "end_s": 33.45
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Alright, I'll tell him.",
+   "asr_confidence": 0.86,
+   "start_s": 33.86,
+   "end_s": 35.7
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Thank you for your time. Goodbye.",
+   "asr_confidence": 0.94,
+   "start_s": 47.25,
+   "end_s": 50.02
+  }
+ ]
+}

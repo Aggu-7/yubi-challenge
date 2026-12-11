@@ -1,0 +1,90 @@
+{
+ "metadata": {
+  "call_id": "G0180",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-02-06T08:56:00+05:30",
+  "product": "home_loan",
+  "dpd": 88,
+  "total_outstanding_inr": 308700,
+  "overdue_amount_inr": 44100,
+  "customer_first_name": "Rahul",
+  "attempts_today": 1,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Good day, I'm the automated assistant calling from Meridian Bank. Please note this call is recorded for quality and compliance. Am I speaking with Rahul Sharma?",
+   "asr_confidence": 0.97,
+   "start_s": 0.44,
+   "end_s": 12.44
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "He is not at home right now. I'm his wife. What is this regarding?",
+   "asr_confidence": 0.92,
+   "start_s": 13.09,
+   "end_s": 19.55
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Is there a good time to reach Rahul?",
+   "asr_confidence": 0.91,
+   "start_s": 29.34,
+   "end_s": 33.03
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "[crosstalk] Maybe in the evening.",
+   "asr_confidence": 0.58,
+   "start_s": 34.19,
+   "end_s": 36.5
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Could you please note our number?",
+   "asr_confidence": 0.96,
+   "start_s": 37.09,
+   "end_s": 39.86
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Yes, go hmm, ahead.",
+   "asr_confidence": 0.8,
+   "start_s": 40.88,
+   "end_s": 42.72
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "I'm calling from Meridian Bank for Rahul. Could you ask them to call us back on 1800 555 0199? Thank you.",
+   "asr_confidence": 0.92,
+   "start_s": 43.3,
+   "end_s": 53.0
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "Alright, I'll hmm, tell him.",
+   "asr_confidence": 0.62,
+   "start_s": 54.32,
+   "end_s": 56.63
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "Thank you for your time. Goodbye.",
+   "asr_confidence": 0.83,
+   "start_s": 56.95,
+   "end_s": 59.72
+  }
+ ]
+}

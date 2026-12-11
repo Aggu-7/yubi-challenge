@@ -1,0 +1,90 @@
+{
+ "metadata": {
+  "call_id": "G0147",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-02-22T13:02:00+05:30",
+  "product": "two_wheeler_loan",
+  "dpd": 49,
+  "total_outstanding_inr": 1123200,
+  "overdue_amount_inr": 62400,
+  "customer_first_name": "Pooja",
+  "attempts_today": 2,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Hello, this is Meridian Bank's automated assistant. This call is recorded for quality and compliance. May I speak with Pooja Iyer?",
+   "asr_confidence": 0.95,
+   "start_s": 0.42,
+   "end_s": 10.11
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "She is not at home right now. I'm her husband. What is this regarding?",
+   "asr_confidence": 0.94,
+   "start_s": 11.31,
+   "end_s": 17.77
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Is there a good time to reach Pooja?",
+   "asr_confidence": 0.98,
+   "start_s": 18.28,
+   "end_s": 21.98
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Maybe in the evening.",
+   "asr_confidence": 0.94,
+   "start_s": 22.76,
+   "end_s": 24.61
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Could you please note our number?",
+   "asr_confidence": 0.93,
+   "start_s": 25.09,
+   "end_s": 27.86
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Yes, go ahead.",
+   "asr_confidence": 0.86,
+   "start_s": 29.27,
+   "end_s": 30.66
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "I'm calling from Meridian Bank for Pooja. Could you ask them to call us back on 1800 555 0199? Thank you.",
+   "asr_confidence": 0.86,
+   "start_s": 32.06,
+   "end_s": 41.75
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "Alright, I'll tell her.",
+   "asr_confidence": 0.88,
+   "start_s": 43.02,
+   "end_s": 44.87
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "Thank you for your time. Goodbye.",
+   "asr_confidence": 0.96,
+   "start_s": 45.8,
+   "end_s": 48.57
+  }
+ ]
+}

@@ -1,4 +1,5 @@
 version: "1.0"
+bank_name: Meridian Bank
 source: policy/collections_policy_v1.md
 stages:
   # stage: [min_dpd, max_dpd]; max null = open-ended

@@ -1,0 +1,58 @@
+{
+ "metadata": {
+  "call_id": "G0260",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-03-05T17:53:00+05:30",
+  "product": "two_wheeler_loan",
+  "dpd": 38,
+  "total_outstanding_inr": 170400,
+  "overdue_amount_inr": 28400,
+  "customer_first_name": "Sunita",
+  "attempts_today": 3,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Good day, I'm the automated assistant calling from Meridian Bank. Please note this call is recorded for quality and compliance. Am I speaking with Sunita Verma?",
+   "asr_confidence": 0.9,
+   "start_s": 0.79,
+   "end_s": 12.79
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "She is not available. This is her husband speaking.",
+   "asr_confidence": 0.97,
+   "start_s": 13.84,
+   "end_s": 17.99
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Please tell her that her two-wheeler loan EMI of rupees twenty eight thousand four hundred is overdue by thirty eight days and must be paid immediately.",
+   "asr_confidence": 0.91,
+   "start_s": 19.19,
+   "end_s": 31.19
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Alright, I'll tell um, her.",
+   "asr_confidence": 0.38,
+   "start_s": 32.61,
+   "end_s": 34.92
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Thank you for your time. Goodbye.",
+   "asr_confidence": 0.83,
+   "start_s": 35.39,
+   "end_s": 38.15
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "metadata": {
+  "call_id": "G0232",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-01-23T08:24:00+05:30",
+  "product": "home_loan",
+  "dpd": 8,
+  "total_outstanding_inr": 134400,
+  "overdue_amount_inr": 19200,
+  "customer_first_name": "Ritu",
+  "attempts_today": 1,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Hello, this is Meridian Bank's automated assistant. This call is recorded for quality and compliance. May I speak with Ritu Malhotra?",
+   "asr_confidence": 0.89,
+   "start_s": 1.0,
+   "end_s": 10.69
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "She is not at home right now. I'm her mother. What is this uh, regarding?",
+   "asr_confidence": 0.39,
+   "start_s": 11.52,
+   "end_s": 18.44
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "[noise] Could you please note our number?",
+   "asr_confidence": 0.53,
+   "start_s": 19.43,
+   "end_s": 22.66
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Yes, go ahead.",
+   "asr_confidence": 0.88,
+   "start_s": 24.0,
+   "end_s": 25.38
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Is there a good time to reach Ritu?",
+   "asr_confidence": 0.98,
+   "start_s": 26.62,
+   "end_s": 30.32
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Maybe in the evening.",
+   "asr_confidence": 0.83,
+   "start_s": 37.8,
+   "end_s": 39.65
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "I'm calling from Meridian Bank for Ritu. Could you ask them to call us back on 1800 555 0199? Thank you.",
+   "asr_confidence": 0.88,
+   "start_s": 40.12,
+   "end_s": 49.81
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "Alright, I'll tell her.",
+   "asr_confidence": 0.84,
+   "start_s": 50.37,
+   "end_s": 52.22
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "Thank you for your time. Goodbye.",
+   "asr_confidence": 0.91,
+   "start_s": 52.92,
+   "end_s": 55.69
+  }
+ ]
+}

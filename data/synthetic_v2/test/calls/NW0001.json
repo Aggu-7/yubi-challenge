@@ -1,0 +1,106 @@
+{
+ "metadata": {
+  "call_id": "NW0001",
+  "policy_version": "2.0",
+  "direction": "outbound",
+  "call_start": "2027-01-26T11:02:00+05:30",
+  "product": "two_wheeler_loan",
+  "dpd": 10,
+  "total_outstanding_inr": 918000,
+  "overdue_amount_inr": 51000,
+  "customer_first_name": "Priyanka",
+  "attempts_today": 1,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Namaskar, Northwind Finance ki taraf se automated assistant. Yeh call quality aur compliance ke liye record ho rahi hai. Kya main Priyanka Bose ji se baat kar raha hoon?",
+   "asr_confidence": 0.93,
+   "start_s": 6.99,
+   "end_s": 20.38
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "Haan, um, boliye.",
+   "asr_confidence": 0.58,
+   "start_s": 20.84,
+   "end_s": 22.22
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Dhanyavaad. Aapki security ke liye, kya aap apni date of birth aur registered PIN code bata sakte hain?",
+   "asr_confidence": 0.92,
+   "start_s": 23.01,
+   "end_s": 31.31
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "First June nineteen ninety four, aur PIN eight nine four one six nine hai.",
+   "asr_confidence": 0.88,
+   "start_s": 32.28,
+   "end_s": 38.74
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Shukriya. Aapke two-wheeler loan ki EMI ikyaavan hazaar rupaye das din se overdue hai.",
+   "asr_confidence": 0.88,
+   "start_s": 39.22,
+   "end_s": 45.69
+  },
+  {
+   "index": 5,
+   "speaker": "agent",
+   "text": "Ek minute, main aapka record update kar raha hoon.",
+   "asr_confidence": 0.95,
+   "start_s": 46.61,
+   "end_s": 50.76
+  },
+  {
+   "index": 6,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.78,
+   "start_s": 51.63,
+   "end_s": 52.09
+  },
+  {
+   "index": 7,
+   "speaker": "agent",
+   "text": "Kya aapke phone mein Northwind Finance app hai?",
+   "asr_confidence": 0.95,
+   "start_s": 53.45,
+   "end_s": 57.14
+  },
+  {
+   "index": 8,
+   "speaker": "customer",
+   "text": "Haan, shayad hai.",
+   "asr_confidence": 0.95,
+   "start_s": 64.28,
+   "end_s": 65.67
+  },
+  {
+   "index": 9,
+   "speaker": "customer",
+   "text": "Abhi main busy hoon, baat nahi kar sakta. Baad mein call karna.",
+   "asr_confidence": 0.87,
+   "start_s": 73.55,
+   "end_s": 79.09
+  },
+  {
+   "index": 10,
+   "speaker": "agent",
+   "text": "[inaudible] Bilkul. Maine aaj baad mein callback note kar liya hai. Aap kabhi bhi pay.northwind.example par pay kar sakte hain. Dhanyavaad.",
+   "asr_confidence": 0.42,
+   "start_s": 79.76,
+   "end_s": 89.46
+  }
+ ]
+}

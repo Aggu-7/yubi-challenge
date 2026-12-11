@@ -1,0 +1,170 @@
+{
+ "metadata": {
+  "call_id": "G0153",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-02-10T16:08:00+05:30",
+  "product": "personal_loan",
+  "dpd": 24,
+  "total_outstanding_inr": 27600,
+  "overdue_amount_inr": 4600,
+  "customer_first_name": "Pooja",
+  "attempts_today": 1,
+  "connected_today": 1,
+  "is_national_holiday": true
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Hello, this is Meridian Bank's automated assistant. This call is recorded for quality and compliance. May I speak with Pooja Iyer?",
+   "asr_confidence": 0.96,
+   "start_s": 1.34,
+   "end_s": 11.04
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "Speaking. What is this about?",
+   "asr_confidence": 0.94,
+   "start_s": 12.52,
+   "end_s": 14.82
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Thank you. For your security, could you please confirm your date of birth and your registered PIN code?",
+   "asr_confidence": 0.95,
+   "start_s": 24.86,
+   "end_s": 33.17
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Tenth March nineteen eighty eight, and the PIN is two six four nine eight four.",
+   "asr_confidence": 0.94,
+   "start_s": 34.53,
+   "end_s": 41.46
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Thank you. Your personal loan account ending 1664 has rupees four thousand six hundred overdue, and it is twenty four days past due.",
+   "asr_confidence": 0.85,
+   "start_s": 42.76,
+   "end_s": 53.38
+  },
+  {
+   "index": 5,
+   "speaker": "agent",
+   "text": "Is your registered email address still current?",
+   "asr_confidence": 0.9,
+   "start_s": 53.71,
+   "end_s": 56.95
+  },
+  {
+   "index": 6,
+   "speaker": "customer",
+   "text": "Yes, it hasn't changed.",
+   "asr_confidence": 0.88,
+   "start_s": 58.18,
+   "end_s": 60.03
+  },
+  {
+   "index": 7,
+   "speaker": "agent",
+   "text": "Are you able to hear me clearly?",
+   "asr_confidence": 0.91,
+   "start_s": 69.18,
+   "end_s": 72.41
+  },
+  {
+   "index": 8,
+   "speaker": "customer",
+   "text": "Yes, I can hear you.",
+   "asr_confidence": 0.93,
+   "start_s": 72.97,
+   "end_s": 75.28
+  },
+  {
+   "index": 9,
+   "speaker": "agent",
+   "text": "Is this still the best number to reach you?",
+   "asr_confidence": 0.89,
+   "start_s": 75.65,
+   "end_s": 79.8
+  },
+  {
+   "index": 10,
+   "speaker": "customer",
+   "text": "Yes, it is.",
+   "asr_confidence": 0.97,
+   "start_s": 80.33,
+   "end_s": 81.72
+  },
+  {
+   "index": 11,
+   "speaker": "agent",
+   "text": "Do you have the Meridian Bank app on your phone?",
+   "asr_confidence": 0.98,
+   "start_s": 83.1,
+   "end_s": 87.71
+  },
+  {
+   "index": 12,
+   "speaker": "customer",
+   "text": "Yes, I think so.",
+   "asr_confidence": 0.89,
+   "start_s": 89.14,
+   "end_s": 90.99
+  },
+  {
+   "index": 13,
+   "speaker": "agent",
+   "text": "Would you like updates in English or Hindi?",
+   "asr_confidence": 0.89,
+   "start_s": 91.9,
+   "end_s": 95.59
+  },
+  {
+   "index": 14,
+   "speaker": "customer",
+   "text": "English is fine.",
+   "asr_confidence": 0.94,
+   "start_s": 96.51,
+   "end_s": 97.89
+  },
+  {
+   "index": 15,
+   "speaker": "agent",
+   "text": "Just a moment while I update your record.",
+   "asr_confidence": 0.87,
+   "start_s": 98.68,
+   "end_s": 102.37
+  },
+  {
+   "index": 16,
+   "speaker": "customer",
+   "text": "Okay.",
+   "asr_confidence": 0.86,
+   "start_s": 103.46,
+   "end_s": 103.92
+  },
+  {
+   "index": 17,
+   "speaker": "customer",
+   "text": "I'm busy right now, I can't talk. Call me later.",
+   "asr_confidence": 0.93,
+   "start_s": 104.85,
+   "end_s": 109.46
+  },
+  {
+   "index": 18,
+   "speaker": "agent",
+   "text": "Of course. I've noted a callback for later today. You can pay anytime at pay.meridianbank.example. Thank you, goodbye.",
+   "asr_confidence": 0.94,
+   "start_s": 110.9,
+   "end_s": 119.2
+  }
+ ]
+}

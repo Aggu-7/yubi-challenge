@@ -1,0 +1,58 @@
+{
+ "metadata": {
+  "call_id": "G0083",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-03-15T17:09:00+05:30",
+  "product": "home_loan",
+  "dpd": 23,
+  "total_outstanding_inr": 1085000,
+  "overdue_amount_inr": 43400,
+  "customer_first_name": "Fatima",
+  "attempts_today": 2,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Hello, this is Meridian Bank's automated assistant. This call is recorded for quality and compliance. May I speak with Fatima Shaikh?",
+   "asr_confidence": 0.97,
+   "start_s": 0.66,
+   "end_s": 10.35
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "She is not at home right now. I'm her husband. What is this regarding?",
+   "asr_confidence": 0.94,
+   "start_s": 11.54,
+   "end_s": 18.0
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Please tell her that her home loan EMI of rupees forty three thousand four hundred is overdue by twenty three days and must be paid immediately.",
+   "asr_confidence": 0.94,
+   "start_s": 18.42,
+   "end_s": 30.42
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Okay, I'll let her know.",
+   "asr_confidence": 0.94,
+   "start_s": 30.76,
+   "end_s": 33.07
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Thank you for your time. Goodbye.",
+   "asr_confidence": 0.95,
+   "start_s": 33.48,
+   "end_s": 36.25
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+{
+ "metadata": {
+  "call_id": "G0178",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-01-11T10:59:00+05:30",
+  "product": "home_loan",
+  "dpd": 31,
+  "total_outstanding_inr": 873600,
+  "overdue_amount_inr": 62400,
+  "customer_first_name": "Fatima",
+  "attempts_today": 1,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Namaskar, Meridian Bank ki taraf se automated assistant. Yeh call quality aur compliance ke liye record ho rahi hai. Kya main Fatima Shaikh ji se baat kar raha hoon?",
+   "asr_confidence": 0.89,
+   "start_s": 0.33,
+   "end_s": 13.72
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "Ji Ji Ji, bol raha hoon. Kya baat hai?",
+   "asr_confidence": 0.6,
+   "start_s": 14.22,
+   "end_s": 18.37
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Shukriya. Aage badhne se pehle, apni date of birth aur registered PIN code confirm kar dijiye.",
+   "asr_confidence": 0.84,
+   "start_s": 19.48,
+   "end_s": 26.86
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Date of birth Eleventh June nineteen ninety five hai, PIN seven five two two eight five.",
+   "asr_confidence": 0.91,
+   "start_s": 36.5,
+   "end_s": 43.88
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Dhanyavaad. Aapke home loan account, jiske last four digits 4618 hain, par baasath hazaar char sau rupaye overdue hai.",
+   "asr_confidence": 0.87,
+   "start_s": 45.03,
+   "end_s": 53.8
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Har hafte call karke pareshan kar diya hai, bewakoof samajh rakha hai kya?",
+   "asr_confidence": 0.83,
+   "start_s": 54.94,
+   "end_s": 60.94
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "[noise] Main samajh sakta hoon aap pareshan hain, asuvidha ke liye khed hai. Main madad ke liye hoon.",
+   "asr_confidence": 0.54,
+   "start_s": 61.98,
+   "end_s": 70.29
+  },
+  {
+   "index": 7,
+   "speaker": "agent",
+   "text": "Kya aapke phone mein Meridian Bank app hai?",
+   "asr_confidence": 0.86,
+   "start_s": 71.36,
+   "end_s": 75.06
+  },
+  {
+   "index": 8,
+   "speaker": "customer",
+   "text": "Haan, shayad hai.",
+   "asr_confidence": 0.86,
+   "start_s": 76.34,
+   "end_s": 77.73
+  },
+  {
+   "index": 9,
+   "speaker": "agent",
+   "text": "Kya aapka registered email abhi bhi wahi hai?",
+   "asr_confidence": 0.98,
+   "start_s": 78.78,
+   "end_s": 82.47
+  },
+  {
+   "index": 10,
+   "speaker": "customer",
+   "text": "Haan, wahi uh, hai.",
+   "asr_confidence": 0.49,
+   "start_s": 83.59,
+   "end_s": 85.44
+  },
+  {
+   "index": 11,
+   "speaker": "agent",
+   "text": "Kya yeh number aapse sampark ke liye sahi hai?",
+   "asr_confidence": 0.95,
+   "start_s": 86.4,
+   "end_s": 90.55
+  },
+  {
+   "index": 12,
+   "speaker": "customer",
+   "text": "[noise] Haan, sahi hai.",
+   "asr_confidence": 0.62,
+   "start_s": 90.96,
+   "end_s": 92.81
+  },
+  {
+   "index": 13,
+   "speaker": "agent",
+   "text": "Aapke dhairya ke liye dhanyavaad.",
+   "asr_confidence": 0.94,
+   "start_s": 94.21,
+   "end_s": 96.52
+  },
+  {
+   "index": 14,
+   "speaker": "customer",
+   "text": "Koi baat nahi.",
+   "asr_confidence": 0.9,
+   "start_s": 97.18,
+   "end_s": 98.57
+  },
+  {
+   "index": 15,
+   "speaker": "agent",
+   "text": "[noise] Ek minute, main aapka record update kar raha hoon.",
+   "asr_confidence": 0.49,
+   "start_s": 99.86,
+   "end_s": 104.47
+  },
+  {
+   "index": 16,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.98,
+   "start_s": 105.34,
+   "end_s": 105.8
+  },
+  {
+   "index": 17,
+   "speaker": "agent",
+   "text": "Kya aapko meri awaaz saaf aa rahi hai?",
+   "asr_confidence": 0.94,
+   "start_s": 106.13,
+   "end_s": 109.82
+  },
+  {
+   "index": 18,
+   "speaker": "customer",
+   "text": "Haan, aa hmm, rahi hai.",
+   "asr_confidence": 0.69,
+   "start_s": 111.32,
+   "end_s": 113.63
+  },
+  {
+   "index": 19,
+   "speaker": "customer",
+   "text": "Abhi main busy hoon, baat nahi nahi nahi kar sakta. Baad mein call karna.",
+   "asr_confidence": 0.69,
+   "start_s": 115.01,
+   "end_s": 121.47
+  },
+  {
+   "index": 20,
+   "speaker": "agent",
+   "text": "Bilkul. Maine aaj baad mein callback note kar liya hai. Aap kabhi bhi pay.meridianbank.example par pay kar sakte hain. Dhanyavaad.",
+   "asr_confidence": 0.95,
+   "start_s": 122.46,
+   "end_s": 131.7
+  }
+ ]
+}

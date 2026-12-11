@@ -1,0 +1,90 @@
+{
+ "metadata": {
+  "call_id": "NW0030",
+  "policy_version": "2.0",
+  "direction": "outbound",
+  "call_start": "2027-01-10T13:25:00+05:30",
+  "product": "two_wheeler_loan",
+  "dpd": 35,
+  "total_outstanding_inr": 97000,
+  "overdue_amount_inr": 9700,
+  "customer_first_name": "Rohit",
+  "attempts_today": 1,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Good day, I'm the automated assistant calling from Northwind Finance. Please note this call is recorded for quality and compliance. Am I speaking with Rohit Joshi?",
+   "asr_confidence": 0.88,
+   "start_s": 0.41,
+   "end_s": 12.41
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "He is not at home right now. I'm his sister. What is this regarding?",
+   "asr_confidence": 0.92,
+   "start_s": 13.15,
+   "end_s": 19.61
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Could you please note our number?",
+   "asr_confidence": 0.98,
+   "start_s": 20.74,
+   "end_s": 23.5
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Yes, go ahead.",
+   "asr_confidence": 0.96,
+   "start_s": 24.57,
+   "end_s": 25.95
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Is there a good time to reach Rohit?",
+   "asr_confidence": 0.96,
+   "start_s": 27.14,
+   "end_s": 30.84
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Maybe in the evening.",
+   "asr_confidence": 0.96,
+   "start_s": 32.32,
+   "end_s": 34.17
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "I'm calling from Northwind Finance for Rohit. Could you ask them to call us back on 1800 444 0123? Thank you.",
+   "asr_confidence": 0.92,
+   "start_s": 35.1,
+   "end_s": 44.79
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "Okay, I'll let him know.",
+   "asr_confidence": 0.88,
+   "start_s": 45.98,
+   "end_s": 48.28
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "Thank you for your time. Goodbye.",
+   "asr_confidence": 0.9,
+   "start_s": 53.32,
+   "end_s": 56.09
+  }
+ ]
+}

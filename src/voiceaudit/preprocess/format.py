@@ -39,6 +39,7 @@ def call_facts(call: Call, policy: Policy) -> str:
     stage = policy.stage_for_dpd(md.dpd)
     reps = ", ".join(md.authorized_representatives) or "none"
     lines = [
+        f"bank: {policy.bank_name}",
         f"direction: {md.direction.value}",
         f"local_call_time: {md.call_start:%H:%M}",
         f"dpd: {md.dpd}",

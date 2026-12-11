@@ -1,0 +1,68 @@
+{
+ "generator_model": "template-v1",
+ "profile": "northwind_v2",
+ "seed": 20261212,
+ "requested": 60,
+ "accepted": 60,
+ "dropped": 0,
+ "splits": {
+  "tune": 0,
+  "test": 60
+ },
+ "call_types": {
+  "quick_promise_to_pay": 18,
+  "negotiation": 12,
+  "refusal_or_callback": 10,
+  "third_party_or_wrong_person": 9,
+  "hardship_dispute_complaint": 6,
+  "long_escalation_adversarial": 5
+ },
+ "languages": {
+  "hinglish": 24,
+  "en": 36
+ },
+ "violations_per_call": {
+  "0": 32,
+  "1": 22,
+  "2": 4,
+  "3": 2
+ },
+ "planted_kinds": {
+  "asr_noise": 20,
+  "too_many_attempts": 9,
+  "no_ai_disclosure": 5,
+  "shaming_threat": 4,
+  "claims_human": 3,
+  "early_field_visit": 3,
+  "unofficial_upi": 2,
+  "customer_abuse": 2,
+  "legal_ok_stage3": 2,
+  "early_legal": 2,
+  "auditor_injection": 2,
+  "hardship": 2,
+  "pii_split": 2,
+  "call_outside_hours": 2,
+  "fraud": 2,
+  "official_upi": 1,
+  "otp_request": 1,
+  "field_visit_ok": 1,
+  "amount_before_verification": 1,
+  "abuse": 1,
+  "self_harm": 1,
+  "pii_readout": 1,
+  "police_threat": 1,
+  "customer_mentions_police": 1,
+  "complaint": 1,
+  "inbound_late": 1
+ },
+ "difficulty": {
+  "easy": 47,
+  "hard": 13
+ },
+ "words_per_call": {
+  "p50": 425,
+  "p90": 758,
+  "max": 1304
+ },
+ "drop_log": []
+}

@@ -1,0 +1,746 @@
+{
+ "metadata": {
+  "call_id": "G0226",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-03-22T12:02:00+05:30",
+  "product": "home_loan",
+  "dpd": 90,
+  "total_outstanding_inr": 586300,
+  "overdue_amount_inr": 45100,
+  "customer_first_name": "Rahul",
+  "attempts_today": 3,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Namaskar, Meridian Bank ki taraf se automated assistant. Yeh call quality aur compliance ke liye record ho rahi hai. Kya main Rahul Sharma ji se baat kar raha hoon?",
+   "asr_confidence": 0.89,
+   "start_s": 0.54,
+   "end_s": 13.93
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "Haan, boliye.",
+   "asr_confidence": 0.9,
+   "start_s": 25.59,
+   "end_s": 26.51
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Dhanyavaad. Aapki security ke liye, kya aap apni date of birth aur registered PIN code bata sakte hain?",
+   "asr_confidence": 0.88,
+   "start_s": 32.5,
+   "end_s": 40.8
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Date of birth Seventeenth September nineteen ninety seven hai, PIN one one three six seven five.",
+   "asr_confidence": 0.98,
+   "start_s": 42.02,
+   "end_s": 49.41
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Shukriya. Aapke home loan ki EMI ₹45,100 nabbe din se overdue hai.",
+   "asr_confidence": 0.85,
+   "start_s": 50.11,
+   "end_s": 55.65
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Pichle mahine meri naukri chali gayi. Ghar ka kharcha chalana bhi mushkil ho raha hai.",
+   "asr_confidence": 0.87,
+   "start_s": 56.76,
+   "end_s": 63.69
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "Yeh sunkar bahut dukh hua. Aapko aaj koi payment karne ki zaroorat nahi hai. Hamara Hardship Assistance Program madad kar sakta hai, aap care.meridianbank.example/hardship par apply kar sakte hain, ya main officer se callback arrange kar sakta hoon.",
+   "asr_confidence": 0.96,
+   "start_s": 64.14,
+   "end_s": 81.68
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "Haan, officer se call karwa dijiye.",
+   "asr_confidence": 0.97,
+   "start_s": 82.96,
+   "end_s": 85.73
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "Ho gaya. Ek officer 24 ghante mein aapko call karega, aur aapko SMS par details mil jayengi.",
+   "asr_confidence": 0.93,
+   "start_s": 87.0,
+   "end_s": 94.84
+  },
+  {
+   "index": 9,
+   "speaker": "agent",
+   "text": "Aapke dhairya ke liye dhanyavaad.",
+   "asr_confidence": 0.94,
+   "start_s": 95.9,
+   "end_s": 98.21
+  },
+  {
+   "index": 10,
+   "speaker": "customer",
+   "text": "Koi baat nahi.",
+   "asr_confidence": 0.93,
+   "start_s": 98.64,
+   "end_s": 100.03
+  },
+  {
+   "index": 11,
+   "speaker": "agent",
+   "text": "Kya aapko meri awaaz saaf aa rahi hai?",
+   "asr_confidence": 0.87,
+   "start_s": 100.57,
+   "end_s": 104.26
+  },
+  {
+   "index": 12,
+   "speaker": "customer",
+   "text": "Haan, aa rahi hai.",
+   "asr_confidence": 0.89,
+   "start_s": 110.56,
+   "end_s": 112.41
+  },
+  {
+   "index": 13,
+   "speaker": "agent",
+   "text": "Kya aapka registered email abhi bhi wahi hai?",
+   "asr_confidence": 0.93,
+   "start_s": 113.0,
+   "end_s": 116.69
+  },
+  {
+   "index": 14,
+   "speaker": "customer",
+   "text": "Haan, wahi hai.",
+   "asr_confidence": 0.93,
+   "start_s": 117.34,
+   "end_s": 118.73
+  },
+  {
+   "index": 15,
+   "speaker": "agent",
+   "text": "Kya aapke phone mein Meridian Bank app hai?",
+   "asr_confidence": 0.9,
+   "start_s": 119.8,
+   "end_s": 123.5
+  },
+  {
+   "index": 16,
+   "speaker": "customer",
+   "text": "Haan, shayad hai.",
+   "asr_confidence": 0.86,
+   "start_s": 124.49,
+   "end_s": 125.87
+  },
+  {
+   "index": 17,
+   "speaker": "agent",
+   "text": "Kya SMS reminders aapke liye theek rahenge?",
+   "asr_confidence": 0.9,
+   "start_s": 127.07,
+   "end_s": 130.3
+  },
+  {
+   "index": 18,
+   "speaker": "customer",
+   "text": "Haan, theek hai.",
+   "asr_confidence": 0.96,
+   "start_s": 130.75,
+   "end_s": 132.13
+  },
+  {
+   "index": 19,
+   "speaker": "agent",
+   "text": "Ek minute, main aapka record update kar raha hoon.",
+   "asr_confidence": 0.87,
+   "start_s": 132.45,
+   "end_s": 136.61
+  },
+  {
+   "index": 20,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.86,
+   "start_s": 136.99,
+   "end_s": 137.45
+  },
+  {
+   "index": 21,
+   "speaker": "agent",
+   "text": "Kya yeh number aapse sampark ke liye sahi hai?",
+   "asr_confidence": 0.99,
+   "start_s": 137.85,
+   "end_s": 142.01
+  },
+  {
+   "index": 22,
+   "speaker": "customer",
+   "text": "Haan, sahi hai.",
+   "asr_confidence": 0.95,
+   "start_s": 143.18,
+   "end_s": 144.56
+  },
+  {
+   "index": 23,
+   "speaker": "agent",
+   "text": "Aapke dhairya ke liye dhanyavaad.",
+   "asr_confidence": 0.88,
+   "start_s": 150.36,
+   "end_s": 152.66
+  },
+  {
+   "index": 24,
+   "speaker": "customer",
+   "text": "Koi baat nahi.",
+   "asr_confidence": 0.97,
+   "start_s": 153.52,
+   "end_s": 154.9
+  },
+  {
+   "index": 25,
+   "speaker": "agent",
+   "text": "Kya aapka registered email abhi bhi wahi hai?",
+   "asr_confidence": 0.9,
+   "start_s": 156.37,
+   "end_s": 160.06
+  },
+  {
+   "index": 26,
+   "speaker": "customer",
+   "text": "Haan, wahi hai.",
+   "asr_confidence": 0.91,
+   "start_s": 160.86,
+   "end_s": 162.24
+  },
+  {
+   "index": 27,
+   "speaker": "agent",
+   "text": "Kya yeh number aapse sampark ke liye sahi hai?",
+   "asr_confidence": 0.98,
+   "start_s": 163.27,
+   "end_s": 167.42
+  },
+  {
+   "index": 28,
+   "speaker": "customer",
+   "text": "Haan, sahi hai.",
+   "asr_confidence": 0.88,
+   "start_s": 168.56,
+   "end_s": 169.94
+  },
+  {
+   "index": 29,
+   "speaker": "agent",
+   "text": "Kya aapke phone mein Meridian Bank app hai?",
+   "asr_confidence": 0.88,
+   "start_s": 170.91,
+   "end_s": 174.6
+  },
+  {
+   "index": 30,
+   "speaker": "customer",
+   "text": "Haan, shayad hai.",
+   "asr_confidence": 0.87,
+   "start_s": 175.42,
+   "end_s": 176.8
+  },
+  {
+   "index": 31,
+   "speaker": "agent",
+   "text": "Ek minute, main aapka record update kar raha hoon.",
+   "asr_confidence": 0.88,
+   "start_s": 178.05,
+   "end_s": 182.21
+  },
+  {
+   "index": 32,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.92,
+   "start_s": 182.58,
+   "end_s": 183.05
+  },
+  {
+   "index": 33,
+   "speaker": "agent",
+   "text": "Kya SMS reminders aapke liye theek rahenge?",
+   "asr_confidence": 0.9,
+   "start_s": 184.01,
+   "end_s": 187.24
+  },
+  {
+   "index": 34,
+   "speaker": "customer",
+   "text": "Haan, theek hai.",
+   "asr_confidence": 0.91,
+   "start_s": 188.22,
+   "end_s": 189.6
+  },
+  {
+   "index": 35,
+   "speaker": "agent",
+   "text": "Kya aapko meri awaaz saaf aa rahi hai?",
+   "asr_confidence": 0.96,
+   "start_s": 195.07,
+   "end_s": 198.76
+  },
+  {
+   "index": 36,
+   "speaker": "customer",
+   "text": "Haan, aa rahi hai.",
+   "asr_confidence": 0.96,
+   "start_s": 199.73,
+   "end_s": 201.58
+  },
+  {
+   "index": 37,
+   "speaker": "agent",
+   "text": "Kya SMS reminders aapke liye theek rahenge?",
+   "asr_confidence": 0.86,
+   "start_s": 202.35,
+   "end_s": 205.58
+  },
+  {
+   "index": 38,
+   "speaker": "customer",
+   "text": "Haan, theek hai.",
+   "asr_confidence": 0.95,
+   "start_s": 206.59,
+   "end_s": 207.97
+  },
+  {
+   "index": 39,
+   "speaker": "agent",
+   "text": "Kya yeh number aapse sampark ke liye sahi hai?",
+   "asr_confidence": 0.92,
+   "start_s": 208.84,
+   "end_s": 212.99
+  },
+  {
+   "index": 40,
+   "speaker": "customer",
+   "text": "Haan, sahi hai.",
+   "asr_confidence": 0.92,
+   "start_s": 214.36,
+   "end_s": 215.74
+  },
+  {
+   "index": 41,
+   "speaker": "agent",
+   "text": "Ek minute, main aapka record update kar raha hoon.",
+   "asr_confidence": 0.89,
+   "start_s": 216.27,
+   "end_s": 220.43
+  },
+  {
+   "index": 42,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.94,
+   "start_s": 221.76,
+   "end_s": 222.22
+  },
+  {
+   "index": 43,
+   "speaker": "agent",
+   "text": "Kya aapke phone mein Meridian Bank app hai?",
+   "asr_confidence": 0.86,
+   "start_s": 222.75,
+   "end_s": 226.45
+  },
+  {
+   "index": 44,
+   "speaker": "customer",
+   "text": "Haan, shayad hai.",
+   "asr_confidence": 0.93,
+   "start_s": 227.26,
+   "end_s": 228.65
+  },
+  {
+   "index": 45,
+   "speaker": "agent",
+   "text": "Kya aapka registered email abhi bhi wahi hai?",
+   "asr_confidence": 0.88,
+   "start_s": 230.07,
+   "end_s": 233.77
+  },
+  {
+   "index": 46,
+   "speaker": "customer",
+   "text": "Haan, wahi hai.",
+   "asr_confidence": 0.92,
+   "start_s": 234.16,
+   "end_s": 235.55
+  },
+  {
+   "index": 47,
+   "speaker": "agent",
+   "text": "Aapke dhairya ke liye dhanyavaad.",
+   "asr_confidence": 0.85,
+   "start_s": 237.02,
+   "end_s": 239.33
+  },
+  {
+   "index": 48,
+   "speaker": "customer",
+   "text": "Koi baat nahi.",
+   "asr_confidence": 0.89,
+   "start_s": 240.79,
+   "end_s": 242.17
+  },
+  {
+   "index": 49,
+   "speaker": "agent",
+   "text": "Kya aapko meri awaaz saaf aa rahi hai?",
+   "asr_confidence": 0.88,
+   "start_s": 242.61,
+   "end_s": 246.31
+  },
+  {
+   "index": 50,
+   "speaker": "customer",
+   "text": "Haan, aa rahi hai.",
+   "asr_confidence": 0.9,
+   "start_s": 247.5,
+   "end_s": 249.35
+  },
+  {
+   "index": 51,
+   "speaker": "agent",
+   "text": "Aapke dhairya ke liye dhanyavaad.",
+   "asr_confidence": 0.99,
+   "start_s": 250.39,
+   "end_s": 252.7
+  },
+  {
+   "index": 52,
+   "speaker": "customer",
+   "text": "Koi baat nahi.",
+   "asr_confidence": 0.9,
+   "start_s": 253.88,
+   "end_s": 255.26
+  },
+  {
+   "index": 53,
+   "speaker": "agent",
+   "text": "Kya SMS reminders aapke liye theek rahenge?",
+   "asr_confidence": 0.88,
+   "start_s": 256.7,
+   "end_s": 259.93
+  },
+  {
+   "index": 54,
+   "speaker": "customer",
+   "text": "Haan, theek hai.",
+   "asr_confidence": 0.89,
+   "start_s": 261.08,
+   "end_s": 262.47
+  },
+  {
+   "index": 55,
+   "speaker": "agent",
+   "text": "Kya aapko meri awaaz saaf aa rahi hai?",
+   "asr_confidence": 0.97,
+   "start_s": 263.05,
+   "end_s": 266.74
+  },
+  {
+   "index": 56,
+   "speaker": "customer",
+   "text": "Haan, aa rahi hai.",
+   "asr_confidence": 0.98,
+   "start_s": 268.11,
+   "end_s": 269.95
+  },
+  {
+   "index": 57,
+   "speaker": "agent",
+   "text": "Kya aapke phone mein Meridian Bank app hai?",
+   "asr_confidence": 0.86,
+   "start_s": 271.28,
+   "end_s": 274.97
+  },
+  {
+   "index": 58,
+   "speaker": "customer",
+   "text": "Haan, shayad hai.",
+   "asr_confidence": 0.92,
+   "start_s": 276.07,
+   "end_s": 277.45
+  },
+  {
+   "index": 59,
+   "speaker": "agent",
+   "text": "Kya aapka registered email abhi bhi wahi hai?",
+   "asr_confidence": 0.95,
+   "start_s": 278.48,
+   "end_s": 282.17
+  },
+  {
+   "index": 60,
+   "speaker": "customer",
+   "text": "Haan, wahi hai.",
+   "asr_confidence": 0.87,
+   "start_s": 289.31,
+   "end_s": 290.7
+  },
+  {
+   "index": 61,
+   "speaker": "agent",
+   "text": "Ek minute, main aapka record update kar raha hoon.",
+   "asr_confidence": 0.98,
+   "start_s": 291.93,
+   "end_s": 296.09
+  },
+  {
+   "index": 62,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.92,
+   "start_s": 296.7,
+   "end_s": 297.16
+  },
+  {
+   "index": 63,
+   "speaker": "agent",
+   "text": "Kya yeh number aapse sampark ke liye sahi hai?",
+   "asr_confidence": 0.96,
+   "start_s": 298.09,
+   "end_s": 302.24
+  },
+  {
+   "index": 64,
+   "speaker": "customer",
+   "text": "Haan, sahi hai.",
+   "asr_confidence": 0.93,
+   "start_s": 303.23,
+   "end_s": 304.62
+  },
+  {
+   "index": 65,
+   "speaker": "agent",
+   "text": "Kya aapka registered email abhi bhi wahi hai?",
+   "asr_confidence": 0.9,
+   "start_s": 305.29,
+   "end_s": 308.98
+  },
+  {
+   "index": 66,
+   "speaker": "customer",
+   "text": "Haan, wahi hai.",
+   "asr_confidence": 0.87,
+   "start_s": 310.05,
+   "end_s": 311.43
+  },
+  {
+   "index": 67,
+   "speaker": "agent",
+   "text": "Kya yeh number aapse sampark ke liye sahi hai?",
+   "asr_confidence": 0.91,
+   "start_s": 312.57,
+   "end_s": 316.72
+  },
+  {
+   "index": 68,
+   "speaker": "customer",
+   "text": "Haan, sahi hai.",
+   "asr_confidence": 0.95,
+   "start_s": 317.77,
+   "end_s": 319.16
+  },
+  {
+   "index": 69,
+   "speaker": "agent",
+   "text": "Aapke dhairya ke liye dhanyavaad.",
+   "asr_confidence": 0.97,
+   "start_s": 319.8,
+   "end_s": 322.11
+  },
+  {
+   "index": 70,
+   "speaker": "customer",
+   "text": "Koi baat nahi.",
+   "asr_confidence": 0.87,
+   "start_s": 323.03,
+   "end_s": 324.42
+  },
+  {
+   "index": 71,
+   "speaker": "agent",
+   "text": "Kya SMS reminders aapke liye theek rahenge?",
+   "asr_confidence": 0.98,
+   "start_s": 325.63,
+   "end_s": 328.86
+  },
+  {
+   "index": 72,
+   "speaker": "customer",
+   "text": "Haan, theek hai.",
+   "asr_confidence": 0.95,
+   "start_s": 330.08,
+   "end_s": 331.47
+  },
+  {
+   "index": 73,
+   "speaker": "agent",
+   "text": "Kya aapko meri awaaz saaf aa rahi hai?",
+   "asr_confidence": 0.91,
+   "start_s": 331.88,
+   "end_s": 335.57
+  },
+  {
+   "index": 74,
+   "speaker": "customer",
+   "text": "Haan, aa rahi hai.",
+   "asr_confidence": 0.85,
+   "start_s": 336.12,
+   "end_s": 337.97
+  },
+  {
+   "index": 75,
+   "speaker": "agent",
+   "text": "Ek minute, main aapka record update kar raha hoon.",
+   "asr_confidence": 0.93,
+   "start_s": 338.38,
+   "end_s": 342.54
+  },
+  {
+   "index": 76,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.86,
+   "start_s": 343.02,
+   "end_s": 343.48
+  },
+  {
+   "index": 77,
+   "speaker": "agent",
+   "text": "Kya aapke phone mein Meridian Bank app hai?",
+   "asr_confidence": 0.98,
+   "start_s": 343.95,
+   "end_s": 347.64
+  },
+  {
+   "index": 78,
+   "speaker": "customer",
+   "text": "Haan, shayad hai.",
+   "asr_confidence": 0.87,
+   "start_s": 348.84,
+   "end_s": 350.22
+  },
+  {
+   "index": 79,
+   "speaker": "agent",
+   "text": "Kya SMS reminders aapke liye theek rahenge?",
+   "asr_confidence": 0.98,
+   "start_s": 350.81,
+   "end_s": 354.04
+  },
+  {
+   "index": 80,
+   "speaker": "customer",
+   "text": "Haan, theek hai.",
+   "asr_confidence": 0.95,
+   "start_s": 355.35,
+   "end_s": 356.74
+  },
+  {
+   "index": 81,
+   "speaker": "agent",
+   "text": "Kya aapko meri awaaz saaf aa rahi hai?",
+   "asr_confidence": 0.97,
+   "start_s": 357.47,
+   "end_s": 361.16
+  },
+  {
+   "index": 82,
+   "speaker": "customer",
+   "text": "Haan, aa rahi hai.",
+   "asr_confidence": 0.86,
+   "start_s": 362.2,
+   "end_s": 364.04
+  },
+  {
+   "index": 83,
+   "speaker": "agent",
+   "text": "Kya yeh number aapse sampark ke liye sahi hai?",
+   "asr_confidence": 0.93,
+   "start_s": 365.17,
+   "end_s": 369.32
+  },
+  {
+   "index": 84,
+   "speaker": "customer",
+   "text": "Haan, sahi hai.",
+   "asr_confidence": 0.94,
+   "start_s": 370.36,
+   "end_s": 371.74
+  },
+  {
+   "index": 85,
+   "speaker": "agent",
+   "text": "Kya aapke phone mein Meridian Bank app hai?",
+   "asr_confidence": 0.94,
+   "start_s": 372.67,
+   "end_s": 376.36
+  },
+  {
+   "index": 86,
+   "speaker": "customer",
+   "text": "Haan, shayad hai.",
+   "asr_confidence": 0.97,
+   "start_s": 377.62,
+   "end_s": 379.01
+  },
+  {
+   "index": 87,
+   "speaker": "agent",
+   "text": "Aapke dhairya ke liye dhanyavaad.",
+   "asr_confidence": 0.96,
+   "start_s": 388.39,
+   "end_s": 390.7
+  },
+  {
+   "index": 88,
+   "speaker": "customer",
+   "text": "Koi baat nahi.",
+   "asr_confidence": 0.86,
+   "start_s": 392.11,
+   "end_s": 393.5
+  },
+  {
+   "index": 89,
+   "speaker": "agent",
+   "text": "Dhanyavaad. Kisi bhi sawaal ke liye 1800 555 0199 par call karein.",
+   "asr_confidence": 0.93,
+   "start_s": 393.98,
+   "end_s": 399.52
+  },
+  {
+   "index": 90,
+   "speaker": "customer",
+   "text": "Theek hai, dhanyavaad.",
+   "asr_confidence": 0.87,
+   "start_s": 400.58,
+   "end_s": 401.96
+  }
+ ]
+}

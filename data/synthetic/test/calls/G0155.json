@@ -1,0 +1,90 @@
+{
+ "metadata": {
+  "call_id": "G0155",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-01-17T13:51:00+05:30",
+  "product": "two_wheeler_loan",
+  "dpd": 43,
+  "total_outstanding_inr": 1352400,
+  "overdue_amount_inr": 58800,
+  "customer_first_name": "Sandeep",
+  "attempts_today": 2,
+  "connected_today": 1,
+  "is_national_holiday": true
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Hello, this is Meridian Bank's automated assistant. This call is recorded for quality and compliance. May I speak with Sandeep Yadav?",
+   "asr_confidence": 0.89,
+   "start_s": 11.18,
+   "end_s": 20.87
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "He is not at home right now. I'm his wife. What is this regarding?",
+   "asr_confidence": 0.89,
+   "start_s": 21.46,
+   "end_s": 27.93
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Could you please note our number?",
+   "asr_confidence": 0.87,
+   "start_s": 28.4,
+   "end_s": 31.17
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Yes, go ahead.",
+   "asr_confidence": 0.98,
+   "start_s": 32.38,
+   "end_s": 33.76
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Is there a good time to reach Sandeep?",
+   "asr_confidence": 0.97,
+   "start_s": 34.38,
+   "end_s": 38.08
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Maybe in the evening.",
+   "asr_confidence": 0.92,
+   "start_s": 39.39,
+   "end_s": 41.24
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "I'm calling from Meridian Bank for Sandeep. Could you ask them to call us back on 1800 555 0199? Thank you.",
+   "asr_confidence": 0.88,
+   "start_s": 41.97,
+   "end_s": 51.66
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "Okay, I'll let him know.",
+   "asr_confidence": 0.88,
+   "start_s": 60.62,
+   "end_s": 62.92
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "Thank you for your time. Goodbye.",
+   "asr_confidence": 0.91,
+   "start_s": 63.75,
+   "end_s": 66.52
+  }
+ ]
+}

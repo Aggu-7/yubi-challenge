@@ -1,0 +1,90 @@
+{
+ "metadata": {
+  "call_id": "G0217",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-01-26T15:19:00+05:30",
+  "product": "credit_card",
+  "dpd": 25,
+  "total_outstanding_inr": 508300,
+  "overdue_amount_inr": 22100,
+  "customer_first_name": "Rohit",
+  "attempts_today": 3,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Good day, I'm the automated assistant calling from Meridian Bank. Please note this call is recorded for quality and compliance. Am I speaking with Rohit Joshi?",
+   "asr_confidence": 0.87,
+   "start_s": 0.88,
+   "end_s": 12.88
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "He is not at home right now. I'm his wife. What is this regarding?",
+   "asr_confidence": 0.91,
+   "start_s": 14.27,
+   "end_s": 20.73
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Could you please note our number?",
+   "asr_confidence": 0.96,
+   "start_s": 21.06,
+   "end_s": 23.82
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Yes, go ahead.",
+   "asr_confidence": 0.92,
+   "start_s": 24.38,
+   "end_s": 25.77
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Is there a good time to reach Rohit?",
+   "asr_confidence": 0.96,
+   "start_s": 26.34,
+   "end_s": 30.03
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Maybe in the evening.",
+   "asr_confidence": 0.87,
+   "start_s": 31.06,
+   "end_s": 32.9
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "I'm calling from Meridian Bank for Rohit. Could you ask them to call us back on 1800 555 0199? Thank you.",
+   "asr_confidence": 0.87,
+   "start_s": 33.51,
+   "end_s": 43.2
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "Alright, I'll tell him.",
+   "asr_confidence": 0.91,
+   "start_s": 43.74,
+   "end_s": 45.59
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "Thank you for your time. Goodbye.",
+   "asr_confidence": 0.89,
+   "start_s": 47.04,
+   "end_s": 49.81
+  }
+ ]
+}

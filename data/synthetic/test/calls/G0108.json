@@ -1,0 +1,90 @@
+{
+ "metadata": {
+  "call_id": "G0108",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-01-20T08:16:00+05:30",
+  "product": "two_wheeler_loan",
+  "dpd": 2,
+  "total_outstanding_inr": 101600,
+  "overdue_amount_inr": 25400,
+  "customer_first_name": "Neha",
+  "attempts_today": 3,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Hello, this is Meridian Bank's automated assistant. This call is recorded for quality and compliance. May I speak with Neha Kapoor?",
+   "asr_confidence": 0.96,
+   "start_s": 0.9,
+   "end_s": 10.59
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "She is not available. This is her mother speaking.",
+   "asr_confidence": 0.95,
+   "start_s": 18.29,
+   "end_s": 22.45
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Could you please note our number?",
+   "asr_confidence": 0.96,
+   "start_s": 23.47,
+   "end_s": 26.24
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Yes, go ahead.",
+   "asr_confidence": 0.98,
+   "start_s": 32.5,
+   "end_s": 33.88
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Is there a good time to reach Neha?",
+   "asr_confidence": 0.95,
+   "start_s": 35.06,
+   "end_s": 38.76
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Maybe in the evening.",
+   "asr_confidence": 0.89,
+   "start_s": 39.49,
+   "end_s": 41.34
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "I'm calling from Meridian Bank for Neha. Could you ask them to call us back on 1800 555 0199? Thank you.",
+   "asr_confidence": 0.96,
+   "start_s": 42.76,
+   "end_s": 52.45
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "Alright, I'll tell her.",
+   "asr_confidence": 0.92,
+   "start_s": 53.27,
+   "end_s": 55.12
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "Thank you for your time. Goodbye.",
+   "asr_confidence": 0.94,
+   "start_s": 55.68,
+   "end_s": 58.45
+  }
+ ]
+}

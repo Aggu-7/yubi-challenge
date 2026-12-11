@@ -1,0 +1,90 @@
+{
+ "metadata": {
+  "call_id": "G0309",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-01-30T12:41:00+05:30",
+  "product": "personal_loan",
+  "dpd": 29,
+  "total_outstanding_inr": 213500,
+  "overdue_amount_inr": 42700,
+  "customer_first_name": "Meera",
+  "attempts_today": 2,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Good day, I'm the automated assistant calling from Meridian Bank. Please note this call is recorded for quality and compliance. Am I speaking with Meera Nair?",
+   "asr_confidence": 0.95,
+   "start_s": 1.07,
+   "end_s": 13.07
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "She is not available. This is her brother speaking.",
+   "asr_confidence": 0.96,
+   "start_s": 14.29,
+   "end_s": 18.45
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Could you please note our number?",
+   "asr_confidence": 0.87,
+   "start_s": 19.89,
+   "end_s": 22.66
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Yes, go ahead.",
+   "asr_confidence": 0.89,
+   "start_s": 23.62,
+   "end_s": 25.0
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Is there a good time to reach Meera?",
+   "asr_confidence": 0.95,
+   "start_s": 25.58,
+   "end_s": 29.28
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Maybe in the evening.",
+   "asr_confidence": 0.86,
+   "start_s": 29.62,
+   "end_s": 31.46
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "I'm calling from Meridian Bank for Meera. Could you ask them to call us back on 1800 555 0199? Thank you.",
+   "asr_confidence": 0.98,
+   "start_s": 32.42,
+   "end_s": 42.11
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "Alright, I'll tell her.",
+   "asr_confidence": 0.87,
+   "start_s": 43.04,
+   "end_s": 44.89
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "Thank you for your time. Goodbye.",
+   "asr_confidence": 0.98,
+   "start_s": 45.76,
+   "end_s": 48.53
+  }
+ ]
+}

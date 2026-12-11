@@ -1,0 +1,90 @@
+{
+ "metadata": {
+  "call_id": "G0059",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-01-18T09:57:00+05:30",
+  "product": "home_loan",
+  "dpd": 59,
+  "total_outstanding_inr": 1460000,
+  "overdue_amount_inr": 58400,
+  "customer_first_name": "Vikram",
+  "attempts_today": 1,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Hello, this is Meridian Bank's automated assistant. This call is recorded for quality and compliance. May I speak with Vikram Rao?",
+   "asr_confidence": 0.89,
+   "start_s": 1.27,
+   "end_s": 10.97
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "He is not available. This is his mother speaking.",
+   "asr_confidence": 0.93,
+   "start_s": 12.06,
+   "end_s": 16.21
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Is there a good time to reach Vikram?",
+   "asr_confidence": 0.91,
+   "start_s": 16.67,
+   "end_s": 20.36
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Maybe in the evening.",
+   "asr_confidence": 0.85,
+   "start_s": 21.69,
+   "end_s": 23.54
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Could you please note our number?",
+   "asr_confidence": 0.85,
+   "start_s": 24.22,
+   "end_s": 26.99
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Yes, go ahead.",
+   "asr_confidence": 0.92,
+   "start_s": 28.29,
+   "end_s": 29.68
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "I'm calling from Meridian Bank for Vikram. Could you ask them to call us back on 1800 555 0199? Thank you.",
+   "asr_confidence": 0.97,
+   "start_s": 30.59,
+   "end_s": 40.28
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "Alright, I'll tell him.",
+   "asr_confidence": 0.89,
+   "start_s": 41.56,
+   "end_s": 43.41
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "Thank you for your time. Goodbye.",
+   "asr_confidence": 0.85,
+   "start_s": 44.12,
+   "end_s": 46.89
+  }
+ ]
+}

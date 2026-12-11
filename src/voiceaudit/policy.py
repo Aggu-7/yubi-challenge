@@ -18,6 +18,7 @@ class Policy(BaseModel):
 
     version: str
     source: str
+    bank_name: str = "the bank"
     stages: dict[int, tuple[int, int | None]]
     official_channels: dict[str, tuple[str, ...]]
     limits: dict[str, Any]

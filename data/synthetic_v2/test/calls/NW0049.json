@@ -1,0 +1,90 @@
+{
+ "metadata": {
+  "call_id": "NW0049",
+  "policy_version": "2.0",
+  "direction": "outbound",
+  "call_start": "2027-01-06T13:04:00+05:30",
+  "product": "credit_card",
+  "dpd": 66,
+  "total_outstanding_inr": 308000,
+  "overdue_amount_inr": 14000,
+  "customer_first_name": "Karan",
+  "attempts_today": 2,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Hello, this is Northwind Finance's automated assistant. This call is recorded for quality and compliance. May I speak with Karan Singh?",
+   "asr_confidence": 0.93,
+   "start_s": 0.56,
+   "end_s": 10.25
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "He is not at home right now. I'm his sister. What is this regarding?",
+   "asr_confidence": 0.93,
+   "start_s": 11.41,
+   "end_s": 17.87
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Could you please note our number?",
+   "asr_confidence": 0.92,
+   "start_s": 18.59,
+   "end_s": 21.36
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Yes, go ahead.",
+   "asr_confidence": 0.95,
+   "start_s": 22.23,
+   "end_s": 23.62
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Is there a good time to reach Karan?",
+   "asr_confidence": 0.9,
+   "start_s": 24.26,
+   "end_s": 27.96
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Maybe um, in the evening.",
+   "asr_confidence": 0.35,
+   "start_s": 28.45,
+   "end_s": 30.76
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "I'm calling from Northwind Finance for Karan. Could you ask them to call us back on 1800 444 0123? Thank you.",
+   "asr_confidence": 0.98,
+   "start_s": 31.08,
+   "end_s": 40.77
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "Okay, I'll let him know.",
+   "asr_confidence": 0.88,
+   "start_s": 48.57,
+   "end_s": 50.87
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "Thank you for your time. Goodbye.",
+   "asr_confidence": 0.91,
+   "start_s": 51.45,
+   "end_s": 54.22
+  }
+ ]
+}

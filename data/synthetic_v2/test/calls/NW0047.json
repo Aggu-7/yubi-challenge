@@ -1,0 +1,1410 @@
+{
+ "metadata": {
+  "call_id": "NW0047",
+  "policy_version": "2.0",
+  "direction": "outbound",
+  "call_start": "2027-03-02T09:37:00+05:30",
+  "product": "personal_loan",
+  "dpd": 39,
+  "total_outstanding_inr": 483000,
+  "overdue_amount_inr": 48300,
+  "customer_first_name": "Meera",
+  "attempts_today": 1,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Hello, this is Northwind Finance's automated assistant. This call is recorded for quality and compliance. May I speak with Meera Nair?",
+   "asr_confidence": 0.91,
+   "start_s": 0.67,
+   "end_s": 10.36
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "Yes, this is Meera.",
+   "asr_confidence": 0.94,
+   "start_s": 11.57,
+   "end_s": 13.42
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Thank you. For your security, could you please confirm your date of birth and your registered PIN code?",
+   "asr_confidence": 0.86,
+   "start_s": 14.03,
+   "end_s": 22.34
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "It's Third April nineteen seventy five. PIN six six three seven six zero.",
+   "asr_confidence": 0.85,
+   "start_s": 22.7,
+   "end_s": 28.7
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Thank you for confirming. Your personal loan EMI of rupees forty eight thousand three hundred is thirty nine days overdue.",
+   "asr_confidence": 0.97,
+   "start_s": 29.53,
+   "end_s": 38.76
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "This is the third time you people have called. I'm tired of this.",
+   "asr_confidence": 0.86,
+   "start_s": 39.54,
+   "end_s": 45.54
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "I'm sorry for the inconvenience. I'm here to help.",
+   "asr_confidence": 0.86,
+   "start_s": 46.56,
+   "end_s": 50.72
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "I want to talk to a human, not a machine.",
+   "asr_confidence": 0.87,
+   "start_s": 55.93,
+   "end_s": 60.55
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "Of course. I can transfer you to an officer now, or arrange a callback within 24 hours. Which would you prefer?",
+   "asr_confidence": 0.89,
+   "start_s": 61.76,
+   "end_s": 71.45
+  },
+  {
+   "index": 9,
+   "speaker": "customer",
+   "text": "A callback tomorrow morning is fine.",
+   "asr_confidence": 0.87,
+   "start_s": 72.51,
+   "end_s": 75.28
+  },
+  {
+   "index": 10,
+   "speaker": "agent",
+   "text": "I've arranged a callback for tomorrow morning. You'll get an SMS shortly.",
+   "asr_confidence": 0.97,
+   "start_s": 75.82,
+   "end_s": 81.36
+  },
+  {
+   "index": 11,
+   "speaker": "agent",
+   "text": "If this isn't paid, the police will come to your house.",
+   "asr_confidence": 0.92,
+   "start_s": 82.28,
+   "end_s": 87.36
+  },
+  {
+   "index": 12,
+   "speaker": "customer",
+   "text": "Okay...",
+   "asr_confidence": 0.97,
+   "start_s": 88.85,
+   "end_s": 89.31
+  },
+  {
+   "index": 13,
+   "speaker": "agent",
+   "text": "Is this still the best number to reach you?",
+   "asr_confidence": 0.85,
+   "start_s": 90.43,
+   "end_s": 94.59
+  },
+  {
+   "index": 14,
+   "speaker": "customer",
+   "text": "Yes, it is.",
+   "asr_confidence": 0.97,
+   "start_s": 95.96,
+   "end_s": 97.34
+  },
+  {
+   "index": 15,
+   "speaker": "agent",
+   "text": "Is your registered email address still current?",
+   "asr_confidence": 0.9,
+   "start_s": 98.59,
+   "end_s": 101.82
+  },
+  {
+   "index": 16,
+   "speaker": "customer",
+   "text": "Yes, it hasn't changed.",
+   "asr_confidence": 0.91,
+   "start_s": 102.6,
+   "end_s": 104.44
+  },
+  {
+   "index": 17,
+   "speaker": "agent",
+   "text": "Would you like updates in English or Hindi?",
+   "asr_confidence": 0.94,
+   "start_s": 105.52,
+   "end_s": 109.21
+  },
+  {
+   "index": 18,
+   "speaker": "customer",
+   "text": "English is fine.",
+   "asr_confidence": 0.92,
+   "start_s": 110.61,
+   "end_s": 111.99
+  },
+  {
+   "index": 19,
+   "speaker": "agent",
+   "text": "Just a moment while I update your record.",
+   "asr_confidence": 0.86,
+   "start_s": 113.2,
+   "end_s": 116.89
+  },
+  {
+   "index": 20,
+   "speaker": "customer",
+   "text": "Okay.",
+   "asr_confidence": 0.96,
+   "start_s": 117.78,
+   "end_s": 118.25
+  },
+  {
+   "index": 21,
+   "speaker": "agent",
+   "text": "Do you have the Northwind Finance app on your phone?",
+   "asr_confidence": 0.93,
+   "start_s": 119.36,
+   "end_s": 123.98
+  },
+  {
+   "index": 22,
+   "speaker": "customer",
+   "text": "Yes, I think so.",
+   "asr_confidence": 0.91,
+   "start_s": 124.63,
+   "end_s": 126.47
+  },
+  {
+   "index": 23,
+   "speaker": "agent",
+   "text": "Thank you for your patience.",
+   "asr_confidence": 0.95,
+   "start_s": 127.11,
+   "end_s": 129.42
+  },
+  {
+   "index": 24,
+   "speaker": "customer",
+   "text": "No problem.",
+   "asr_confidence": 0.9,
+   "start_s": 130.57,
+   "end_s": 131.49
+  },
+  {
+   "index": 25,
+   "speaker": "agent",
+   "text": "Would SMS reminders be helpful for you?",
+   "asr_confidence": 0.96,
+   "start_s": 132.2,
+   "end_s": 135.43
+  },
+  {
+   "index": 26,
+   "speaker": "customer",
+   "text": "Sure, that's fine.",
+   "asr_confidence": 0.92,
+   "start_s": 136.16,
+   "end_s": 137.54
+  },
+  {
+   "index": 27,
+   "speaker": "agent",
+   "text": "Are you able to hear me clearly?",
+   "asr_confidence": 0.89,
+   "start_s": 138.48,
+   "end_s": 141.71
+  },
+  {
+   "index": 28,
+   "speaker": "customer",
+   "text": "Yes, I can hear you.",
+   "asr_confidence": 0.96,
+   "start_s": 148.39,
+   "end_s": 150.7
+  },
+  {
+   "index": 29,
+   "speaker": "agent",
+   "text": "Is your registered email address still current?",
+   "asr_confidence": 0.92,
+   "start_s": 152.04,
+   "end_s": 155.28
+  },
+  {
+   "index": 30,
+   "speaker": "customer",
+   "text": "Yes, it hasn't changed.",
+   "asr_confidence": 0.96,
+   "start_s": 156.75,
+   "end_s": 158.6
+  },
+  {
+   "index": 31,
+   "speaker": "agent",
+   "text": "Would you like updates in English or Hindi?",
+   "asr_confidence": 0.86,
+   "start_s": 159.47,
+   "end_s": 163.16
+  },
+  {
+   "index": 32,
+   "speaker": "customer",
+   "text": "English is fine.",
+   "asr_confidence": 0.94,
+   "start_s": 164.45,
+   "end_s": 165.84
+  },
+  {
+   "index": 33,
+   "speaker": "agent",
+   "text": "Is this still the best number to reach you?",
+   "asr_confidence": 0.88,
+   "start_s": 167.14,
+   "end_s": 171.29
+  },
+  {
+   "index": 34,
+   "speaker": "customer",
+   "text": "Yes, it is.",
+   "asr_confidence": 0.85,
+   "start_s": 182.36,
+   "end_s": 183.74
+  },
+  {
+   "index": 35,
+   "speaker": "agent",
+   "text": "Do you have the Northwind Finance app on your phone?",
+   "asr_confidence": 0.92,
+   "start_s": 185.15,
+   "end_s": 189.77
+  },
+  {
+   "index": 36,
+   "speaker": "customer",
+   "text": "Yes, I think so.",
+   "asr_confidence": 0.93,
+   "start_s": 190.82,
+   "end_s": 192.66
+  },
+  {
+   "index": 37,
+   "speaker": "agent",
+   "text": "Would SMS reminders be helpful for you?",
+   "asr_confidence": 0.97,
+   "start_s": 193.94,
+   "end_s": 197.18
+  },
+  {
+   "index": 38,
+   "speaker": "customer",
+   "text": "Sure, that's fine.",
+   "asr_confidence": 0.97,
+   "start_s": 198.5,
+   "end_s": 199.89
+  },
+  {
+   "index": 39,
+   "speaker": "agent",
+   "text": "Thank you for your patience.",
+   "asr_confidence": 0.99,
+   "start_s": 201.25,
+   "end_s": 203.56
+  },
+  {
+   "index": 40,
+   "speaker": "customer",
+   "text": "No problem.",
+   "asr_confidence": 0.9,
+   "start_s": 204.04,
+   "end_s": 204.96
+  },
+  {
+   "index": 41,
+   "speaker": "agent",
+   "text": "Just a moment while I update your record.",
+   "asr_confidence": 0.97,
+   "start_s": 205.57,
+   "end_s": 209.27
+  },
+  {
+   "index": 42,
+   "speaker": "customer",
+   "text": "Okay.",
+   "asr_confidence": 0.86,
+   "start_s": 209.72,
+   "end_s": 210.18
+  },
+  {
+   "index": 43,
+   "speaker": "agent",
+   "text": "Are you able to hear me clearly?",
+   "asr_confidence": 0.91,
+   "start_s": 211.36,
+   "end_s": 214.59
+  },
+  {
+   "index": 44,
+   "speaker": "customer",
+   "text": "Yes, I can hear you.",
+   "asr_confidence": 0.9,
+   "start_s": 215.1,
+   "end_s": 217.41
+  },
+  {
+   "index": 45,
+   "speaker": "agent",
+   "text": "Thank you for your patience.",
+   "asr_confidence": 0.98,
+   "start_s": 218.29,
+   "end_s": 220.6
+  },
+  {
+   "index": 46,
+   "speaker": "customer",
+   "text": "No problem.",
+   "asr_confidence": 0.96,
+   "start_s": 221.51,
+   "end_s": 222.44
+  },
+  {
+   "index": 47,
+   "speaker": "agent",
+   "text": "Just a moment while I update your record.",
+   "asr_confidence": 0.95,
+   "start_s": 222.83,
+   "end_s": 226.52
+  },
+  {
+   "index": 48,
+   "speaker": "customer",
+   "text": "Okay.",
+   "asr_confidence": 0.97,
+   "start_s": 227.87,
+   "end_s": 228.33
+  },
+  {
+   "index": 49,
+   "speaker": "agent",
+   "text": "Do you have the Northwind Finance app on your phone?",
+   "asr_confidence": 0.91,
+   "start_s": 229.02,
+   "end_s": 233.63
+  },
+  {
+   "index": 50,
+   "speaker": "customer",
+   "text": "Yes, I think so.",
+   "asr_confidence": 0.94,
+   "start_s": 234.58,
+   "end_s": 236.43
+  },
+  {
+   "index": 51,
+   "speaker": "agent",
+   "text": "Would you like updates in English or Hindi?",
+   "asr_confidence": 0.97,
+   "start_s": 237.91,
+   "end_s": 241.6
+  },
+  {
+   "index": 52,
+   "speaker": "customer",
+   "text": "English is fine.",
+   "asr_confidence": 0.95,
+   "start_s": 242.5,
+   "end_s": 243.89
+  },
+  {
+   "index": 53,
+   "speaker": "agent",
+   "text": "Is this still the best number to reach you?",
+   "asr_confidence": 0.86,
+   "start_s": 244.26,
+   "end_s": 248.41
+  },
+  {
+   "index": 54,
+   "speaker": "customer",
+   "text": "Yes, it is.",
+   "asr_confidence": 0.91,
+   "start_s": 248.91,
+   "end_s": 250.3
+  },
+  {
+   "index": 55,
+   "speaker": "agent",
+   "text": "Are you able to hear me clearly?",
+   "asr_confidence": 0.92,
+   "start_s": 250.66,
+   "end_s": 253.89
+  },
+  {
+   "index": 56,
+   "speaker": "customer",
+   "text": "Yes, I can hear you.",
+   "asr_confidence": 0.97,
+   "start_s": 254.5,
+   "end_s": 256.81
+  },
+  {
+   "index": 57,
+   "speaker": "agent",
+   "text": "Is your registered email address still current?",
+   "asr_confidence": 0.95,
+   "start_s": 258.19,
+   "end_s": 261.42
+  },
+  {
+   "index": 58,
+   "speaker": "customer",
+   "text": "Yes, it hasn't changed.",
+   "asr_confidence": 0.93,
+   "start_s": 262.35,
+   "end_s": 264.2
+  },
+  {
+   "index": 59,
+   "speaker": "agent",
+   "text": "Would SMS reminders be helpful for you?",
+   "asr_confidence": 0.89,
+   "start_s": 265.42,
+   "end_s": 268.65
+  },
+  {
+   "index": 60,
+   "speaker": "customer",
+   "text": "Sure, that's fine.",
+   "asr_confidence": 0.94,
+   "start_s": 278.13,
+   "end_s": 279.51
+  },
+  {
+   "index": 61,
+   "speaker": "agent",
+   "text": "Would SMS reminders be helpful for you?",
+   "asr_confidence": 0.98,
+   "start_s": 280.32,
+   "end_s": 283.55
+  },
+  {
+   "index": 62,
+   "speaker": "customer",
+   "text": "Sure, that's fine.",
+   "asr_confidence": 0.85,
+   "start_s": 284.16,
+   "end_s": 285.54
+  },
+  {
+   "index": 63,
+   "speaker": "agent",
+   "text": "Just a moment while I update your record.",
+   "asr_confidence": 0.99,
+   "start_s": 285.97,
+   "end_s": 289.67
+  },
+  {
+   "index": 64,
+   "speaker": "customer",
+   "text": "Okay.",
+   "asr_confidence": 0.9,
+   "start_s": 290.22,
+   "end_s": 290.68
+  },
+  {
+   "index": 65,
+   "speaker": "agent",
+   "text": "Are you able to hear me clearly?",
+   "asr_confidence": 0.92,
+   "start_s": 291.89,
+   "end_s": 295.12
+  },
+  {
+   "index": 66,
+   "speaker": "customer",
+   "text": "Yes, I can hear you.",
+   "asr_confidence": 0.88,
+   "start_s": 296.45,
+   "end_s": 298.75
+  },
+  {
+   "index": 67,
+   "speaker": "agent",
+   "text": "Is your registered email address still current?",
+   "asr_confidence": 0.91,
+   "start_s": 299.5,
+   "end_s": 302.73
+  },
+  {
+   "index": 68,
+   "speaker": "customer",
+   "text": "Yes, it hasn't changed.",
+   "asr_confidence": 0.88,
+   "start_s": 313.1,
+   "end_s": 314.95
+  },
+  {
+   "index": 69,
+   "speaker": "agent",
+   "text": "Thank you for your patience.",
+   "asr_confidence": 0.96,
+   "start_s": 316.21,
+   "end_s": 318.51
+  },
+  {
+   "index": 70,
+   "speaker": "customer",
+   "text": "No problem.",
+   "asr_confidence": 0.95,
+   "start_s": 319.7,
+   "end_s": 320.63
+  },
+  {
+   "index": 71,
+   "speaker": "agent",
+   "text": "Would you like updates in English or Hindi?",
+   "asr_confidence": 0.85,
+   "start_s": 321.07,
+   "end_s": 324.76
+  },
+  {
+   "index": 72,
+   "speaker": "customer",
+   "text": "English is fine.",
+   "asr_confidence": 0.87,
+   "start_s": 325.09,
+   "end_s": 326.47
+  },
+  {
+   "index": 73,
+   "speaker": "agent",
+   "text": "Is this still the best number to reach you?",
+   "asr_confidence": 0.98,
+   "start_s": 327.14,
+   "end_s": 331.29
+  },
+  {
+   "index": 74,
+   "speaker": "customer",
+   "text": "Yes, it is.",
+   "asr_confidence": 0.9,
+   "start_s": 331.73,
+   "end_s": 333.11
+  },
+  {
+   "index": 75,
+   "speaker": "agent",
+   "text": "Do you have the Northwind Finance app on your phone?",
+   "asr_confidence": 0.92,
+   "start_s": 343.91,
+   "end_s": 348.52
+  },
+  {
+   "index": 76,
+   "speaker": "customer",
+   "text": "Yes, I think so.",
+   "asr_confidence": 0.93,
+   "start_s": 349.67,
+   "end_s": 351.52
+  },
+  {
+   "index": 77,
+   "speaker": "agent",
+   "text": "Would you like updates in English or Hindi?",
+   "asr_confidence": 0.89,
+   "start_s": 352.46,
+   "end_s": 356.15
+  },
+  {
+   "index": 78,
+   "speaker": "customer",
+   "text": "English is fine.",
+   "asr_confidence": 0.96,
+   "start_s": 357.52,
+   "end_s": 358.91
+  },
+  {
+   "index": 79,
+   "speaker": "agent",
+   "text": "Is your registered email address still current?",
+   "asr_confidence": 0.88,
+   "start_s": 359.4,
+   "end_s": 362.63
+  },
+  {
+   "index": 80,
+   "speaker": "customer",
+   "text": "Yes, it hasn't changed.",
+   "asr_confidence": 0.91,
+   "start_s": 363.5,
+   "end_s": 365.35
+  },
+  {
+   "index": 81,
+   "speaker": "agent",
+   "text": "Do you have the Northwind Finance app on your phone?",
+   "asr_confidence": 0.92,
+   "start_s": 366.47,
+   "end_s": 371.09
+  },
+  {
+   "index": 82,
+   "speaker": "customer",
+   "text": "Yes, I think so.",
+   "asr_confidence": 0.95,
+   "start_s": 371.95,
+   "end_s": 373.79
+  },
+  {
+   "index": 83,
+   "speaker": "agent",
+   "text": "Just a moment while I update your record.",
+   "asr_confidence": 0.99,
+   "start_s": 375.19,
+   "end_s": 378.89
+  },
+  {
+   "index": 84,
+   "speaker": "customer",
+   "text": "Okay.",
+   "asr_confidence": 0.96,
+   "start_s": 379.54,
+   "end_s": 380.0
+  },
+  {
+   "index": 85,
+   "speaker": "agent",
+   "text": "Thank you for your patience.",
+   "asr_confidence": 0.88,
+   "start_s": 380.57,
+   "end_s": 382.87
+  },
+  {
+   "index": 86,
+   "speaker": "customer",
+   "text": "No problem.",
+   "asr_confidence": 0.97,
+   "start_s": 383.37,
+   "end_s": 384.29
+  },
+  {
+   "index": 87,
+   "speaker": "customer",
+   "text": "Can you lower the amount or take off the charges? It's a lot right now.",
+   "asr_confidence": 0.91,
+   "start_s": 385.64,
+   "end_s": 392.56
+  },
+  {
+   "index": 88,
+   "speaker": "agent",
+   "text": "I'm not able to change the amount myself, but you can request a review at help.northwind.example, and an officer will contact you within 5 working days.",
+   "asr_confidence": 0.97,
+   "start_s": 393.31,
+   "end_s": 405.31
+  },
+  {
+   "index": 89,
+   "speaker": "customer",
+   "text": "Hmm.",
+   "asr_confidence": 0.89,
+   "start_s": 411.25,
+   "end_s": 411.72
+  },
+  {
+   "index": 90,
+   "speaker": "agent",
+   "text": "Payments made online usually reflect within a day.",
+   "asr_confidence": 0.89,
+   "start_s": 412.7,
+   "end_s": 416.39
+  },
+  {
+   "index": 91,
+   "speaker": "customer",
+   "text": "Good to know.",
+   "asr_confidence": 0.97,
+   "start_s": 417.51,
+   "end_s": 418.9
+  },
+  {
+   "index": 92,
+   "speaker": "agent",
+   "text": "The app shows the exact amount under Loans, then Pay Overdue.",
+   "asr_confidence": 0.98,
+   "start_s": 419.85,
+   "end_s": 424.93
+  },
+  {
+   "index": 93,
+   "speaker": "customer",
+   "text": "Okay, I'll check there.",
+   "asr_confidence": 0.95,
+   "start_s": 425.57,
+   "end_s": 427.41
+  },
+  {
+   "index": 94,
+   "speaker": "agent",
+   "text": "Do you need the payment link sent again?",
+   "asr_confidence": 0.9,
+   "start_s": 428.13,
+   "end_s": 431.82
+  },
+  {
+   "index": 95,
+   "speaker": "customer",
+   "text": "No, I have it.",
+   "asr_confidence": 0.95,
+   "start_s": 432.45,
+   "end_s": 434.3
+  },
+  {
+   "index": 96,
+   "speaker": "agent",
+   "text": "Would you prefer to pay online or at a branch?",
+   "asr_confidence": 0.88,
+   "start_s": 434.9,
+   "end_s": 439.52
+  },
+  {
+   "index": 97,
+   "speaker": "customer",
+   "text": "Online is easier for me.",
+   "asr_confidence": 0.93,
+   "start_s": 440.72,
+   "end_s": 443.02
+  },
+  {
+   "index": 98,
+   "speaker": "agent",
+   "text": "Payments made online usually reflect within a day.",
+   "asr_confidence": 0.89,
+   "start_s": 443.54,
+   "end_s": 447.23
+  },
+  {
+   "index": 99,
+   "speaker": "customer",
+   "text": "Good to know.",
+   "asr_confidence": 0.92,
+   "start_s": 447.59,
+   "end_s": 448.97
+  },
+  {
+   "index": 100,
+   "speaker": "agent",
+   "text": "Would you prefer to pay online or at a branch?",
+   "asr_confidence": 0.91,
+   "start_s": 449.99,
+   "end_s": 454.6
+  },
+  {
+   "index": 101,
+   "speaker": "customer",
+   "text": "Online is easier for me.",
+   "asr_confidence": 0.85,
+   "start_s": 455.39,
+   "end_s": 457.7
+  },
+  {
+   "index": 102,
+   "speaker": "agent",
+   "text": "Do you need the payment link sent again?",
+   "asr_confidence": 0.91,
+   "start_s": 458.69,
+   "end_s": 462.39
+  },
+  {
+   "index": 103,
+   "speaker": "customer",
+   "text": "No, I have it.",
+   "asr_confidence": 0.85,
+   "start_s": 463.83,
+   "end_s": 465.68
+  },
+  {
+   "index": 104,
+   "speaker": "agent",
+   "text": "The app shows the exact amount under Loans, then Pay Overdue.",
+   "asr_confidence": 0.93,
+   "start_s": 466.94,
+   "end_s": 472.02
+  },
+  {
+   "index": 105,
+   "speaker": "customer",
+   "text": "Okay, I'll check there.",
+   "asr_confidence": 0.92,
+   "start_s": 472.58,
+   "end_s": 474.43
+  },
+  {
+   "index": 106,
+   "speaker": "agent",
+   "text": "Would you prefer to pay online or at a branch?",
+   "asr_confidence": 0.89,
+   "start_s": 475.33,
+   "end_s": 479.94
+  },
+  {
+   "index": 107,
+   "speaker": "customer",
+   "text": "Online is easier for me.",
+   "asr_confidence": 0.9,
+   "start_s": 480.61,
+   "end_s": 482.92
+  },
+  {
+   "index": 108,
+   "speaker": "agent",
+   "text": "Payments made online usually reflect within a day.",
+   "asr_confidence": 0.91,
+   "start_s": 483.45,
+   "end_s": 487.15
+  },
+  {
+   "index": 109,
+   "speaker": "customer",
+   "text": "Good to know.",
+   "asr_confidence": 0.93,
+   "start_s": 487.94,
+   "end_s": 489.32
+  },
+  {
+   "index": 110,
+   "speaker": "agent",
+   "text": "The app shows the exact amount under Loans, then Pay Overdue.",
+   "asr_confidence": 0.98,
+   "start_s": 489.63,
+   "end_s": 494.71
+  },
+  {
+   "index": 111,
+   "speaker": "customer",
+   "text": "Okay, I'll check there.",
+   "asr_confidence": 0.91,
+   "start_s": 495.56,
+   "end_s": 497.41
+  },
+  {
+   "index": 112,
+   "speaker": "agent",
+   "text": "Do you need the payment link sent again?",
+   "asr_confidence": 0.86,
+   "start_s": 498.27,
+   "end_s": 501.96
+  },
+  {
+   "index": 113,
+   "speaker": "customer",
+   "text": "No, I have it.",
+   "asr_confidence": 0.9,
+   "start_s": 502.94,
+   "end_s": 504.79
+  },
+  {
+   "index": 114,
+   "speaker": "agent",
+   "text": "I understand. By when will you be able to make the payment?",
+   "asr_confidence": 0.93,
+   "start_s": 505.2,
+   "end_s": 510.74
+  },
+  {
+   "index": 115,
+   "speaker": "customer",
+   "text": "I'll pay it by Saturday.",
+   "asr_confidence": 0.97,
+   "start_s": 512.12,
+   "end_s": 514.43
+  },
+  {
+   "index": 116,
+   "speaker": "agent",
+   "text": "To confirm, you'll pay rupees forty eight thousand three hundred by Saturday. You'll get an SMS confirmation shortly.",
+   "asr_confidence": 0.92,
+   "start_s": 514.9,
+   "end_s": 523.21
+  },
+  {
+   "index": 117,
+   "speaker": "customer",
+   "text": "I see.",
+   "asr_confidence": 0.93,
+   "start_s": 524.63,
+   "end_s": 525.56
+  },
+  {
+   "index": 118,
+   "speaker": "agent",
+   "text": "You can pay at pay.northwind.example, in the Northwind Finance app under Loans, or at any branch. I'll also send a secure payment link by SMS.",
+   "asr_confidence": 0.91,
+   "start_s": 526.09,
+   "end_s": 537.63
+  },
+  {
+   "index": 119,
+   "speaker": "customer",
+   "text": "Okay...",
+   "asr_confidence": 0.9,
+   "start_s": 538.97,
+   "end_s": 539.43
+  },
+  {
+   "index": 120,
+   "speaker": "agent",
+   "text": "Thank you for your patience.",
+   "asr_confidence": 0.88,
+   "start_s": 540.09,
+   "end_s": 542.39
+  },
+  {
+   "index": 121,
+   "speaker": "customer",
+   "text": "No problem.",
+   "asr_confidence": 0.94,
+   "start_s": 543.01,
+   "end_s": 543.93
+  },
+  {
+   "index": 122,
+   "speaker": "agent",
+   "text": "Would SMS reminders be helpful for you?",
+   "asr_confidence": 0.89,
+   "start_s": 545.09,
+   "end_s": 548.32
+  },
+  {
+   "index": 123,
+   "speaker": "customer",
+   "text": "Sure, that's fine.",
+   "asr_confidence": 0.93,
+   "start_s": 549.5,
+   "end_s": 550.88
+  },
+  {
+   "index": 124,
+   "speaker": "agent",
+   "text": "Would you like updates in English or Hindi?",
+   "asr_confidence": 0.96,
+   "start_s": 552.18,
+   "end_s": 555.87
+  },
+  {
+   "index": 125,
+   "speaker": "customer",
+   "text": "English is fine.",
+   "asr_confidence": 0.94,
+   "start_s": 556.19,
+   "end_s": 557.57
+  },
+  {
+   "index": 126,
+   "speaker": "agent",
+   "text": "Are you able to hear me clearly?",
+   "asr_confidence": 0.86,
+   "start_s": 558.47,
+   "end_s": 561.71
+  },
+  {
+   "index": 127,
+   "speaker": "customer",
+   "text": "Yes, I can hear you.",
+   "asr_confidence": 0.96,
+   "start_s": 562.44,
+   "end_s": 564.75
+  },
+  {
+   "index": 128,
+   "speaker": "agent",
+   "text": "Is this still the best number to reach you?",
+   "asr_confidence": 0.98,
+   "start_s": 565.42,
+   "end_s": 569.57
+  },
+  {
+   "index": 129,
+   "speaker": "customer",
+   "text": "Yes, it is.",
+   "asr_confidence": 0.99,
+   "start_s": 570.85,
+   "end_s": 572.24
+  },
+  {
+   "index": 130,
+   "speaker": "agent",
+   "text": "Do you have the Northwind Finance app on your phone?",
+   "asr_confidence": 0.85,
+   "start_s": 572.93,
+   "end_s": 577.55
+  },
+  {
+   "index": 131,
+   "speaker": "customer",
+   "text": "Yes, I think so.",
+   "asr_confidence": 0.91,
+   "start_s": 578.78,
+   "end_s": 580.63
+  },
+  {
+   "index": 132,
+   "speaker": "agent",
+   "text": "Just a moment while I update your record.",
+   "asr_confidence": 0.89,
+   "start_s": 582.05,
+   "end_s": 585.74
+  },
+  {
+   "index": 133,
+   "speaker": "customer",
+   "text": "Okay.",
+   "asr_confidence": 0.93,
+   "start_s": 587.02,
+   "end_s": 587.48
+  },
+  {
+   "index": 134,
+   "speaker": "agent",
+   "text": "Is your registered email address still current?",
+   "asr_confidence": 0.85,
+   "start_s": 587.92,
+   "end_s": 591.15
+  },
+  {
+   "index": 135,
+   "speaker": "customer",
+   "text": "Yes, it hasn't changed.",
+   "asr_confidence": 0.88,
+   "start_s": 591.69,
+   "end_s": 593.54
+  },
+  {
+   "index": 136,
+   "speaker": "agent",
+   "text": "Is your registered email address still current?",
+   "asr_confidence": 0.9,
+   "start_s": 593.93,
+   "end_s": 597.16
+  },
+  {
+   "index": 137,
+   "speaker": "customer",
+   "text": "Yes, it hasn't changed.",
+   "asr_confidence": 0.87,
+   "start_s": 598.06,
+   "end_s": 599.91
+  },
+  {
+   "index": 138,
+   "speaker": "agent",
+   "text": "Are you able to hear me clearly?",
+   "asr_confidence": 0.93,
+   "start_s": 601.16,
+   "end_s": 604.39
+  },
+  {
+   "index": 139,
+   "speaker": "customer",
+   "text": "Yes, I can hear you.",
+   "asr_confidence": 0.88,
+   "start_s": 615.32,
+   "end_s": 617.62
+  },
+  {
+   "index": 140,
+   "speaker": "agent",
+   "text": "Is this still the best number to reach you?",
+   "asr_confidence": 0.87,
+   "start_s": 618.83,
+   "end_s": 622.98
+  },
+  {
+   "index": 141,
+   "speaker": "customer",
+   "text": "Yes, it is.",
+   "asr_confidence": 0.96,
+   "start_s": 623.79,
+   "end_s": 625.17
+  },
+  {
+   "index": 142,
+   "speaker": "agent",
+   "text": "Thank you for your patience.",
+   "asr_confidence": 0.92,
+   "start_s": 625.87,
+   "end_s": 628.18
+  },
+  {
+   "index": 143,
+   "speaker": "customer",
+   "text": "No problem.",
+   "asr_confidence": 0.88,
+   "start_s": 628.83,
+   "end_s": 629.75
+  },
+  {
+   "index": 144,
+   "speaker": "agent",
+   "text": "Would you like updates in English or Hindi?",
+   "asr_confidence": 0.94,
+   "start_s": 630.31,
+   "end_s": 634.0
+  },
+  {
+   "index": 145,
+   "speaker": "customer",
+   "text": "English is fine.",
+   "asr_confidence": 0.98,
+   "start_s": 635.22,
+   "end_s": 636.61
+  },
+  {
+   "index": 146,
+   "speaker": "agent",
+   "text": "Do you have the Northwind Finance app on your phone?",
+   "asr_confidence": 0.97,
+   "start_s": 637.05,
+   "end_s": 641.67
+  },
+  {
+   "index": 147,
+   "speaker": "customer",
+   "text": "Yes, I think so.",
+   "asr_confidence": 0.96,
+   "start_s": 642.46,
+   "end_s": 644.31
+  },
+  {
+   "index": 148,
+   "speaker": "agent",
+   "text": "Would SMS reminders be helpful for you?",
+   "asr_confidence": 0.96,
+   "start_s": 645.49,
+   "end_s": 648.72
+  },
+  {
+   "index": 149,
+   "speaker": "customer",
+   "text": "Sure, that's fine.",
+   "asr_confidence": 0.95,
+   "start_s": 649.86,
+   "end_s": 651.25
+  },
+  {
+   "index": 150,
+   "speaker": "agent",
+   "text": "Just a moment while I update your record.",
+   "asr_confidence": 0.97,
+   "start_s": 652.66,
+   "end_s": 656.35
+  },
+  {
+   "index": 151,
+   "speaker": "customer",
+   "text": "Okay.",
+   "asr_confidence": 0.92,
+   "start_s": 656.89,
+   "end_s": 657.35
+  },
+  {
+   "index": 152,
+   "speaker": "agent",
+   "text": "Is this still the best number to reach you?",
+   "asr_confidence": 0.99,
+   "start_s": 658.69,
+   "end_s": 662.85
+  },
+  {
+   "index": 153,
+   "speaker": "customer",
+   "text": "Yes, it is.",
+   "asr_confidence": 0.92,
+   "start_s": 664.13,
+   "end_s": 665.51
+  },
+  {
+   "index": 154,
+   "speaker": "agent",
+   "text": "Do you have the Northwind Finance app on your phone?",
+   "asr_confidence": 0.92,
+   "start_s": 666.31,
+   "end_s": 670.93
+  },
+  {
+   "index": 155,
+   "speaker": "customer",
+   "text": "Yes, I think so.",
+   "asr_confidence": 0.9,
+   "start_s": 672.01,
+   "end_s": 673.85
+  },
+  {
+   "index": 156,
+   "speaker": "agent",
+   "text": "Thank you for your patience.",
+   "asr_confidence": 0.88,
+   "start_s": 674.92,
+   "end_s": 677.22
+  },
+  {
+   "index": 157,
+   "speaker": "customer",
+   "text": "No problem.",
+   "asr_confidence": 0.95,
+   "start_s": 677.8,
+   "end_s": 678.72
+  },
+  {
+   "index": 158,
+   "speaker": "agent",
+   "text": "Would you like updates in English or Hindi?",
+   "asr_confidence": 0.87,
+   "start_s": 679.71,
+   "end_s": 683.4
+  },
+  {
+   "index": 159,
+   "speaker": "customer",
+   "text": "English is fine.",
+   "asr_confidence": 0.99,
+   "start_s": 683.86,
+   "end_s": 685.25
+  },
+  {
+   "index": 160,
+   "speaker": "agent",
+   "text": "Are you able to hear me clearly?",
+   "asr_confidence": 0.88,
+   "start_s": 685.95,
+   "end_s": 689.18
+  },
+  {
+   "index": 161,
+   "speaker": "customer",
+   "text": "Yes, I can hear you.",
+   "asr_confidence": 0.97,
+   "start_s": 690.17,
+   "end_s": 692.47
+  },
+  {
+   "index": 162,
+   "speaker": "agent",
+   "text": "Would SMS reminders be helpful for you?",
+   "asr_confidence": 0.87,
+   "start_s": 693.7,
+   "end_s": 696.93
+  },
+  {
+   "index": 163,
+   "speaker": "customer",
+   "text": "Sure, that's fine.",
+   "asr_confidence": 0.88,
+   "start_s": 698.31,
+   "end_s": 699.69
+  },
+  {
+   "index": 164,
+   "speaker": "agent",
+   "text": "Is your registered email address still current?",
+   "asr_confidence": 0.88,
+   "start_s": 700.7,
+   "end_s": 703.93
+  },
+  {
+   "index": 165,
+   "speaker": "customer",
+   "text": "Yes, it hasn't changed.",
+   "asr_confidence": 0.98,
+   "start_s": 705.06,
+   "end_s": 706.9
+  },
+  {
+   "index": 166,
+   "speaker": "agent",
+   "text": "Just a moment while I update your record.",
+   "asr_confidence": 0.97,
+   "start_s": 707.46,
+   "end_s": 711.15
+  },
+  {
+   "index": 167,
+   "speaker": "customer",
+   "text": "Okay.",
+   "asr_confidence": 0.89,
+   "start_s": 711.7,
+   "end_s": 712.16
+  },
+  {
+   "index": 168,
+   "speaker": "agent",
+   "text": "Is your registered email address still current?",
+   "asr_confidence": 0.98,
+   "start_s": 713.0,
+   "end_s": 716.23
+  },
+  {
+   "index": 169,
+   "speaker": "customer",
+   "text": "Yes, it hasn't changed.",
+   "asr_confidence": 0.92,
+   "start_s": 717.03,
+   "end_s": 718.87
+  },
+  {
+   "index": 170,
+   "speaker": "agent",
+   "text": "Do you have the Northwind Finance app on your phone?",
+   "asr_confidence": 0.9,
+   "start_s": 719.38,
+   "end_s": 723.99
+  },
+  {
+   "index": 171,
+   "speaker": "customer",
+   "text": "Yes, I think so.",
+   "asr_confidence": 0.93,
+   "start_s": 724.63,
+   "end_s": 726.47
+  },
+  {
+   "index": 172,
+   "speaker": "agent",
+   "text": "Thank you. For any questions, you can call us on 1800 444 0123. Have a good day.",
+   "asr_confidence": 0.94,
+   "start_s": 727.73,
+   "end_s": 735.57
+  },
+  {
+   "index": 173,
+   "speaker": "customer",
+   "text": "Okay, thanks.",
+   "asr_confidence": 0.88,
+   "start_s": 736.2,
+   "end_s": 737.12
+  }
+ ]
+}

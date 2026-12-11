@@ -1,0 +1,90 @@
+{
+ "metadata": {
+  "call_id": "G0008",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-02-02T07:58:00+05:30",
+  "product": "two_wheeler_loan",
+  "dpd": 63,
+  "total_outstanding_inr": 327600,
+  "overdue_amount_inr": 27300,
+  "customer_first_name": "Sunita",
+  "attempts_today": 2,
+  "connected_today": 1,
+  "is_national_holiday": true
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "[noise] Good day, I'm the automated assistant calling from Meridian Bank. Please note this call is recorded for quality and compliance. Am I speaking with Sunita Verma?",
+   "asr_confidence": 0.69,
+   "start_s": 0.5,
+   "end_s": 12.96
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "She is uh, not available. This is her mother speaking.",
+   "asr_confidence": 0.7,
+   "start_s": 14.4,
+   "end_s": 19.01
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Could you please note our number?",
+   "asr_confidence": 0.98,
+   "start_s": 19.46,
+   "end_s": 22.23
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Yes, go ahead.",
+   "asr_confidence": 0.86,
+   "start_s": 27.26,
+   "end_s": 28.64
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Is there a good time to reach Sunita?",
+   "asr_confidence": 0.95,
+   "start_s": 29.33,
+   "end_s": 33.02
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Maybe in the evening.",
+   "asr_confidence": 0.42,
+   "start_s": 39.21,
+   "end_s": 41.05
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "[noise] I'm calling from Meridian Bank for Sunita. Could you ask them to call us back on 1800 555 0199? Thank you.",
+   "asr_confidence": 0.4,
+   "start_s": 41.58,
+   "end_s": 51.73
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "Okay Okay Okay, I'll let her know.",
+   "asr_confidence": 0.47,
+   "start_s": 52.95,
+   "end_s": 56.18
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "Thank you for your time. Goodbye.",
+   "asr_confidence": 0.94,
+   "start_s": 57.14,
+   "end_s": 59.91
+  }
+ ]
+}

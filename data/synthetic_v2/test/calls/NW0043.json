@@ -1,0 +1,170 @@
+{
+ "metadata": {
+  "call_id": "NW0043",
+  "policy_version": "2.0",
+  "direction": "outbound",
+  "call_start": "2027-02-21T12:10:00+05:30",
+  "product": "two_wheeler_loan",
+  "dpd": 35,
+  "total_outstanding_inr": 291000,
+  "overdue_amount_inr": 19400,
+  "customer_first_name": "Rohit",
+  "attempts_today": 1,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Hello, this is Northwind Finance's automated assistant. This call is recorded for quality and compliance. May I speak with Rohit Joshi?",
+   "asr_confidence": 0.98,
+   "start_s": 0.31,
+   "end_s": 10.0
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "Yes, speaking.",
+   "asr_confidence": 0.96,
+   "start_s": 10.93,
+   "end_s": 11.85
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Thank you. Before we continue, please confirm your date of birth and your registered PIN code.",
+   "asr_confidence": 0.97,
+   "start_s": 12.68,
+   "end_s": 20.07
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Fifth March nineteen seventy six, and the PIN is six three three two one five.",
+   "asr_confidence": 0.88,
+   "start_s": 20.37,
+   "end_s": 27.29
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Thank you. Your two-wheeler loan account ending 6639 has ₹19,400 overdue, and it is thirty five days past due.",
+   "asr_confidence": 0.94,
+   "start_s": 28.3,
+   "end_s": 37.07
+  },
+  {
+   "index": 5,
+   "speaker": "agent",
+   "text": "Thank you for your patience.",
+   "asr_confidence": 0.98,
+   "start_s": 38.31,
+   "end_s": 40.62
+  },
+  {
+   "index": 6,
+   "speaker": "customer",
+   "text": "No problem.",
+   "asr_confidence": 0.91,
+   "start_s": 41.25,
+   "end_s": 42.17
+  },
+  {
+   "index": 7,
+   "speaker": "agent",
+   "text": "Is this still the best number to reach you?",
+   "asr_confidence": 0.88,
+   "start_s": 42.74,
+   "end_s": 46.9
+  },
+  {
+   "index": 8,
+   "speaker": "customer",
+   "text": "Yes, it is.",
+   "asr_confidence": 0.97,
+   "start_s": 47.77,
+   "end_s": 49.15
+  },
+  {
+   "index": 9,
+   "speaker": "agent",
+   "text": "Are you able to hear me clearly?",
+   "asr_confidence": 0.85,
+   "start_s": 49.74,
+   "end_s": 52.97
+  },
+  {
+   "index": 10,
+   "speaker": "customer",
+   "text": "Yes, I can hear you.",
+   "asr_confidence": 0.91,
+   "start_s": 53.74,
+   "end_s": 56.05
+  },
+  {
+   "index": 11,
+   "speaker": "agent",
+   "text": "Would you like updates in English or Hindi?",
+   "asr_confidence": 0.86,
+   "start_s": 56.74,
+   "end_s": 60.43
+  },
+  {
+   "index": 12,
+   "speaker": "customer",
+   "text": "English is fine.",
+   "asr_confidence": 0.93,
+   "start_s": 61.54,
+   "end_s": 62.93
+  },
+  {
+   "index": 13,
+   "speaker": "agent",
+   "text": "Would SMS reminders be helpful for you?",
+   "asr_confidence": 0.85,
+   "start_s": 63.81,
+   "end_s": 67.04
+  },
+  {
+   "index": 14,
+   "speaker": "customer",
+   "text": "Sure, that's fine.",
+   "asr_confidence": 0.93,
+   "start_s": 68.04,
+   "end_s": 69.43
+  },
+  {
+   "index": 15,
+   "speaker": "agent",
+   "text": "Just a moment while I update your record.",
+   "asr_confidence": 0.86,
+   "start_s": 70.92,
+   "end_s": 74.61
+  },
+  {
+   "index": 16,
+   "speaker": "customer",
+   "text": "Okay.",
+   "asr_confidence": 0.94,
+   "start_s": 75.23,
+   "end_s": 75.69
+  },
+  {
+   "index": 17,
+   "speaker": "customer",
+   "text": "I'm busy right now, I can't talk. Call me later.",
+   "asr_confidence": 0.97,
+   "start_s": 76.99,
+   "end_s": 81.6
+  },
+  {
+   "index": 18,
+   "speaker": "agent",
+   "text": "Of course. I've noted a callback for later today. You can pay anytime at pay.northwind.example. Thank you, goodbye.",
+   "asr_confidence": 0.85,
+   "start_s": 82.59,
+   "end_s": 90.89
+  }
+ ]
+}

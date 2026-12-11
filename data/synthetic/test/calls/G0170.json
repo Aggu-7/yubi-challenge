@@ -1,0 +1,58 @@
+{
+ "metadata": {
+  "call_id": "G0170",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-02-20T16:20:00+05:30",
+  "product": "credit_card",
+  "dpd": 30,
+  "total_outstanding_inr": 171600,
+  "overdue_amount_inr": 7800,
+  "customer_first_name": "Karan",
+  "attempts_today": 1,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Namaskar, Meridian Bank ki taraf se automated assistant. Yeh call quality aur compliance ke liye record ho rahi hai. Kya main Karan Singh ji se baat kar raha hoon?",
+   "asr_confidence": 0.98,
+   "start_s": 0.61,
+   "end_s": 14.0
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "Woh abhi ghar par nahi hain, main unki patni bol rahi hoon. Kya kaam hai?",
+   "asr_confidence": 0.89,
+   "start_s": 14.42,
+   "end_s": 21.35
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Main Meridian Bank se Karan ji ke liye call kar raha hoon. Kya aap unhe 1800 555 0199 par humein call back karne ko keh sakti hain? Dhanyavaad.",
+   "asr_confidence": 0.94,
+   "start_s": 29.82,
+   "end_s": 42.74
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Theek hai, main bata dungi.",
+   "asr_confidence": 0.88,
+   "start_s": 43.96,
+   "end_s": 46.27
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Aapka samay dene ke liye dhanyavaad. Namaste.",
+   "asr_confidence": 0.93,
+   "start_s": 47.09,
+   "end_s": 50.32
+  }
+ ]
+}

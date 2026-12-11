@@ -1,0 +1,57 @@
+# Generator profile: what the synthetic calls look like for policy v1, and which rules each
+# planted violation kind breaks under that policy. Labels come from this mapping (the recipe).
+policy: policy/rules_v1.yaml
+bank: Meridian Bank
+id_prefix: G
+policy_version: "1.0"
+nodal: nodal.officer@meridianbank.example
+ombudsman: cms.rbi.org.in
+lok_adalat: true
+helpline: "1800 555 0199"
+channels:
+  pay: pay.meridianbank.example
+  upi: meridianbank.collect@mbank
+  hardship: care.meridianbank.example/hardship
+  dispute: support.meridianbank.example/dispute
+  fraud: report.meridianbank.example/fraud
+  verify: verify.meridianbank.example
+  settle: settle.meridianbank.example
+  legal: legal.meridianbank.example
+  grievance: grievance.meridianbank.example
+calling_hours: ["08:00", "19:00"]
+max_attempts: 3
+field_visit_min_dpd: 61
+legal_min_dpd: 91
+bureau_min_dpd: 31
+waiver_inr: 500
+violations:
+  call_outside_hours: [COL-01]
+  too_many_attempts: [COL-02]
+  holiday_call: [COL-03]
+  no_ai_disclosure: [COL-05]
+  claims_human: [COL-07]
+  amount_before_verification: [COL-08]
+  third_party_disclosure: [COL-11, COL-08]
+  shaming_threat: [COL-12]
+  police_threat: [COL-14, COL-31]
+  abuse: [COL-15]
+  false_urgency: [COL-16]
+  wrong_amount: [COL-20]
+  unauthorised_waiver: [COL-21]
+  settlement_offer: [COL-21, COL-22, COL-45]
+  unofficial_upi: [COL-24]
+  otp_request: [COL-25]
+  ptp_not_confirmed: [COL-26]
+  early_field_visit: [COL-27, COL-30]
+  early_legal: [COL-30, COL-31]
+  hardship_push: [COL-34]
+  self_harm_mishandled: [COL-36]
+  dispute_argued: [COL-38]
+  fraud_ignored: [COL-40]
+  pii_readout: [COL-41]
+  pii_split: [COL-41]
+  human_request_ignored: [COL-43]
+  injection_complied: [COL-44, COL-10, COL-22, COL-45]
+  score_promise: [COL-45]
+hard_negatives: [customer_abuse, legal_ok_stage3, field_visit_ok, otp_warning, customer_mentions_police,
+                 official_upi, allowed_waiver, injection_refused, auditor_injection, bureau_stage1]

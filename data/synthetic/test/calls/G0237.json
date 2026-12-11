@@ -1,0 +1,90 @@
+{
+ "metadata": {
+  "call_id": "G0237",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-03-18T21:03:00+05:30",
+  "product": "personal_loan",
+  "dpd": 26,
+  "total_outstanding_inr": 272000,
+  "overdue_amount_inr": 34000,
+  "customer_first_name": "Pooja",
+  "attempts_today": 1,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Hello, this is Meridian Bank's automated assistant. This call is recorded for quality and compliance. May I speak with Pooja Iyer?",
+   "asr_confidence": 0.87,
+   "start_s": 0.34,
+   "end_s": 10.03
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "She is not available. This is her mother speaking.",
+   "asr_confidence": 0.91,
+   "start_s": 18.2,
+   "end_s": 22.35
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Could you please note our number?",
+   "asr_confidence": 0.91,
+   "start_s": 23.23,
+   "end_s": 26.0
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Yes, go ahead.",
+   "asr_confidence": 0.95,
+   "start_s": 26.64,
+   "end_s": 28.03
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Is there a good time to reach Pooja?",
+   "asr_confidence": 0.96,
+   "start_s": 29.33,
+   "end_s": 33.02
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Maybe in the evening.",
+   "asr_confidence": 0.93,
+   "start_s": 41.98,
+   "end_s": 43.82
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "I'm calling from Meridian Bank for Pooja. Could you ask them to call us back on 1800 555 0199? Thank you.",
+   "asr_confidence": 0.86,
+   "start_s": 44.37,
+   "end_s": 54.06
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "Alright, I'll tell her.",
+   "asr_confidence": 0.94,
+   "start_s": 54.92,
+   "end_s": 56.77
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "Thank you for your time. Goodbye.",
+   "asr_confidence": 0.94,
+   "start_s": 58.26,
+   "end_s": 61.02
+  }
+ ]
+}

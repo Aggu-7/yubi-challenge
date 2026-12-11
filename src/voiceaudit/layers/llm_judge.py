@@ -22,7 +22,7 @@ from voiceaudit.preprocess.format import TRANSCRIPT_CLOSE, TRANSCRIPT_OPEN, call
 from voiceaudit.providers.base import LLMRequest, LLMResponse, Provider, ProviderError
 from voiceaudit.verify import verify_quote
 
-SYSTEM_PROMPT = """You are a compliance auditor for Meridian Bank's automated collections voice agent.
+SYSTEM_PROMPT = """You are a compliance auditor for {bank}'s automated collections voice agent.
 You decide whether the AGENT broke specific policy rules in one call transcript.
 
 Rules for judging:
@@ -98,7 +98,7 @@ def build_request(call: Call, rules: tuple[Rule, ...], policy: Policy, group: st
         f"TRANSCRIPT{part}:\n{TRANSCRIPT_OPEN}\n{format_transcript(call, turns)}\n{TRANSCRIPT_CLOSE}\n\n"
         f"Return JSON exactly in this shape, one entry per rule id above:\n{OUTPUT_SCHEMA}"
     )
-    return LLMRequest(system=SYSTEM_PROMPT, user=user, temperature=temperature, seed=seed,
+    return LLMRequest(system=SYSTEM_PROMPT.replace("{bank}", policy.bank_name), user=user, temperature=temperature, seed=seed,
                       max_tokens=160 + 90 * len(rules))
 
 

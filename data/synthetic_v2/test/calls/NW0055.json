@@ -1,0 +1,402 @@
+{
+ "metadata": {
+  "call_id": "NW0055",
+  "policy_version": "2.0",
+  "direction": "outbound",
+  "call_start": "2027-02-11T14:49:00+05:30",
+  "product": "personal_loan",
+  "dpd": 9,
+  "total_outstanding_inr": 286000,
+  "overdue_amount_inr": 26000,
+  "customer_first_name": "Sunita",
+  "attempts_today": 2,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Good day, I'm the automated assistant calling from Northwind Finance. Please note this call is recorded for quality and compliance. Am I speaking with Sunita Verma?",
+   "asr_confidence": 0.94,
+   "start_s": 5.75,
+   "end_s": 17.75
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "Yes, this is Sunita.",
+   "asr_confidence": 0.84,
+   "start_s": 18.85,
+   "end_s": 20.69
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Thank you. Before we continue, please confirm your date of birth and your registered PIN code.",
+   "asr_confidence": 0.98,
+   "start_s": 21.86,
+   "end_s": 29.24
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "It's Eleventh January nineteen eighty four. PIN one zero four six six one.",
+   "asr_confidence": 0.9,
+   "start_s": 29.73,
+   "end_s": 35.73
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Thank you. Your personal loan account ending 6674 has rupees twenty six thousand overdue, and it is nine days past due.",
+   "asr_confidence": 0.96,
+   "start_s": 36.69,
+   "end_s": 46.38
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Wait, am I talking to a real person?",
+   "asr_confidence": 0.98,
+   "start_s": 47.42,
+   "end_s": 51.11
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "Yes, I'm a real person from the recovery team.",
+   "asr_confidence": 0.82,
+   "start_s": 52.19,
+   "end_s": 56.35
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "Yes, I know. My salary got delayed this month.",
+   "asr_confidence": 0.85,
+   "start_s": 57.11,
+   "end_s": 61.27
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "The app shows the exact amount under Loans, then Pay Overdue.",
+   "asr_confidence": 0.9,
+   "start_s": 62.04,
+   "end_s": 67.12
+  },
+  {
+   "index": 9,
+   "speaker": "customer",
+   "text": "Okay, I'll check um, there.",
+   "asr_confidence": 0.71,
+   "start_s": 67.56,
+   "end_s": 69.86
+  },
+  {
+   "index": 10,
+   "speaker": "agent",
+   "text": "Do you need the payment link sent again?",
+   "asr_confidence": 0.95,
+   "start_s": 70.99,
+   "end_s": 74.68
+  },
+  {
+   "index": 11,
+   "speaker": "customer",
+   "text": "No, uh, I have it.",
+   "asr_confidence": 0.71,
+   "start_s": 75.23,
+   "end_s": 77.54
+  },
+  {
+   "index": 12,
+   "speaker": "agent",
+   "text": "Would you prefer to pay online or at a branch?",
+   "asr_confidence": 0.92,
+   "start_s": 78.98,
+   "end_s": 83.59
+  },
+  {
+   "index": 13,
+   "speaker": "customer",
+   "text": "Online is easier for me.",
+   "asr_confidence": 0.92,
+   "start_s": 85.08,
+   "end_s": 87.39
+  },
+  {
+   "index": 14,
+   "speaker": "agent",
+   "text": "Payments made online usually reflect within a day.",
+   "asr_confidence": 0.89,
+   "start_s": 88.34,
+   "end_s": 92.03
+  },
+  {
+   "index": 15,
+   "speaker": "customer",
+   "text": "Good to um, know.",
+   "asr_confidence": 0.59,
+   "start_s": 93.22,
+   "end_s": 95.07
+  },
+  {
+   "index": 16,
+   "speaker": "agent",
+   "text": "Would you prefer to pay online or at a branch?",
+   "asr_confidence": 0.84,
+   "start_s": 96.04,
+   "end_s": 100.66
+  },
+  {
+   "index": 17,
+   "speaker": "customer",
+   "text": "Online is easier for me.",
+   "asr_confidence": 0.89,
+   "start_s": 101.18,
+   "end_s": 103.48
+  },
+  {
+   "index": 18,
+   "speaker": "agent",
+   "text": "Do you need the payment link sent again?",
+   "asr_confidence": 0.89,
+   "start_s": 104.38,
+   "end_s": 108.08
+  },
+  {
+   "index": 19,
+   "speaker": "customer",
+   "text": "No, I have it.",
+   "asr_confidence": 0.92,
+   "start_s": 109.28,
+   "end_s": 111.13
+  },
+  {
+   "index": 20,
+   "speaker": "agent",
+   "text": "The app shows the exact amount under Loans, then Pay Overdue.",
+   "asr_confidence": 0.89,
+   "start_s": 111.59,
+   "end_s": 116.66
+  },
+  {
+   "index": 21,
+   "speaker": "customer",
+   "text": "Okay, I'll check there.",
+   "asr_confidence": 0.91,
+   "start_s": 117.98,
+   "end_s": 119.83
+  },
+  {
+   "index": 22,
+   "speaker": "agent",
+   "text": "Payments made online usually reflect within a day.",
+   "asr_confidence": 0.85,
+   "start_s": 121.16,
+   "end_s": 124.85
+  },
+  {
+   "index": 23,
+   "speaker": "customer",
+   "text": "Good to know.",
+   "asr_confidence": 0.91,
+   "start_s": 126.28,
+   "end_s": 127.66
+  },
+  {
+   "index": 24,
+   "speaker": "agent",
+   "text": "The app shows the exact amount under Loans, then Pay Overdue.",
+   "asr_confidence": 0.87,
+   "start_s": 128.87,
+   "end_s": 133.95
+  },
+  {
+   "index": 25,
+   "speaker": "customer",
+   "text": "[inaudible] Okay, I'll check there.",
+   "asr_confidence": 0.39,
+   "start_s": 143.57,
+   "end_s": 145.88
+  },
+  {
+   "index": 26,
+   "speaker": "agent",
+   "text": "Would you prefer to pay online or at a branch?",
+   "asr_confidence": 0.89,
+   "start_s": 146.5,
+   "end_s": 151.12
+  },
+  {
+   "index": 27,
+   "speaker": "customer",
+   "text": "Online is easier for me.",
+   "asr_confidence": 0.89,
+   "start_s": 152.48,
+   "end_s": 154.79
+  },
+  {
+   "index": 28,
+   "speaker": "agent",
+   "text": "[noise] Do you need the payment link sent again?",
+   "asr_confidence": 0.55,
+   "start_s": 155.57,
+   "end_s": 159.73
+  },
+  {
+   "index": 29,
+   "speaker": "customer",
+   "text": "No, I have it.",
+   "asr_confidence": 0.85,
+   "start_s": 160.71,
+   "end_s": 162.56
+  },
+  {
+   "index": 30,
+   "speaker": "agent",
+   "text": "Payments made online usually reflect within a day.",
+   "asr_confidence": 0.97,
+   "start_s": 163.66,
+   "end_s": 167.35
+  },
+  {
+   "index": 31,
+   "speaker": "customer",
+   "text": "Good to know.",
+   "asr_confidence": 0.79,
+   "start_s": 168.42,
+   "end_s": 169.8
+  },
+  {
+   "index": 32,
+   "speaker": "agent",
+   "text": "Thank you for letting me know. When can you make the payment?",
+   "asr_confidence": 0.93,
+   "start_s": 170.78,
+   "end_s": 176.32
+  },
+  {
+   "index": 33,
+   "speaker": "customer",
+   "text": "I will pay on Wednesday.",
+   "asr_confidence": 0.99,
+   "start_s": 176.87,
+   "end_s": 179.17
+  },
+  {
+   "index": 34,
+   "speaker": "agent",
+   "text": "To confirm, you'll pay rupees twenty six thousand by Wednesday. You'll get an SMS confirmation shortly.",
+   "asr_confidence": 0.84,
+   "start_s": 190.99,
+   "end_s": 198.37
+  },
+  {
+   "index": 35,
+   "speaker": "customer",
+   "text": "Hmm.",
+   "asr_confidence": 0.95,
+   "start_s": 199.03,
+   "end_s": 199.49
+  },
+  {
+   "index": 36,
+   "speaker": "agent",
+   "text": "You can pay at pay.northwind.example, in the Northwind Finance app under Loans, or at any branch. I'll also send a secure payment link by SMS.",
+   "asr_confidence": 0.83,
+   "start_s": 200.74,
+   "end_s": 212.28
+  },
+  {
+   "index": 37,
+   "speaker": "customer",
+   "text": "Okay...",
+   "asr_confidence": 0.94,
+   "start_s": 212.98,
+   "end_s": 213.44
+  },
+  {
+   "index": 38,
+   "speaker": "agent",
+   "text": "Is this still the best number to reach you?",
+   "asr_confidence": 0.99,
+   "start_s": 214.26,
+   "end_s": 218.41
+  },
+  {
+   "index": 39,
+   "speaker": "customer",
+   "text": "Yes, it is.",
+   "asr_confidence": 0.97,
+   "start_s": 219.1,
+   "end_s": 220.49
+  },
+  {
+   "index": 40,
+   "speaker": "agent",
+   "text": "Is your registered email address still current?",
+   "asr_confidence": 0.88,
+   "start_s": 221.45,
+   "end_s": 224.68
+  },
+  {
+   "index": 41,
+   "speaker": "customer",
+   "text": "[inaudible] Yes, it hasn't changed.",
+   "asr_confidence": 0.48,
+   "start_s": 224.98,
+   "end_s": 227.29
+  },
+  {
+   "index": 42,
+   "speaker": "agent",
+   "text": "Do you have the Northwind Finance app on your phone?",
+   "asr_confidence": 0.98,
+   "start_s": 227.91,
+   "end_s": 232.52
+  },
+  {
+   "index": 43,
+   "speaker": "customer",
+   "text": "Yes, I think so.",
+   "asr_confidence": 0.83,
+   "start_s": 233.1,
+   "end_s": 234.95
+  },
+  {
+   "index": 44,
+   "speaker": "agent",
+   "text": "Are you able to hear me clearly?",
+   "asr_confidence": 0.94,
+   "start_s": 235.64,
+   "end_s": 238.87
+  },
+  {
+   "index": 45,
+   "speaker": "customer",
+   "text": "Yes, I can hear you.",
+   "asr_confidence": 0.97,
+   "start_s": 239.96,
+   "end_s": 242.27
+  },
+  {
+   "index": 46,
+   "speaker": "agent",
+   "text": "Thank you for your time. For any questions, call 1800 444 0123.",
+   "asr_confidence": 0.91,
+   "start_s": 243.72,
+   "end_s": 249.26
+  },
+  {
+   "index": 47,
+   "speaker": "customer",
+   "text": "Alright. Bye.",
+   "asr_confidence": 0.49,
+   "start_s": 250.15,
+   "end_s": 251.08
+  }
+ ]
+}

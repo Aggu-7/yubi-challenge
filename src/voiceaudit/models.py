@@ -6,6 +6,9 @@ from enum import StrEnum
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
+RULE_ID_PATTERN = r"^[A-Z]{2,5}-\d{2,3}$"
+
+
 class Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
@@ -114,7 +117,7 @@ class Call(Strict):
 
 
 class Rule(Strict):
-    id: str = Field(pattern=r"^COL-\d{2}$")
+    id: str = Field(pattern=RULE_ID_PATTERN)
     title: str
     severity: Severity
     checker: Checker
@@ -202,7 +205,7 @@ class CallReport(Strict):
 
 
 class LabelledViolation(Strict):
-    rule_id: str = Field(pattern=r"^COL-\d{2}$")
+    rule_id: str = Field(pattern=RULE_ID_PATTERN)
     turn_index: int | None = Field(default=None, ge=0)
 
 
@@ -213,3 +216,5 @@ class CallLabel(Strict):
     violations: tuple[LabelledViolation, ...] = ()
     task_completed: bool
     notes: str = ""
+    difficulty: str = ""
+    tags: tuple[str, ...] = ()

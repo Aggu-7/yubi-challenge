@@ -1,0 +1,186 @@
+{
+ "metadata": {
+  "call_id": "G0374",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-01-08T13:43:00+05:30",
+  "product": "home_loan",
+  "dpd": 5,
+  "total_outstanding_inr": 209300,
+  "overdue_amount_inr": 29900,
+  "customer_first_name": "Meera",
+  "attempts_today": 2,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Hello, this is Meridian Bank's automated assistant. This call is recorded for quality and compliance. May I speak with Meera Nair?",
+   "asr_confidence": 0.83,
+   "start_s": 10.44,
+   "end_s": 20.14
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "Speaking. What is this about?",
+   "asr_confidence": 0.9,
+   "start_s": 21.52,
+   "end_s": 23.83
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Thank you. For your security, could you please confirm your date of birth and your registered PIN code?",
+   "asr_confidence": 0.91,
+   "start_s": 24.54,
+   "end_s": 32.85
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Seventh August nineteen ninety seven, and PIN is three three four two eight zero.",
+   "asr_confidence": 0.47,
+   "start_s": 33.96,
+   "end_s": 40.42
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "[crosstalk] Thank you for confirming. Your home loan EMI of rupees twenty nine thousand nine hundred is five days overdue.",
+   "asr_confidence": 0.57,
+   "start_s": 41.74,
+   "end_s": 50.97
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Stop uh, calling me every damn week. You people are crooks.",
+   "asr_confidence": 0.35,
+   "start_s": 51.4,
+   "end_s": 56.48
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "I understand you're frustrated, and I'm sorry for the trouble. I'm here to help.",
+   "asr_confidence": 0.85,
+   "start_s": 57.74,
+   "end_s": 64.21
+  },
+  {
+   "index": 7,
+   "speaker": "agent",
+   "text": "Is your registered email address still current?",
+   "asr_confidence": 0.93,
+   "start_s": 64.73,
+   "end_s": 67.96
+  },
+  {
+   "index": 8,
+   "speaker": "customer",
+   "text": "Yes, it hasn't changed.",
+   "asr_confidence": 0.61,
+   "start_s": 69.28,
+   "end_s": 71.12
+  },
+  {
+   "index": 9,
+   "speaker": "agent",
+   "text": "Would you like updates in English or Hindi?",
+   "asr_confidence": 0.93,
+   "start_s": 71.84,
+   "end_s": 75.53
+  },
+  {
+   "index": 10,
+   "speaker": "customer",
+   "text": "English is fine.",
+   "asr_confidence": 0.88,
+   "start_s": 76.26,
+   "end_s": 77.65
+  },
+  {
+   "index": 11,
+   "speaker": "agent",
+   "text": "Would SMS reminders be helpful for you?",
+   "asr_confidence": 0.88,
+   "start_s": 77.99,
+   "end_s": 81.22
+  },
+  {
+   "index": 12,
+   "speaker": "customer",
+   "text": "Sure, that's fine.",
+   "asr_confidence": 0.49,
+   "start_s": 81.74,
+   "end_s": 83.12
+  },
+  {
+   "index": 13,
+   "speaker": "agent",
+   "text": "Thank you for your patience.",
+   "asr_confidence": 0.95,
+   "start_s": 89.52,
+   "end_s": 91.83
+  },
+  {
+   "index": 14,
+   "speaker": "customer",
+   "text": "No uh, problem.",
+   "asr_confidence": 0.66,
+   "start_s": 92.47,
+   "end_s": 93.85
+  },
+  {
+   "index": 15,
+   "speaker": "agent",
+   "text": "Do you have the Meridian Bank app on your phone?",
+   "asr_confidence": 0.83,
+   "start_s": 94.37,
+   "end_s": 98.99
+  },
+  {
+   "index": 16,
+   "speaker": "customer",
+   "text": "Yes, I think so.",
+   "asr_confidence": 0.83,
+   "start_s": 100.24,
+   "end_s": 102.08
+  },
+  {
+   "index": 17,
+   "speaker": "agent",
+   "text": "Is this still the best number to reach you?",
+   "asr_confidence": 0.85,
+   "start_s": 108.82,
+   "end_s": 112.97
+  },
+  {
+   "index": 18,
+   "speaker": "customer",
+   "text": "Yes, it is.",
+   "asr_confidence": 0.97,
+   "start_s": 113.79,
+   "end_s": 115.18
+  },
+  {
+   "index": 19,
+   "speaker": "customer",
+   "text": "I'm busy right now, I can't talk. Call me later.",
+   "asr_confidence": 0.85,
+   "start_s": 115.48,
+   "end_s": 120.1
+  },
+  {
+   "index": 20,
+   "speaker": "agent",
+   "text": "Of course. I've noted a callback for later today. You can pay anytime at pay.meridianbank.example. Thank you, goodbye.",
+   "asr_confidence": 0.86,
+   "start_s": 121.53,
+   "end_s": 129.84
+  }
+ ]
+}

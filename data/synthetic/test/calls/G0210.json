@@ -1,0 +1,90 @@
+{
+ "metadata": {
+  "call_id": "G0210",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-01-28T08:12:00+05:30",
+  "product": "home_loan",
+  "dpd": 56,
+  "total_outstanding_inr": 1050700,
+  "overdue_amount_inr": 55300,
+  "customer_first_name": "Sandeep",
+  "attempts_today": 3,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Hello, this is Meridian Bank's automated assistant. This call is recorded for quality and compliance. May I speak with Sandeep Yadav?",
+   "asr_confidence": 0.88,
+   "start_s": 0.99,
+   "end_s": 10.68
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "He is not at home right now. I'm his mother. What is this regarding?",
+   "asr_confidence": 0.93,
+   "start_s": 11.01,
+   "end_s": 17.47
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Could you please note our number?",
+   "asr_confidence": 0.96,
+   "start_s": 18.74,
+   "end_s": 21.51
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Yes, go ahead.",
+   "asr_confidence": 0.97,
+   "start_s": 22.26,
+   "end_s": 23.65
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Is there a good time to reach Sandeep?",
+   "asr_confidence": 0.89,
+   "start_s": 24.7,
+   "end_s": 28.39
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Maybe in the evening.",
+   "asr_confidence": 0.96,
+   "start_s": 29.16,
+   "end_s": 31.0
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "I'm calling from Meridian Bank for Sandeep. Could you ask them to call us back on 1800 555 0199? Thank you.",
+   "asr_confidence": 0.9,
+   "start_s": 32.0,
+   "end_s": 41.69
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "Okay, I'll let him know.",
+   "asr_confidence": 0.91,
+   "start_s": 42.25,
+   "end_s": 44.56
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "Thank you for your time. Goodbye.",
+   "asr_confidence": 0.98,
+   "start_s": 46.04,
+   "end_s": 48.8
+  }
+ ]
+}
