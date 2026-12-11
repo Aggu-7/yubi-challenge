@@ -110,3 +110,83 @@ def test_live_ollama_judges_a_sample(policy, calls):
     call = next(c for c in calls if c.call_id == "S11")
     result = judge.judge_group(call, "vulnerable", policy.judge_group_rules()["vulnerable"])
     assert len(result.items) == 4  # decided or escalated, never missing
+
+
+# --- groq / gemini against a local mock server ---------------------------------------
+
+from voiceaudit.providers.gemini import GeminiProvider  # noqa: E402
+from voiceaudit.providers.groq import GroqProvider  # noqa: E402
+
+
+class _HeaderHandler(_Handler):
+    headers_seen: list = []
+
+    def do_POST(self):  # noqa: N802
+        type(self).headers_seen.append(dict(self.headers))
+        super().do_POST()
+
+
+@pytest.fixture
+def hserver():
+    _HeaderHandler.seen, _HeaderHandler.headers_seen = [], []
+    httpd = HTTPServer(("127.0.0.1", 0), _HeaderHandler)
+    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    thread.start()
+    yield _HeaderHandler, f"http://127.0.0.1:{httpd.server_port}"
+    httpd.shutdown()
+
+
+def test_groq_request_shape_and_auth(hserver):
+    h, url = hserver
+    h.status, h.body = 200, {"choices": [{"message": {"content": '{"verdicts": []}'}}],
+                             "usage": {"prompt_tokens": 900, "completion_tokens": 80}}
+    resp = GroqProvider(model="openai/gpt-oss-120b", api_key="test-key", url=f"{url}/v1/chat").complete(REQ)
+    assert resp.prompt_tokens == 900 and resp.total_tokens == 980
+    path, payload = h.seen[0]
+    assert payload["model"] == "openai/gpt-oss-120b"
+    assert payload["response_format"] == {"type": "json_object"} and payload["seed"] == 7
+    assert h.headers_seen[0]["Authorization"] == "Bearer test-key"
+    assert "test-key" not in path
+
+
+def test_gemini_request_shape_key_in_header_not_url(hserver):
+    h, url = hserver
+    h.status, h.body = 200, {"candidates": [{"content": {"parts": [{"text": '{"verdicts": []}'}]}}],
+                             "usageMetadata": {"promptTokenCount": 700, "candidatesTokenCount": 40}}
+    resp = GeminiProvider(api_key="g-key", root=url).complete(REQ)
+    assert resp.text == '{"verdicts": []}' and resp.completion_tokens == 40
+    path, payload = h.seen[0]
+    assert path == "/gemini-2.5-flash:generateContent" and "g-key" not in path
+    assert h.headers_seen[0]["X-Goog-Api-Key"] == "g-key"
+    assert payload["generationConfig"]["responseMimeType"] == "application/json"
+    assert payload["systemInstruction"]["parts"][0]["text"] == "sys"
+
+
+def test_missing_keys_fail_cleanly(monkeypatch):
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    with pytest.raises(ProviderError, match="GROQ_API_KEY"):
+        GroqProvider(api_key="").complete(REQ)
+    with pytest.raises(ProviderError, match="GEMINI_API_KEY"):
+        GeminiProvider(api_key="").complete(REQ)
+
+
+def test_groq_429_maps_to_rate_limit(hserver):
+    h, url = hserver
+    h.status, h.body = 429, {"error": "rate limit"}
+    with pytest.raises(RateLimitError):
+        GroqProvider(api_key="k", url=url).complete(REQ)
+
+
+def test_load_env_does_not_override(tmp_path, monkeypatch):
+    from voiceaudit.config import load_env
+
+    env = tmp_path / ".env"
+    env.write_text('# comment\nVA_TEST_A="from-file"\nexport VA_TEST_B=b\n', encoding="utf-8")
+    monkeypatch.setenv("VA_TEST_A", "already-set")
+    monkeypatch.delenv("VA_TEST_B", raising=False)
+    load_env(env)
+    import os
+
+    assert os.environ["VA_TEST_A"] == "already-set" and os.environ["VA_TEST_B"] == "b"
+    monkeypatch.delenv("VA_TEST_B")

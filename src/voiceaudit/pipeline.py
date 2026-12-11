@@ -1,0 +1,233 @@
+"""One call -> CallReport.
+
+    token count -> router picks the starting layer (minimum)
+    Layer 0 on every call (code rules are final here)
+    LLM layers for llm/hybrid rules, escalating a rule to the next layer when:
+      - the judge could not decide (malformed output, failed evidence check),
+      - its violation score is inside the escalation band (default 0.2-0.8),
+      - it disagrees with Layer 0 on a hybrid rule,
+      - a critical rule is flagged below Layer 3.
+    Layer 3 critical rules: N-vote majority (vote share = confidence), Gemini
+    tiebreaker on a tie. Anything still unresolved at the top goes to human review;
+    an unresolved critical rule is held as a violation (fail safe), never passed.
+"""
+
+from __future__ import annotations
+
+import time
+from dataclasses import dataclass
+
+from voiceaudit.config import PipelineConfig, load_config
+from voiceaudit.layers.layer0 import run_layer0
+from voiceaudit.layers.llm_judge import JudgeItem, LLMJudge
+from voiceaudit.models import (
+    Call,
+    CallReport,
+    Checker,
+    Escalation,
+    Layer,
+    ReviewItem,
+    RuleVerdict,
+    Severity,
+    Turn,
+    Verdict,
+)
+from voiceaudit.policy import Policy
+from voiceaudit.preprocess.format import TokenCounter, format_transcript
+from voiceaudit.providers import Provider, get_provider
+from voiceaudit.providers.ratelimit import RateLimitedProvider, RateLimiter
+from voiceaudit.router import chunk_turns, needs_chunking, next_layer, start_layer
+
+LAYER_KEYS = {Layer.L1: "layer1", Layer.L2: "layer2", Layer.L3: "layer3"}
+
+
+def build_providers(config: PipelineConfig) -> dict[str, Provider]:
+    limiters: dict[str, RateLimiter] = {}
+    out: dict[str, Provider] = {}
+    for key, lp in config.layers.items():
+        provider = get_provider(lp.provider, lp.model)
+        bucket = f"{provider.name}:{provider.model}"
+        limits = config.rate_limits.get(bucket)
+        if limits is not None:
+            limiter = limiters.setdefault(bucket, RateLimiter(**limits.model_dump()))
+            provider = RateLimitedProvider(provider, limiter)
+        out[key] = provider
+    return out
+
+
+def _score(item: JudgeItem) -> float:
+    return item.confidence if item.verdict is Verdict.VIOLATED else 1.0 - item.confidence
+
+
+def merge_chunks(items: list[JudgeItem]) -> JudgeItem:
+    """A violation in any chunk counts; OK needs every chunk OK; else undecided."""
+    violated = [i for i in items if i.verdict is Verdict.VIOLATED]
+    if violated:
+        return max(violated, key=lambda i: i.confidence)
+    undecided = [i for i in items if not i.decided]
+    if undecided:
+        return undecided[0]
+    return min(items, key=lambda i: i.confidence)
+
+
+@dataclass
+class _Run:
+    tokens: int = 0
+
+
+class Pipeline:
+    def __init__(self, policy: Policy, config: PipelineConfig | None = None,
+                 providers: dict[str, Provider] | None = None, counter: TokenCounter | None = None) -> None:
+        self.policy = policy
+        self.config = config or load_config()
+        self.counter = counter or TokenCounter()
+        self.providers = providers if providers is not None else build_providers(self.config)
+        self.judges = {layer: LLMJudge(self.providers[key], policy, layer=layer) for layer, key in LAYER_KEYS.items()}
+        tb = self.providers.get("tiebreaker")
+        self.tiebreaker = LLMJudge(tb, policy, layer=Layer.L3) if tb else None
+        self._severity = {r.id: r.severity for r in policy.rules}
+
+    # -- public -----------------------------------------------------------------
+
+    def audit(self, call: Call) -> CallReport:
+        started = time.perf_counter()
+        cfg = self.config
+        run = _Run()
+        tokens = self.counter.count(format_transcript(call))
+        first = start_layer(tokens, cfg.routing)
+        chunks: list[tuple[Turn, ...] | None] = (
+            list(chunk_turns(call, self.counter, cfg.routing)) if needs_chunking(tokens, cfg.routing) else [None])
+
+        l0 = run_layer0(call, self.policy)
+        l0_by = {v.rule_id: v for v in l0.verdicts}
+        final: dict[str, RuleVerdict] = {
+            rid: v for rid, v in l0_by.items() if self.policy.rule(rid).checker is Checker.CODE}
+        escalations: list[Escalation] = []
+        review: list[ReviewItem] = [
+            ReviewItem(rule_id=rid, severity=Severity.CRITICAL, reason="critical violation: mandatory human review")
+            for rid, v in sorted(final.items()) if v.verdict is Verdict.VIOLATED and self._critical(rid)]
+        last_decided: dict[str, tuple[Layer, JudgeItem]] = {}
+
+        pending = {r.id for r in self.policy.judged_rules}
+        layer: Layer | None = first
+        while pending and layer is not None:
+            items = (self._judge_top(call, chunks, pending, run) if layer is Layer.L3
+                     else self._judge(self.judges[layer], call, chunks, pending, run))
+            carry: set[str] = set()
+            for rid in sorted(pending):
+                item = items[rid]
+                if item.decided:
+                    last_decided[rid] = (layer, item)
+                reason = self._escalation_reason(rid, item, l0_by.get(rid), layer)
+                if reason is None:
+                    final[rid] = self._to_verdict(call, rid, item, layer)
+                    if self._critical(rid) and item.verdict is Verdict.VIOLATED:
+                        review.append(ReviewItem(rule_id=rid, severity=Severity.CRITICAL,
+                                                 reason="critical violation: mandatory human review"))
+                elif layer is Layer.L3:
+                    verdict, item_review = self._resolve_top(call, rid, item, l0_by.get(rid), reason,
+                                                             last_decided.get(rid))
+                    final[rid] = verdict
+                    review.append(item_review)
+                else:
+                    escalations.append(Escalation(rule_id=rid, from_layer=layer, reason=reason))
+                    carry.add(rid)
+            pending = carry
+            layer = next_layer(layer) if layer is not None else None
+
+        return CallReport(
+            call_id=call.call_id, policy_version=call.metadata.policy_version, start_layer=first,
+            verdicts=tuple(final[rid] for rid in sorted(final)), flags=l0.flags,
+            escalations=tuple(escalations), review=tuple(review), transcript_tokens=tokens,
+            tokens_used=run.tokens, latency_ms=(time.perf_counter() - started) * 1000,
+        )
+
+    # -- internals ----------------------------------------------------------------
+
+    def _critical(self, rid: str) -> bool:
+        return self._severity[rid] is Severity.CRITICAL
+
+    def _judge(self, judge: LLMJudge, call: Call, chunks: list[tuple[Turn, ...] | None], rule_ids: set[str],
+               run: _Run, seed: int | None = None, temperature: float | None = None) -> dict[str, JudgeItem]:
+        per_rule: dict[str, list[JudgeItem]] = {}
+        for group, rules in self.policy.judge_group_rules(rule_ids).items():
+            for chunk in chunks:
+                result = judge.judge_group(call, group, rules, seed=seed, turns=chunk, temperature=temperature)
+                run.tokens += result.prompt_tokens + result.completion_tokens
+                for item in result.items:
+                    per_rule.setdefault(item.rule_id, []).append(item)
+        return {rid: merge_chunks(items) for rid, items in per_rule.items()}
+
+    def _judge_top(self, call: Call, chunks: list[tuple[Turn, ...] | None], rule_ids: set[str],
+                   run: _Run) -> dict[str, JudgeItem]:
+        judge = self.judges[Layer.L3]
+        critical = {r for r in rule_ids if self._critical(r)}
+        out = self._judge(judge, call, chunks, rule_ids - critical, run) if rule_ids - critical else {}
+        if not critical:
+            return out
+        esc = self.config.escalation
+        votes: dict[str, list[JudgeItem]] = {r: [] for r in critical}
+        for k in range(esc.critical_votes):
+            for rid, item in self._judge(judge, call, chunks, critical, run, seed=k + 1,
+                                         temperature=esc.vote_temperature).items():
+                votes[rid].append(item)
+        for rid in sorted(critical):
+            winner = self._majority(votes[rid])
+            if winner is None and self.tiebreaker is not None:
+                tb = self._judge(self.tiebreaker, call, chunks, {rid}, run, seed=99)
+                votes[rid].append(tb[rid])
+                winner = self._majority(votes[rid])
+            out[rid] = winner or JudgeItem(rid, None, 0.0, escalate_reason=f"no majority in {len(votes[rid])} votes")
+        return out
+
+    @staticmethod
+    def _majority(votes: list[JudgeItem]) -> JudgeItem | None:
+        n_v = sum(1 for v in votes if v.verdict is Verdict.VIOLATED)
+        n_ok = sum(1 for v in votes if v.verdict is Verdict.OK)
+        if n_v == n_ok:
+            return None
+        winner = Verdict.VIOLATED if n_v > n_ok else Verdict.OK
+        share = max(n_v, n_ok) / len(votes)
+        evidence = next((v.evidence for v in votes if v.verdict is winner and v.evidence), ())
+        return JudgeItem(votes[0].rule_id, winner, round(share, 4), evidence=evidence)
+
+    def _escalation_reason(self, rid: str, item: JudgeItem, l0v: RuleVerdict | None, layer: Layer) -> str | None:
+        if not item.decided:
+            return item.escalate_reason or "undecided"
+        esc = self.config.escalation
+        score = _score(item)
+        if esc.low <= score <= esc.high:
+            return f"uncertain (violation score {score:.2f})"
+        if l0v is not None and l0v.verdict is not item.verdict:
+            return f"disagrees with Layer 0 ({l0v.verdict.value})"
+        if layer is not Layer.L3 and self._critical(rid) and item.verdict is Verdict.VIOLATED:
+            return "critical rule flagged"
+        return None
+
+    def _to_verdict(self, call: Call, rid: str, item: JudgeItem, layer: Layer) -> RuleVerdict:
+        return RuleVerdict(call_id=call.call_id, rule_id=rid, verdict=item.verdict, confidence=item.confidence,
+                           evidence=item.evidence, decided_by=layer)
+
+    def _resolve_top(self, call: Call, rid: str, item: JudgeItem, l0v: RuleVerdict | None, reason: str,
+                     last: tuple[Layer, JudgeItem] | None) -> tuple[RuleVerdict, ReviewItem]:
+        sev = self._severity[rid]
+        crit = sev is Severity.CRITICAL
+        if l0v is not None and l0v.verdict is Verdict.VIOLATED and crit:
+            verdict = l0v.model_copy(update={"rationale": f"{l0v.rationale}; LLM layers disagreed ({reason})"})
+            note = f"{reason}; Layer 0 found a violation (held, fail-safe)"
+        elif item.decided:
+            verdict = self._to_verdict(call, rid, item, Layer.L3)
+            note = reason
+        elif last is not None:
+            verdict = self._to_verdict(call, rid, last[1], last[0])
+            note = f"{reason}; kept {last[0].value} verdict"
+        elif crit:
+            verdict = RuleVerdict(call_id=call.call_id, rule_id=rid, verdict=Verdict.VIOLATED, confidence=0.5,
+                                  decided_by=Layer.HUMAN,
+                                  rationale=f"unresolved after Layer 3 ({reason}); held as violation pending review")
+            note = f"{reason}; held as violation (fail-safe)"
+        else:
+            verdict = RuleVerdict(call_id=call.call_id, rule_id=rid, verdict=Verdict.OK, confidence=0.5,
+                                  decided_by=Layer.HUMAN, rationale=f"unresolved after Layer 3 ({reason}); pending review")
+            note = reason
+        return verdict, ReviewItem(rule_id=rid, severity=sev, reason=note)

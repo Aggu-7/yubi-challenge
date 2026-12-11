@@ -1,0 +1,26 @@
+# Live free-tier setup. Keys come only from .env (GROQ_API_KEY, GEMINI_API_KEY); never commit them.
+# Free-tier limits below are third-party reports, NOT verified: check your provider console.
+routing:
+  l1_max_tokens: 700
+  l2_max_tokens: 1500
+  chunk_above_tokens: 7000
+  chunk_tokens: 3000
+  chunk_overlap_turns: 2
+
+escalation:
+  low: 0.2
+  high: 0.8
+  critical_votes: 3
+  vote_temperature: 0.7
+
+layers:
+  layer1: {provider: ollama, model: "llama3.1:8b"}
+  layer2: {provider: groq, model: "openai/gpt-oss-20b"}
+  layer3: {provider: groq, model: "openai/gpt-oss-120b"}
+  tiebreaker: {provider: gemini, model: "gemini-2.5-flash"}
+
+rate_limits:
+  # per provider+model bucket; null = unlimited
+  "groq:openai/gpt-oss-20b": {rpm: 30, rpd: 1000, tpm: 8000, tpd: 200000}
+  "groq:openai/gpt-oss-120b": {rpm: 30, rpd: 1000, tpm: 8000, tpd: 200000}
+  "gemini:gemini-2.5-flash": {rpm: 5, rpd: 20, tpm: 250000, tpd: null}

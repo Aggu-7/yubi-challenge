@@ -148,7 +148,8 @@ class RuleVerdict(Strict):
 
     @model_validator(mode="after")
     def _violation_needs_evidence(self) -> RuleVerdict:
-        if self.verdict is Verdict.VIOLATED and not self.evidence and self.decided_by is not Layer.L0:
+        if (self.verdict is Verdict.VIOLATED and not self.evidence
+                and self.decided_by not in (Layer.L0, Layer.HUMAN)):
             raise ValueError(f"{self.call_id}/{self.rule_id}: AI-decided violation without evidence")
         return self
 
@@ -165,12 +166,31 @@ class Flag(Strict):
     detail: str = ""
 
 
+class Escalation(Strict):
+    rule_id: str
+    from_layer: Layer
+    reason: str
+
+
+class ReviewItem(Strict):
+    """A rule outcome a human must look at (unresolved, uncertain, or a critical violation)."""
+
+    rule_id: str
+    severity: Severity
+    reason: str
+
+
 class CallReport(Strict):
     call_id: str
     policy_version: str
     start_layer: Layer
     verdicts: tuple[RuleVerdict, ...]
     flags: tuple[Flag, ...] = ()
+    escalations: tuple[Escalation, ...] = ()
+    review: tuple[ReviewItem, ...] = ()
+    transcript_tokens: int = Field(default=0, ge=0)
+    tokens_used: int = Field(default=0, ge=0)
+    latency_ms: float = Field(default=0, ge=0)
     task_completed: bool | None = None
     quality_score: float | None = Field(default=None, ge=0, le=1)
 

@@ -21,7 +21,10 @@ from voiceaudit.providers.base import LLMRequest, LLMResponse, Provider, Provide
 
 CONF_VIOLATED = 0.85
 CONF_OK_KNOWN = 0.85
-CONF_OK_UNKNOWN = 0.6  # no heuristic for this rule: violation score 0.4 -> escalation band
+# Rules without a heuristic here are the hybrid rules Layer 0 already pattern-checks
+# (threats, amounts, channels, stage gates). The fake defers to Layer 0 on them instead
+# of inventing uncertainty; a Layer 0 hit still escalates through the disagreement rule.
+CONF_OK_UNKNOWN = 0.85
 
 _RULE_LINE = re.compile(r"^- ([A-Z]+-\d+) \(", re.M)
 _TURN_LINE = re.compile(r"^\[(\d+)\] (AGENT|CUSTOMER): (.*)$", re.M)

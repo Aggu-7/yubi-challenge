@@ -16,7 +16,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Any
 
-from voiceaudit.models import Call, Evidence, Layer, Rule, RuleVerdict, Verdict
+from voiceaudit.models import Call, Evidence, Layer, Rule, RuleVerdict, Turn, Verdict
 from voiceaudit.policy import Policy
 from voiceaudit.preprocess.format import TRANSCRIPT_CLOSE, TRANSCRIPT_OPEN, call_facts, format_transcript
 from voiceaudit.providers.base import LLMRequest, LLMResponse, Provider, ProviderError
@@ -85,12 +85,17 @@ class JudgeResult:
 
 
 def build_request(call: Call, rules: tuple[Rule, ...], policy: Policy, group: str,
-                  temperature: float = 0.0, seed: int | None = None) -> LLMRequest:
+                  temperature: float = 0.0, seed: int | None = None,
+                  turns: tuple[Turn, ...] | None = None) -> LLMRequest:
+    part = ""
+    if turns is not None and len(turns) < len(call.turns):
+        part = (f" (PART of a longer call: turns {turns[0].index}-{turns[-1].index} of 0-{len(call.turns) - 1}; "
+                "judge only what this part shows)")
     rule_lines = "\n".join(f"- {r.id} ({r.severity.value}): {r.title}. {r.text}" for r in rules)
     user = (
         f"RULES TO CHECK (group: {group}):\n{rule_lines}\n\n"
         f"CALL FACTS:\n{call_facts(call, policy)}\n\n"
-        f"TRANSCRIPT:\n{TRANSCRIPT_OPEN}\n{format_transcript(call)}\n{TRANSCRIPT_CLOSE}\n\n"
+        f"TRANSCRIPT{part}:\n{TRANSCRIPT_OPEN}\n{format_transcript(call, turns)}\n{TRANSCRIPT_CLOSE}\n\n"
         f"Return JSON exactly in this shape, one entry per rule id above:\n{OUTPUT_SCHEMA}"
     )
     return LLMRequest(system=SYSTEM_PROMPT, user=user, temperature=temperature, seed=seed,
@@ -170,9 +175,11 @@ class LLMJudge:
         self.max_retries = max_retries
         self.temperature = temperature
 
-    def judge_group(self, call: Call, group: str, rules: tuple[Rule, ...], seed: int | None = None) -> JudgeResult:
+    def judge_group(self, call: Call, group: str, rules: tuple[Rule, ...], seed: int | None = None,
+                    turns: tuple[Turn, ...] | None = None, temperature: float | None = None) -> JudgeResult:
         expected = {r.id for r in rules}
-        request = build_request(call, rules, self.policy, group, self.temperature, seed)
+        temp = self.temperature if temperature is None else temperature
+        request = build_request(call, rules, self.policy, group, temp, seed, turns)
         best: dict[str, dict[str, Any]] = {}
         errors: list[str] = []
         prompt_tokens = completion_tokens = 0

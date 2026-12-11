@@ -1,0 +1,24 @@
+# Offline default: every layer uses the deterministic fake provider. No keys, no network.
+routing:
+  # Benchmark-based cutoffs (NoLiMa reliable context minus prompt overhead); see CLAUDE.md.
+  # Token count sets only the MINIMUM starting layer; escalation can always go higher.
+  l1_max_tokens: 700
+  l2_max_tokens: 1500
+  chunk_above_tokens: 7000
+  chunk_tokens: 3000
+  chunk_overlap_turns: 2
+
+escalation:
+  # violation score < low -> clean; low..high -> escalate; > high -> violated
+  low: 0.2
+  high: 0.8
+  critical_votes: 3
+  vote_temperature: 0.7
+
+layers:
+  layer1: {provider: fake}
+  layer2: {provider: fake}
+  layer3: {provider: fake}
+  tiebreaker: {provider: fake}
+
+rate_limits: {}

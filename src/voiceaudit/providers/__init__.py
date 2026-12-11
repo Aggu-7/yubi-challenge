@@ -7,14 +7,26 @@ from voiceaudit.providers.base import LLMRequest, LLMResponse, Provider, Provide
 
 def get_provider(name: str = "fake", model: str | None = None, **kwargs) -> Provider:
     name = name.lower()
+    model_kw = {"model": model} if model else {}
     if name == "fake":
         from voiceaudit.providers.fake import FakeProvider
 
-        return FakeProvider(**({"model": model} if model else {}), **kwargs)
+        return FakeProvider(**model_kw, **kwargs)
     if name == "ollama":
         from voiceaudit.providers.ollama import OllamaProvider
 
-        return OllamaProvider(**({"model": model} if model else {}), **kwargs)
+        return OllamaProvider(**model_kw, **kwargs)
+    if name in ("groq", "gemini"):
+        from voiceaudit.config import load_env
+
+        load_env()
+        if name == "groq":
+            from voiceaudit.providers.groq import GroqProvider
+
+            return GroqProvider(**model_kw, **kwargs)
+        from voiceaudit.providers.gemini import GeminiProvider
+
+        return GeminiProvider(**model_kw, **kwargs)
     raise ValueError(f"unknown provider {name!r}")
 
 
