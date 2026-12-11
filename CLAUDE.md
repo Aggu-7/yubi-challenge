@@ -92,13 +92,13 @@ tests/
 ## Build order
 
 1. ✅ Data shapes, policy rule file + loader, hand-written sample calls with labels, tests
-2. Layer 0 + eval → first real TP/FP/FN/TN numbers (no AI)
-3. One AI layer (fake provider, then Ollama) + evidence verifier
-4. Router + Layers 2 and 3 + rate limiter
-5. Synthetic data generator (300–500 calls, length mix)
-6. Queue + workers + dead-letter queue
-7. Filler filter + invariant tests
-8. Dashboard, Dockerfile, one-command run, README, SUBMISSION.md
+2. ✅ Layer 0 + eval → first real TP/FP/FN/TN numbers (no AI)
+3. ✅ One AI layer (fake provider, then Ollama) + evidence verifier
+4. ✅ Router + Layers 2 and 3 + rate limiter
+5. ✅ Synthetic data generator (300–500 calls, length mix)
+6. ✅ Queue + workers + dead-letter queue
+7. ✅ Filler filter + invariant tests
+8. ✅ Dashboard, Dockerfile, one-command run, README, SUBMISSION.md
 
 ## Conventions
 

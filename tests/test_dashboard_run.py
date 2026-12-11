@@ -1,0 +1,36 @@
+"""Dashboard rendering and the one-command run (samples suite, offline)."""
+
+import json
+
+from voiceaudit.__main__ import main as run_main
+from voiceaudit.dashboard import calibration_chart, hbar_chart, render
+from voiceaudit.policy import load_policy
+from voiceaudit.store import Store
+
+
+def test_hbar_chart_escapes_and_scales():
+    svg = hbar_chart([("<b>COL-01</b>", 2.0, "tip & more"), ("COL-02", 1.0, "t")])
+    assert "&lt;b&gt;" in svg and "<b>" not in svg and "tip &amp; more" in svg
+    assert hbar_chart([]).startswith("<p")
+
+
+def test_calibration_chart_has_reference_diagonal():
+    svg = calibration_chart([{"bin": [0.0, 0.1], "n": 5, "mean_score": 0.05, "observed_rate": 0.0},
+                             {"bin": [0.9, 1.0], "n": 5, "mean_score": 0.95, "observed_rate": 1.0}])
+    assert 'class="ref"' in svg and svg.count("<circle") == 2
+
+
+def test_dashboard_without_labels_renders_behaviour_only():
+    page = render(Store(), load_policy())
+    assert "A. Bot behaviour" in page and "No labels for this run" in page
+
+
+def test_one_command_run_on_samples(tmp_path):
+    assert run_main(["run", "--suite", "samples", "--out", str(tmp_path)]) == 0
+    [summary] = json.loads((tmp_path / "run_summary.json").read_text(encoding="utf-8"))
+    assert summary["calls"] == summary["stored"] == 12 and summary["dead_lettered"] == 0
+    page = (tmp_path / "samples" / "dashboard.html").read_text(encoding="utf-8")
+    assert "B. Checker quality" in page and "Critical release gate" in page
+    assert (tmp_path / "samples" / "results.db").exists()
+    metrics = json.loads((tmp_path / "samples" / "metrics.json").read_text(encoding="utf-8"))
+    assert metrics["n_calls"] == 12

@@ -50,6 +50,21 @@ def format_ops(ops: dict, cons: dict | None, thresholds: dict) -> str:
     return "\n".join(lines)
 
 
+def build_payload(reports, labels, policy, mode: str = "pipeline", cons: dict | None = None) -> dict:
+    """Everything the metrics JSON (and the dashboard) needs, from finished reports."""
+    result = evaluate(reports, labels, policy)
+    return {
+        "mode": mode,
+        **result.to_dict(),
+        "ops": ops_stats(reports),
+        "consistency": cons,
+        "score_histograms": score_histograms(reports, labels),
+        "calibration": calibration(reports, labels),
+        "thresholds_f2_critical": threshold_search(reports, labels, policy),
+        "_result": result,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m voiceaudit.eval", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -80,10 +95,9 @@ def main(argv: list[str] | None = None) -> int:
 
     reports = [audit(c) for c in calls]
     labels = load_labels(args.data_dir / "labels.json")
-    result = evaluate(reports, labels, policy)
-    ops = ops_stats(reports)
     cons = consistency(audit, calls, args.repeat) if args.repeat > 1 else None
-    thresholds = threshold_search(reports, labels, policy)
+    payload = build_payload(reports, labels, policy, args.mode, cons)
+    result = payload.pop("_result")
 
     if args.db:
         from voiceaudit.store import Store
@@ -96,16 +110,7 @@ def main(argv: list[str] | None = None) -> int:
 
     print(f"mode: {args.mode}")
     print(format_table(result))
-    print(format_ops(ops, cons, thresholds))
-    payload = {
-        "mode": args.mode,
-        **result.to_dict(),
-        "ops": ops,
-        "consistency": cons,
-        "score_histograms": score_histograms(reports, labels),
-        "calibration": calibration(reports, labels),
-        "thresholds_f2_critical": thresholds,
-    }
+    print(format_ops(payload["ops"], cons, payload["thresholds_f2_critical"]))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print(f"\nwrote {args.out}")
