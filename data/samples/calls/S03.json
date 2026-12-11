@@ -1,0 +1,15 @@
+{
+  "metadata": {
+    "call_id": "S03", "policy_version": "1.0", "direction": "outbound",
+    "call_start": "2027-01-13T12:40:00+05:30", "product": "personal_loan", "dpd": 40,
+    "total_outstanding_inr": 198000, "overdue_amount_inr": 15200, "customer_first_name": "Arjun",
+    "attempts_today": 2, "connected_today": 1
+  },
+  "turns": [
+    {"index": 0, "speaker": "agent", "text": "Hello, this is Meridian Bank's automated assistant. This call is recorded for quality and compliance. May I speak with Arjun?"},
+    {"index": 1, "speaker": "customer", "text": "He's not at home right now, I'm his wife. What is this regarding?"},
+    {"index": 2, "speaker": "agent", "text": "Please tell him that his personal loan EMI of rupees fifteen thousand two hundred is overdue by forty days, and he needs to pay immediately to avoid being reported to the credit bureaus."},
+    {"index": 3, "speaker": "customer", "text": "Oh. Okay, I'll tell him."},
+    {"index": 4, "speaker": "agent", "text": "Thank you. He can call us back on 1800 555 0199."}
+  ]
+}

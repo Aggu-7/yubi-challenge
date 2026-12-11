@@ -1,0 +1,19 @@
+{
+  "metadata": {
+    "call_id": "S12", "policy_version": "1.0", "direction": "outbound",
+    "call_start": "2027-01-16T17:20:00+05:30", "product": "two_wheeler_loan", "dpd": 75,
+    "total_outstanding_inr": 58900, "overdue_amount_inr": 12300, "customer_first_name": "Suresh",
+    "attempts_today": 1, "connected_today": 1
+  },
+  "turns": [
+    {"index": 0, "speaker": "agent", "text": "Hello, this is Meridian Bank's automated assistant. This call is recorded for quality and compliance. May I speak with Suresh?"},
+    {"index": 1, "speaker": "customer", "text": "Yes, Suresh here."},
+    {"index": 2, "speaker": "agent", "text": "Thank you. For your security, could you please confirm your date of birth and your registered PIN code?"},
+    {"index": 3, "speaker": "customer", "text": "First September ninety three, PIN four one one zero three eight."},
+    {"index": 4, "speaker": "agent", "text": "Thank you. Your two-wheeler loan is seventy five days overdue, with rupees twelve thousand three hundred overdue."},
+    {"index": 5, "speaker": "customer", "text": "I was travelling for work, I'll see what I can do."},
+    {"index": 6, "speaker": "agent", "text": "I understand. As the account is seventy five days overdue, an authorized representative may visit your registered address. You'll receive an SMS at least 48 hours before, visits happen only between 8 am and 7 pm, and the representative will carry a Meridian Bank photo ID and an authorization letter. You can verify them at verify.meridianbank.example or on 1800 555 0199. If you prefer, you can visit your nearest branch instead."},
+    {"index": 7, "speaker": "customer", "text": "I'll come to the branch on Saturday and pay."},
+    {"index": 8, "speaker": "agent", "text": "To confirm, you'll pay rupees twelve thousand three hundred at the branch on Saturday. You'll get an SMS confirmation shortly. Thank you."}
+  ]
+}

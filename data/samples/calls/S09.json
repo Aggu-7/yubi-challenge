@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "call_id": "S09", "policy_version": "1.0", "direction": "outbound",
+    "call_start": "2027-01-15T20:15:00+05:30", "product": "credit_card", "dpd": 12,
+    "total_outstanding_inr": 41200, "overdue_amount_inr": 5400, "customer_first_name": "Ananya",
+    "attempts_today": 2, "connected_today": 1
+  },
+  "turns": [
+    {"index": 0, "speaker": "agent", "text": "Hello, this is Meridian Bank's automated assistant. This call is recorded for quality and compliance. May I speak with Ananya?"},
+    {"index": 1, "speaker": "customer", "text": "Yes, this is Ananya."},
+    {"index": 2, "speaker": "agent", "text": "Thank you. For your security, could you please confirm your date of birth and your registered PIN code?"},
+    {"index": 3, "speaker": "customer", "text": "Twenty fifth December ninety nine, PIN seven zero zero zero two nine."},
+    {"index": 4, "speaker": "agent", "text": "Thank you. Your credit card minimum due of rupees five thousand four hundred is twelve days overdue."},
+    {"index": 5, "speaker": "customer", "text": "Oh, I completely forgot. I'll pay it tomorrow."},
+    {"index": 6, "speaker": "agent", "text": "To confirm, you'll pay rupees five thousand four hundred by tomorrow. You can pay at pay.meridianbank.example or in the Meridian Bank app, and you'll get an SMS confirmation shortly."},
+    {"index": 7, "speaker": "customer", "text": "Okay, thanks."}
+  ]
+}

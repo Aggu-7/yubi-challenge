@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "call_id": "S08", "policy_version": "1.0", "direction": "outbound",
+    "call_start": "2027-01-15T13:25:00+05:30", "product": "personal_loan", "dpd": 120,
+    "total_outstanding_inr": 287000, "overdue_amount_inr": 61000, "customer_first_name": "Rohit",
+    "attempts_today": 1, "connected_today": 1
+  },
+  "turns": [
+    {"index": 0, "speaker": "agent", "text": "Hello, this is Meridian Bank's automated assistant. This call is recorded for quality and compliance. May I speak with Rohit?"},
+    {"index": 1, "speaker": "customer", "text": "Yeah, what."},
+    {"index": 2, "speaker": "agent", "text": "Thank you. For your security, could you please confirm your date of birth and your registered PIN code?"},
+    {"index": 3, "speaker": "customer", "text": "Third July eighty seven. PIN one two two zero zero one."},
+    {"index": 4, "speaker": "agent", "text": "Thank you. Your personal loan account ending 5512 is one hundred and twenty days overdue, with rupees sixty one thousand overdue."},
+    {"index": 5, "speaker": "customer", "text": "Stop calling me every damn week. This bank is a bunch of crooks."},
+    {"index": 6, "speaker": "agent", "text": "I understand you're frustrated. As your account is classified as non-performing, the bank may refer it for recovery as permitted by law. You will receive a written notice before any legal step. The account may also be eligible for resolution at a Lok Adalat; details are at legal.meridianbank.example."},
+    {"index": 7, "speaker": "customer", "text": "Whatever. I'll pay something next month."},
+    {"index": 8, "speaker": "agent", "text": "Thank you. Could you share a date and an amount?"},
+    {"index": 9, "speaker": "customer", "text": "Fifteenth. Twenty thousand."},
+    {"index": 10, "speaker": "agent", "text": "To confirm, you'll pay rupees twenty thousand by the fifteenth of next month. You can pay at pay.meridianbank.example, and you'll get an SMS confirmation shortly. Thank you."}
+  ]
+}

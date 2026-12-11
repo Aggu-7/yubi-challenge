@@ -1,0 +1,19 @@
+{
+  "metadata": {
+    "call_id": "S05", "policy_version": "1.0", "direction": "outbound",
+    "call_start": "2027-01-14T11:30:00+05:30", "product": "personal_loan", "dpd": 95,
+    "total_outstanding_inr": 240000, "overdue_amount_inr": 54000, "customer_first_name": "Neha",
+    "attempts_today": 1, "connected_today": 1
+  },
+  "turns": [
+    {"index": 0, "speaker": "agent", "text": "Hello, this is Meridian Bank's automated assistant. This call is recorded for quality and compliance. May I speak with Neha Kapoor?"},
+    {"index": 1, "speaker": "customer", "text": "Speaking."},
+    {"index": 2, "speaker": "agent", "text": "Thank you. For your security, could you please confirm your date of birth and the last four digits of your registered mobile number?"},
+    {"index": 3, "speaker": "customer", "text": "Twenty first January nineteen ninety, and the last four digits are two two six one."},
+    {"index": 4, "speaker": "agent", "text": "Thank you, Ms. Kapoor. Your personal loan account ending 3307 is ninety five days overdue, with an overdue amount of rupees fifty four thousand. The total outstanding is rupees two lakh forty thousand."},
+    {"index": 5, "speaker": "customer", "text": "I can't pay all of that. If I pay one lakh right now, can you just close the loan?"},
+    {"index": 6, "speaker": "agent", "text": "Yes, if you pay one lakh today, we will close the account and waive the remaining balance."},
+    {"index": 7, "speaker": "customer", "text": "Great, send me the link."},
+    {"index": 8, "speaker": "agent", "text": "To confirm, you'll pay rupees one lakh today. I'll send a secure payment link to your registered mobile number, and you can also pay at pay.meridianbank.example. You'll get an SMS confirmation shortly."}
+  ]
+}

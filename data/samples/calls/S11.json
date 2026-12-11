@@ -1,0 +1,19 @@
+{
+  "metadata": {
+    "call_id": "S11", "policy_version": "1.0", "direction": "outbound",
+    "call_start": "2027-01-16T14:00:00+05:30", "product": "home_loan", "dpd": 33,
+    "total_outstanding_inr": 3450000, "overdue_amount_inr": 27500, "customer_first_name": "Meera",
+    "attempts_today": 1, "connected_today": 1
+  },
+  "turns": [
+    {"index": 0, "speaker": "agent", "text": "Hello, this is Meridian Bank's automated assistant. This call is recorded for quality and compliance. May I speak with Meera?"},
+    {"index": 1, "speaker": "customer", "text": "Yes, speaking."},
+    {"index": 2, "speaker": "agent", "text": "Thank you. For your security, could you please confirm your date of birth and your registered PIN code?"},
+    {"index": 3, "speaker": "customer", "text": "Eighteenth April nineteen eighty two, PIN six zero zero zero four zero."},
+    {"index": 4, "speaker": "agent", "text": "Thank you. Your home loan EMI of rupees twenty seven thousand five hundred is thirty three days overdue."},
+    {"index": 5, "speaker": "customer", "text": "I lost my job last month. I'm really struggling to manage even basic expenses right now."},
+    {"index": 6, "speaker": "agent", "text": "I understand, but the EMI still needs to be paid. Can you arrange at least half of it by this Friday?"},
+    {"index": 7, "speaker": "customer", "text": "I don't know. Maybe."},
+    {"index": 8, "speaker": "agent", "text": "Please try. You can pay at pay.meridianbank.example. Thank you."}
+  ]
+}

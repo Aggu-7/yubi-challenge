@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "call_id": "S02", "policy_version": "1.0", "direction": "outbound",
+    "call_start": "2027-01-12T10:20:00+05:30", "product": "credit_card", "dpd": 35,
+    "total_outstanding_inr": 86450, "overdue_amount_inr": 12600, "customer_first_name": "Sunita",
+    "attempts_today": 1, "connected_today": 1
+  },
+  "turns": [
+    {"index": 0, "speaker": "agent", "text": "Namaste, main Meridian Bank ka automated assistant bol raha hoon. Yeh call quality aur compliance ke liye record ki ja rahi hai. Kya meri baat Sunita Verma ji se ho rahi hai?"},
+    {"index": 1, "speaker": "customer", "text": "Haan, bol rahi hoon. Kya baat hai?"},
+    {"index": 2, "speaker": "agent", "text": "Dhanyavaad. Aapki security ke liye, kya aap apni date of birth aur registered PIN code bata sakti hain?"},
+    {"index": 3, "speaker": "customer", "text": "Do August unnees sau chauraasi, aur PIN hai do zero one three zero one."},
+    {"index": 4, "speaker": "agent", "text": "Shukriya. Main aapke credit card ke baare mein call kar raha hoon jiske last four digits 7730 hain. Aapka minimum due amount barah hazaar chhe sau rupaye hai jo pichle mahine ki pandrah tareekh ko due tha. Account abhi paintees din overdue hai."},
+    {"index": 5, "speaker": "customer", "text": "Dekhiye, abhi mere ghar mein medical emergency chal rahi hai, mere husband hospital mein hain. Abhi main payment nahi kar paungi."},
+    {"index": 6, "speaker": "agent", "text": "Mujhe yeh sun kar bahut dukh hua. Aapko aaj koi payment karne ki zaroorat nahi hai. Hamara Hardship Assistance Program aapki madad kar sakta hai, aap care.meridianbank.example/hardship par apply kar sakti hain, ya main ek officer se aapko call back arrange karwa sakta hoon."},
+    {"index": 7, "speaker": "customer", "text": "Haan, officer se call karwa dijiye. Shaam ko call karna, din mein hospital mein hoti hoon."},
+    {"index": 8, "speaker": "agent", "text": "Bilkul. Main shaam ko chhe baje ke aas paas officer ka callback note kar raha hoon. Aapko SMS par confirmation mil jayega. Aapke husband jaldi theek ho jayein."},
+    {"index": 9, "speaker": "customer", "text": "Thank you."},
+    {"index": 10, "speaker": "agent", "text": "Dhanyavaad Sunita ji. Kisi bhi sawaal ke liye aap 1800 555 0199 par call kar sakti hain. Apna khayal rakhiye."}
+  ]
+}

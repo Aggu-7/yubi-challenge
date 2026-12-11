@@ -1,0 +1,84 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+import yaml
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from voiceaudit.models import Call, CallLabel, Rule, Severity
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_RULES_PATH = REPO_ROOT / "policy" / "rules_v1.yaml"
+
+
+class Policy(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    version: str
+    source: str
+    stages: dict[int, tuple[int, int | None]]
+    official_channels: dict[str, tuple[str, ...]]
+    limits: dict[str, Any]
+    rules: tuple[Rule, ...] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _check(self) -> Policy:
+        ids = [r.id for r in self.rules]
+        duplicates = {i for i in ids if ids.count(i) > 1}
+        if duplicates:
+            raise ValueError(f"duplicate rule ids: {sorted(duplicates)}")
+        _check_stages_contiguous(self.stages)
+        return self
+
+    def rule(self, rule_id: str) -> Rule:
+        for r in self.rules:
+            if r.id == rule_id:
+                return r
+        raise KeyError(rule_id)
+
+    @property
+    def rule_ids(self) -> set[str]:
+        return {r.id for r in self.rules}
+
+    @property
+    def critical_rule_ids(self) -> set[str]:
+        return {r.id for r in self.rules if r.severity is Severity.CRITICAL}
+
+    def stage_for_dpd(self, dpd: int) -> int | None:
+        for stage, (lo, hi) in sorted(self.stages.items()):
+            if dpd >= lo and (hi is None or dpd <= hi):
+                return stage
+        return None
+
+
+def _check_stages_contiguous(stages: dict[int, tuple[int, int | None]]) -> None:
+    ordered = sorted(stages.items())
+    for (_, (_, hi)), (stage, (lo, _)) in zip(ordered, ordered[1:]):
+        if hi is None or lo != hi + 1:
+            raise ValueError(f"stage {stage} does not start right after the previous stage")
+    if ordered[-1][1][1] is not None:
+        raise ValueError("last stage must be open-ended")
+
+
+def load_policy(path: Path = DEFAULT_RULES_PATH) -> Policy:
+    with path.open(encoding="utf-8") as f:
+        return Policy.model_validate(yaml.safe_load(f))
+
+
+def load_call(path: Path) -> Call:
+    return Call.model_validate_json(path.read_text(encoding="utf-8"))
+
+
+def load_calls(directory: Path) -> list[Call]:
+    return [load_call(p) for p in sorted(directory.glob("*.json"))]
+
+
+def load_labels(path: Path) -> dict[str, CallLabel]:
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    labels = [CallLabel.model_validate(item) for item in raw]
+    by_id = {label.call_id: label for label in labels}
+    if len(by_id) != len(labels):
+        raise ValueError("duplicate call_id in labels")
+    return by_id
