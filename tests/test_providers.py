@@ -190,3 +190,23 @@ def test_load_env_does_not_override(tmp_path, monkeypatch):
 
     assert os.environ["VA_TEST_A"] == "already-set" and os.environ["VA_TEST_B"] == "b"
     monkeypatch.delenv("VA_TEST_B")
+
+
+def test_groq_gives_reasoning_models_headroom(monkeypatch):
+    """gpt-oss reasoning tokens count against max_completion_tokens; without headroom the JSON is empty."""
+    import voiceaudit.providers.groq as groq_mod
+
+    sent = {}
+
+    def fake_post(url, payload, headers=None, timeout_s=120.0):
+        sent.update(payload)
+        return {"choices": [{"message": {"content": "{}"}}], "usage": {}}, 1.0
+
+    monkeypatch.setattr(groq_mod, "post_json", fake_post)
+    monkeypatch.setenv("GROQ_API_KEY", "k")
+    req = LLMRequest(system="s", user="u", max_tokens=500)
+    groq_mod.GroqProvider(model="openai/gpt-oss-20b").complete(req)
+    assert sent["reasoning_effort"] == "low" and sent["max_completion_tokens"] == 500 + groq_mod.REASONING_HEADROOM_TOKENS
+    sent.clear()
+    groq_mod.GroqProvider(model="some-other-model").complete(req)
+    assert "reasoning_effort" not in sent and sent["max_completion_tokens"] == 500

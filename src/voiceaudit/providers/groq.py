@@ -13,6 +13,14 @@ API_URL = "https://api.groq.com/openai/v1/chat/completions"
 DEFAULT_MODEL = "openai/gpt-oss-20b"
 
 
+REASONING_EFFORT = "low"
+REASONING_HEADROOM_TOKENS = 2048
+
+
+def is_reasoning_model(model: str) -> bool:
+    return "gpt-oss" in model.lower()
+
+
 class GroqProvider(Provider):
     name = "groq"
 
@@ -23,7 +31,7 @@ class GroqProvider(Provider):
         self.url = url
         self.timeout_s = timeout_s
 
-    def complete(self, request: LLMRequest) -> LLMResponse:
+    def complete(self, request: LLMRequest) -> LLMResponse:  # noqa: C901
         if not self._key:
             raise ProviderError("GROQ_API_KEY is not set (put it in .env)", retryable=False)
         payload: dict = {
@@ -33,6 +41,11 @@ class GroqProvider(Provider):
             "temperature": request.temperature,
             "max_completion_tokens": request.max_tokens,
         }
+        if is_reasoning_model(self.model):
+            # gpt-oss writes hidden reasoning that counts against max_completion_tokens; with only
+            # the answer's budget the JSON came back empty (HTTP 400 json_validate_failed)
+            payload["reasoning_effort"] = REASONING_EFFORT
+            payload["max_completion_tokens"] = request.max_tokens + REASONING_HEADROOM_TOKENS
         if request.json_mode:
             payload["response_format"] = {"type": "json_object"}
         if request.seed is not None:

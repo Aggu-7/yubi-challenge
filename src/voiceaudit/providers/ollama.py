@@ -16,7 +16,7 @@ DEFAULT_MODEL = "llama3.1:8b"
 class OllamaProvider(Provider):
     name = "ollama"
 
-    def __init__(self, model: str = DEFAULT_MODEL, host: str | None = None, timeout_s: float = 180.0) -> None:
+    def __init__(self, model: str = DEFAULT_MODEL, host: str | None = None, timeout_s: float = 600.0) -> None:
         super().__init__(model)
         host = host or os.environ.get("OLLAMA_HOST", "http://localhost:11434")
         if not host.startswith("http"):
