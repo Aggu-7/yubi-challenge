@@ -1,9 +1,0 @@
-Metadata-Version: 2.1
-Name: voiceaudit
-Version: 0.1.0
-Summary: Policy and safety auditor for collections voice-agent transcripts
-Requires-Python: >=3.12
-Requires-Dist: pydantic==2.10.4
-Requires-Dist: PyYAML==6.0.2
-Provides-Extra: dev
-Requires-Dist: pytest==8.3.4; extra == "dev"
