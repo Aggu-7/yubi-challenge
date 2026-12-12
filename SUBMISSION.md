@@ -2,7 +2,7 @@
 **Candidate Name:** AGRIM GUPTA
 **Institution & Roll Identifier:** IIT DELHI | 2023MT10736
 **GitHub Repository Link:** https://github.com/Aggu-7/yubi-challenge
-**Target Commit Hash:** [fill at freeze]
+**Target Commit Hash:** 24b86de0dbbc5fe95839a7aaf017be72cdc92434
 
 ## 1. Problem Definition
 Audit every call of an autonomous collections voice bot (100k/day) against a 45-rule conduct policy. Each (call, rule) gets a verdict, evidence (exact quote + turn) and confidence. Any critical violation fails the call. Misses cost more than false alarms: we optimise F2 and gate releases on critical recall ≥ 98%.
