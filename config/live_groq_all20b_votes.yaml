@@ -1,0 +1,37 @@
+# Experiment: every layer on gpt-oss-20b, with escalate_critical_ok. Same-model layers are skipped, so
+# every call goes straight to Layer 3: critical rules get 20b's 3-vote check (one VIOLATED vote flags).
+# Live free-tier setup. Keys come only from .env (GROQ_API_KEY, GEMINI_API_KEY); never commit them.
+# Free-tier limits below are third-party reports, NOT verified: check your provider console.
+routing:
+  l1_max_tokens: 700
+  l2_max_tokens: 1500
+  chunk_above_tokens: 7000
+  chunk_tokens: 3000
+  chunk_overlap_turns: 2
+
+preprocess:
+  filler_filter: true   # hesitations, repeats, noise tags out before the token count
+
+escalation:
+  low: 0.2
+  high: 0.8
+  critical_votes: 3
+  vote_temperature: 0.7
+  recheck_flagged_critical: false
+  escalate_critical_ok: true        # 20b 'clean' on a critical rule is not final: Layer 3 decides
+
+judging:
+  pack_groups: true
+  skip_same_model_layers: true      # don't ask the same model twice on the way up
+
+layers:
+  layer1: {provider: groq, model: "openai/gpt-oss-20b"}
+  layer2: {provider: groq, model: "openai/gpt-oss-20b"}
+  layer3: {provider: groq, model: "openai/gpt-oss-20b"}
+  tiebreaker: {provider: gemini, model: "gemini-3.5-flash"}
+
+rate_limits:
+  # per provider+model bucket; null = unlimited
+  "groq:openai/gpt-oss-20b": {rpm: 30, rpd: 1000, tpm: 8000, tpd: 200000}
+  "groq:openai/gpt-oss-120b": {rpm: 30, rpd: 1000, tpm: 8000, tpd: 200000}
+  "gemini:gemini-3.5-flash": {rpm: 5, rpd: 20, tpm: 250000, tpd: null}
