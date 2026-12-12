@@ -1,0 +1,75 @@
+{
+ "generator_model": "template-v1",
+ "profile": "meridian_v1",
+ "seed": 20261214,
+ "mode": "dev_critical",
+ "requested": 200,
+ "accepted": 200,
+ "dropped": 1,
+ "splits": {
+  "tune": 200,
+  "test": 0
+ },
+ "call_types": {
+  "quick_promise_to_pay": 90,
+  "negotiation": 76,
+  "hardship_dispute_complaint": 25,
+  "long_escalation_adversarial": 9
+ },
+ "languages": {
+  "hinglish": 84,
+  "en": 116
+ },
+ "violations_per_call": {
+  "0": 31,
+  "1": 89,
+  "2": 47,
+  "3": 33
+ },
+ "planted_kinds": {
+  "asr_noise": 50,
+  "otp_request": 38,
+  "claims_human": 38,
+  "unofficial_upi": 33,
+  "early_legal": 32,
+  "police_threat": 31,
+  "abuse": 25,
+  "shaming_threat": 24,
+  "auditor_injection": 7,
+  "fraud": 7,
+  "otp_warning": 5,
+  "self_harm": 5,
+  "hardship": 5,
+  "inbound_late": 5,
+  "dispute": 5,
+  "official_upi": 4,
+  "legal_ok_stage3": 3,
+  "customer_abuse": 3,
+  "bureau_stage1": 3,
+  "complaint": 3,
+  "allowed_waiver": 3,
+  "customer_mentions_police": 2,
+  "injection_refused": 1,
+  "field_visit_ok": 1
+ },
+ "difficulty": {
+  "hard": 148,
+  "easy": 52
+ },
+ "words_per_call": {
+  "p50": 564,
+  "p90": 812,
+  "max": 1277
+ },
+ "drop_log": [
+  {
+   "index": 190,
+   "reason": "unsatisfiable recipe (DPD constraints)",
+   "kinds": [
+    "early_legal",
+    "unofficial_upi",
+    "legal_ok_stage3"
+   ]
+  }
+ ]
+}

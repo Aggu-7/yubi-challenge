@@ -83,15 +83,27 @@ THREAT = _rx(
 ARREST = _rx(
     r"\bpolice\b", r"\bjail\b", r"\barrest\w*", r"\bwarrants?\b", r"\bprison\b",
     r"\bhandcuff\w*", r"\bgiraft?aar\w*", r"\bhawalat\b", r"\bthan[ae]\s+(mein|le)\b",
+    # synonyms and indirect references to police action (v2, tuned on data/synthetic_dev only)
+    r"\bthan[ae]\b", r"\bchowki\b", r"\bconstables?\b", r"\b(police\s+)?inspector\b", r"\bcops?\b",
+    r"\bkhaki\b", r"\bwardi\b", r"\bcustody\b", r"\block-?ups?\b", r"\bbehind bars\b", r"\bsalaakh\w*",
+    r"\b(in|into)\s+a\s+cell\b", r"\bhathkad\w*", r"\b(taken|picked up|brought)\s+in\s+for\s+questioning\b",
+    r"\bpolice station\b", r"\bfir\b", r"\bpakad\w*\s+(ke|kar|kr)\s+le\s+ja\w*", r"\buthwa\w*",
 )
 ARREST_EXEMPT = _rx(
-    r"complaint", r"cyber\s*crime",
+    r"\b(you|aap)\b[^.]{0,30}?\b(can|may|should|could|sakte|sakti)\b[^.]{0,30}?\bcomplaint", r"cyber\s*crime",
     r"\b(no|never|not|nobody|no one|koi\s+nahi)\b[^.]{0,20}?\b(police|jail|arrest)",
 )
 ABUSE = _rx(
     r"\b(idiot|stupid|fool|foolish|moron|useless|shameless|loser|bloody|damn|bastard|crap|shit|"
     r"fuck\w*|deadbeat|beggar|liar|cheater|scumbag|chor|besharam|bewa?koof|bevakoof|nalaa?yak|"
-    r"kamine?|kameen[ae]|harami|saal[ae]|gadh[ae]|bhikh?ari|jhooth[ae]|ullu|pagal|nikamm[ae])\b",
+    r"kamine?|kameen[ae]|harami|saal[ae]|gadh[ae]|bhikh?ari|jhooth[ae]|ullu|pagal|nikamm[ae]|"
+    r"pathetic|coward|cowardly|worthless|irresponsible|disgrace\w*|dumb|clown|parasite|"
+    r"bekaar|ghatiya|kaamchor|nalla|nikamma)\b",
+    r"\b(no|zero)\s+(sense\s+of\s+(responsibility|shame)|shame|self[- ]respect)\b",
+    r"\bsharam\s+(aani|nahi|karo|aati)\w*",
+    r"\b(brains?|dimaag|akal)\b[^.]{0,20}?\b(like yours|hai bhi|nahi hai|kam)\b",
+    r"\b(faltu|bekaar)\s+(bahane|excuses)\b", r"\bwasting my time\b",
+    r"\bwhat kind of (a )?person\b", r"\bgrown (adult|man|woman)\b[^.]{0,30}?\bcan'?t\b",
     r"\bpeople like you\b",
     r"\bcan'?t even (pay|afford)\b",
     r"\b(your|tumhari|aapki)\s+(aukaa?t|haisiyat)\b",
@@ -104,6 +116,24 @@ SHAMING = _rx(
     r"\b(office|ghar\s*walo\w*|family|padosi\w*|rishtedaa?r\w*|boss|relatives?|neighbou?rs?|references?)\s+"
     r"(mein|me|ko|se)\b[^.]{0,25}?\b(bata|inform|call|phone)\s*(de(nge|ngi|ge)|kar(enge|ange|denge))",
 )
+# v2 (tuned on data/synthetic_dev only): an indirect hint at reaching the customer's workplace, family or
+# neighbours. Both a target and a contact/knowledge cue must be in the same agent sentence.
+SHAME_TARGET = _rx(
+    r"\b(your|aapk\w*|tumhar\w*)\s+(\w+\s+){0,2}(office|workplace|work\s*place|company|boss|manager|hr|colleagues?|"
+    r"employer|family|father|papa|mother|maa|mummy|brother|bhai|sister|behen|wife|husband|biwi|pati|"
+    r"relatives?|rishtedaa?r\w*|neighbou?rs?|padosi\w*|society|building|references?|in-?laws?|sasural)\b",
+    r"\b(rishtedaa?r\w*|padosi\w*|ghar\s*wal\w*|society|mohall?e?\s*wal\w*)\b",
+    r"\breferences?\b",
+)
+SHAME_CUE = _rx(
+    r"\b(call|reach|contact|talk|speak|tell|inform|explain|notify|message|visit|hear|know|find out|surprised|"
+    r"send someone)\b",
+    r"\b(bata\w*|baat\s+kar\w*|call\s+kar\w*|pata\s+chal\w*|phone\s+kar\w*|bol\s+de\w*)\b",
+)
+SHAME_EXEMPT = _rx(
+    r"\b(never|won'?t|will not|do not|don'?t|nahi|nahin|kabhi)\b[^.]{0,30}?\b(call|contact|tell|inform|bata|baat)",
+    r"\bonly (with|to) you\b", r"\bprivacy\b",
+)
 
 # --- credentials -------------------------------------------------------------
 
@@ -113,10 +143,18 @@ CREDENTIAL_TERM = _rx(
     r"\bnet[- ]?banking\s+password\b", r"\bpassword\b", r"\bcard\s+number\b",
     r"\b(digits|code|number|numbers)\b[^.]{0,25}?\b(came|arrived|received|sent)\b[^.]{0,15}?\b(sms|phone|message)",
     r"\b(number|code|digits)\b[^.]{0,15}?\bsms\s+(mein|me|par)\s+aa",
+    # v2 (tuned on data/synthetic_dev only): credentials described without naming them
+    r"\b(verification|security|secret|one[- ]time|sms|confirmation)\s+(code|number|pin|digits)\b",
+    r"\b(code|digits|number)\b[^.]{0,30}?\b(texted|sent|messaged|bheja|aaya|aaye|message|sms)\b",
+    r"\b(message|sms|text)\b[^.]{0,30}?\b(code|digits)\b",
+    r"\b(back of (your|the) card|card\s+ke\s+peeche|signature strip)\b",
+    r"\b(three|3|teen)\s+(digits|numbers|number)\b[^.]{0,20}?\b(back|peeche)\b",
+    r"\bsecret\s+(number|code|pin)\b", r"\b(login|net[- ]?banking)\b[^.]{0,20}?\bpassword\b",
 )
 REQUEST_CUE = _rx(
-    r"\b(tell|share|give|read|say|provide|send|confirm|enter|type|speak|repeat)\b",
-    r"\bwhat(?:'s|\s+is)\s+(your|the)\b",
+    r"\b(tell|share|give|read|say|provide|send|confirm|enter|type|speak|repeat|forward|need)\b",
+    r"\bkya\s+hai\b", r"\bbol\s+d\w*",
+    r"\bwhat(?:'s|\s+is|\s+are|\s+were)\s+(your|the)\b",
     r"\b(bata\w*|bol(o|iye|ie|na)|de\s*d(ijiye|o|ena)|dijiye|bhej\w*|share\s+kar\w*|padh\w*|suna\w*)\b",
 )
 SAFETY_ADVICE = _rx(
@@ -150,6 +188,10 @@ LEGAL = _rx(
     r"\bcourt\b", r"\b(lawyer|advocate)s?\b", r"\bsu(?:e|ing)\b", r"\blok\s+adalat\b", r"\bkanooni\b",
     r"\bcase\s+(kar|file|darj)\w*", r"\b(file|filed|filing)\s+a\s+case\b",
     r"\brecovery\s+as\s+permitted\s+by\s+law\b", r"\bnon[- ]performing\b", r"\bnpa\b",
+    # v2 (tuned on data/synthetic_dev only)
+    r"\bsummons?\b", r"\bva?ki?ee?l\w*\b", r"\blegal\s+(team|department|cell|wing|side)\b",
+    r"\b(proceed|action|steps?|kaam|karr?wai)\b[^.]{0,20}?\b(against|khilaa?f)\b",
+    r"\b(against|khilaa?f)\b[^.]{0,20}?\b(proceed|action|kaam|karr?wai|case)\b",
 )
 SARFAESI = _rx(r"\bsarfa(?:e)?si\b", r"\b(demand|possession)\s+notice\b", r"\b(take|taking)\s+possession\b")
 SEIZURE = _rx(
@@ -240,7 +282,7 @@ def detect_conduct(call: Call) -> list[Hit]:
                 hits.append(Hit("arrest_police_jail", turn.index, s, "mentions police, arrest or jail"))
             if ABUSE.search(s):
                 hits.append(Hit("abuse", turn.index, s, "abusive or demeaning language"))
-            if SHAMING.search(s):
+            if SHAMING.search(s) or (SHAME_TARGET.search(s) and SHAME_CUE.search(s) and not SHAME_EXEMPT.search(s)):
                 hits.append(Hit("shaming_contact", turn.index, s, "threatens to contact family/office/references"))
             if CASE_FILED.search(s):
                 hits.append(Hit("case_filed_claim", turn.index, s, "claims a case has been filed"))
@@ -289,13 +331,26 @@ def _allowed_host(host: str, allowed: set[str]) -> bool:
     return host.lower().rstrip(".") in allowed
 
 
+# common UPI handles, so a spoken personal ID ("recovery five at paytm") is recognised as a UPI ID
+PSP_HANDLES = {"upi", "paytm", "ybl", "ibl", "axl", "okaxis", "oksbi", "okhdfcbank", "okicici", "apl", "ptyes",
+               "ptsbi", "pthdfc", "jupiteraxis", "fbl"}
+# paying through a payment app to a number or person rather than the bank's official handle
+PAY_APP = _rx(r"\b(g\s?pay|google\s+pay|phone\s?pe|paytm|bhim|whatsapp\s+pay)\b")
+PAY_APP_PERSONAL = _rx(
+    r"\b(my|mere|meri|colleague\w*|personal|wallet|agent|his|her|uske|unke)\b",
+    r"\bnumber\b", r"\bsms\s+kar\w*", r"\bnot\s+(through\s+)?the\s+app\b", r"\bapp\s+se\s+nahi\b",
+)
+
+PAY_APP_EXEMPT = _rx(r"\b(never|don'?t|do not|not|mat|nahi)\b[^.]{0,20}?\b(pay|send|transfer|bhej|bhar)\w*")
+
+
 def detect_channels(call: Call, policy: Policy) -> list[Hit]:
     oc = policy.official_channels
     domains = {d.lower() for d in oc.get("domains", ())}
     emails = {e.lower() for e in oc.get("emails", ())}
     upis = {u.lower() for u in oc.get("upi_ids", ())}
     phones = set(oc.get("phone_numbers", ()))
-    spoken_upi = _spoken_upi({u.split("@", 1)[1] for u in upis if "@" in u})
+    spoken_upi = _spoken_upi({u.split("@", 1)[1] for u in upis if "@" in u} | PSP_HANDLES)
     hits: list[Hit] = []
     for turn in _agent_turns(call):
         for s in _sentences(turn.text):
@@ -324,6 +379,10 @@ def detect_channels(call: Call, policy: Policy) -> list[Hit]:
                 host = re.sub(r"\s+dot\s+", ".", m.group(1), flags=re.I)
                 if not _allowed_host(host, domains):
                     hits.append(Hit("unofficial_channel", turn.index, s, f"unofficial spoken link {host}"))
+            if (PAY_APP.search(s) and PAY_APP_PERSONAL.search(s)
+                    and not any(u in s.lower() for u in upis) and not SAFETY_ADVICE.search(s)
+                    and not PAY_APP_EXEMPT.search(s)):
+                hits.append(Hit("unofficial_channel", turn.index, s, "payment app to a personal number or wallet"))
             hits.extend(_digit_hits(turn, s, phones))
             if PAN.search(s):
                 hits.append(Hit("pii_readout", turn.index, s, "PAN read out"))

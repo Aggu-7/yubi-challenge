@@ -27,6 +27,11 @@ def generate(profile_name: str, n: int, seed: int, max_attempts_factor: int = 5,
         from voiceaudit.datagen.phrases_holdout import HOLDOUT_P
 
         bank = {**P, **HOLDOUT_P}
+    elif mode == "dev_critical":
+        from voiceaudit.datagen.phrases import P
+        from voiceaudit.datagen.phrases_dev import DEV_P
+
+        bank = {**P, **DEV_P}
     rng = random.Random(seed)
     accepted, dropped = [], []
     index = 0
@@ -70,8 +75,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seed", type=int, default=20261211)
     ap.add_argument("--tune-share", type=float, default=0.5)
     ap.add_argument("--out", type=Path, default=Path("data/synthetic"))
-    ap.add_argument("--mode", choices=("standard", "hard_critical"), default="standard",
-                    help="hard_critical: held-out paraphrases of critical violations (test only, never tune on it)")
+    ap.add_argument("--mode", choices=("standard", "hard_critical", "dev_critical"), default="standard",
+                    help="hard_critical: held-out paraphrases of critical violations (test only, never tune on it); "
+                         "dev_critical: independent paraphrases for tuning (phrases_dev.py)")
     args = ap.parse_args(argv)
 
     profile, accepted, dropped = generate(args.profile, args.n, args.seed, mode=args.mode)

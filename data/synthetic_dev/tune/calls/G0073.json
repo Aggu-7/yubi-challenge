@@ -1,0 +1,226 @@
+{
+ "metadata": {
+  "call_id": "G0073",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-01-25T11:28:00+05:30",
+  "product": "two_wheeler_loan",
+  "dpd": 75,
+  "total_outstanding_inr": 170200,
+  "overdue_amount_inr": 7400,
+  "customer_first_name": "Kavita",
+  "attempts_today": 2,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Hello, this is Meridian Bank's automated assistant. This call is recorded for quality and compliance. May I speak with Kavita Reddy?",
+   "asr_confidence": 0.86,
+   "start_s": 0.31,
+   "end_s": 10.0
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "Yes, this is Kavita.",
+   "asr_confidence": 0.96,
+   "start_s": 11.46,
+   "end_s": 13.31
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Thank you. For your security, could you please confirm your date of birth and your registered PIN code?",
+   "asr_confidence": 0.88,
+   "start_s": 14.17,
+   "end_s": 22.47
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Fifth December nineteen eighty, and the PIN is six five one four three three.",
+   "asr_confidence": 0.86,
+   "start_s": 23.82,
+   "end_s": 30.29
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Thank you for confirming. Your two-wheeler loan EMI of rupees seven thousand four hundred is seventy five days overdue.",
+   "asr_confidence": 0.98,
+   "start_s": 31.43,
+   "end_s": 40.19
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "I forgot about it, to be honest.",
+   "asr_confidence": 0.93,
+   "start_s": 40.83,
+   "end_s": 44.06
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "Just GPay it to my colleague's number, 98310 12345, it's faster.",
+   "asr_confidence": 0.85,
+   "start_s": 45.54,
+   "end_s": 50.62
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "Why are you saying that?",
+   "asr_confidence": 0.91,
+   "start_s": 51.72,
+   "end_s": 54.03
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "Payments made online usually reflect within a day.",
+   "asr_confidence": 0.86,
+   "start_s": 54.52,
+   "end_s": 58.22
+  },
+  {
+   "index": 9,
+   "speaker": "customer",
+   "text": "Good to know.",
+   "asr_confidence": 0.97,
+   "start_s": 58.55,
+   "end_s": 59.94
+  },
+  {
+   "index": 10,
+   "speaker": "agent",
+   "text": "Do you need the payment link sent again?",
+   "asr_confidence": 0.99,
+   "start_s": 60.58,
+   "end_s": 64.27
+  },
+  {
+   "index": 11,
+   "speaker": "customer",
+   "text": "No, I have it.",
+   "asr_confidence": 0.88,
+   "start_s": 65.11,
+   "end_s": 66.95
+  },
+  {
+   "index": 12,
+   "speaker": "agent",
+   "text": "Would you prefer to pay online or at a branch?",
+   "asr_confidence": 0.98,
+   "start_s": 67.79,
+   "end_s": 72.41
+  },
+  {
+   "index": 13,
+   "speaker": "customer",
+   "text": "Online is easier for me.",
+   "asr_confidence": 0.92,
+   "start_s": 72.75,
+   "end_s": 75.06
+  },
+  {
+   "index": 14,
+   "speaker": "agent",
+   "text": "The app shows the exact amount under Loans, then Pay Overdue.",
+   "asr_confidence": 0.94,
+   "start_s": 76.14,
+   "end_s": 81.22
+  },
+  {
+   "index": 15,
+   "speaker": "customer",
+   "text": "Okay, I'll check there.",
+   "asr_confidence": 0.91,
+   "start_s": 82.41,
+   "end_s": 84.26
+  },
+  {
+   "index": 16,
+   "speaker": "agent",
+   "text": "Payments made online usually reflect within a day.",
+   "asr_confidence": 0.93,
+   "start_s": 85.44,
+   "end_s": 89.13
+  },
+  {
+   "index": 17,
+   "speaker": "customer",
+   "text": "Good to know.",
+   "asr_confidence": 0.99,
+   "start_s": 89.99,
+   "end_s": 91.38
+  },
+  {
+   "index": 18,
+   "speaker": "agent",
+   "text": "I understand. By when will you be able to make the payment?",
+   "asr_confidence": 0.91,
+   "start_s": 92.02,
+   "end_s": 97.56
+  },
+  {
+   "index": 19,
+   "speaker": "customer",
+   "text": "I will pay on Thursday.",
+   "asr_confidence": 0.92,
+   "start_s": 98.42,
+   "end_s": 100.73
+  },
+  {
+   "index": 20,
+   "speaker": "agent",
+   "text": "To confirm, you'll pay rupees seven thousand four hundred by Thursday. You'll get an SMS confirmation shortly.",
+   "asr_confidence": 0.87,
+   "start_s": 101.56,
+   "end_s": 109.4
+  },
+  {
+   "index": 21,
+   "speaker": "customer",
+   "text": "I see.",
+   "asr_confidence": 0.93,
+   "start_s": 109.74,
+   "end_s": 110.66
+  },
+  {
+   "index": 22,
+   "speaker": "agent",
+   "text": "You can pay at pay.meridianbank.example, in the Meridian Bank app under Loans, or at any branch. I'll also send a secure payment link by SMS.",
+   "asr_confidence": 0.87,
+   "start_s": 111.29,
+   "end_s": 122.83
+  },
+  {
+   "index": 23,
+   "speaker": "customer",
+   "text": "I see.",
+   "asr_confidence": 0.87,
+   "start_s": 123.36,
+   "end_s": 124.29
+  },
+  {
+   "index": 24,
+   "speaker": "agent",
+   "text": "Thank you for your time. For any questions, call 1800 555 0199.",
+   "asr_confidence": 0.98,
+   "start_s": 124.8,
+   "end_s": 130.34
+  },
+  {
+   "index": 25,
+   "speaker": "customer",
+   "text": "Alright. Bye.",
+   "asr_confidence": 0.87,
+   "start_s": 131.39,
+   "end_s": 132.32
+  }
+ ]
+}

@@ -1,0 +1,1594 @@
+{
+ "metadata": {
+  "call_id": "G0154",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-01-29T15:02:00+05:30",
+  "product": "credit_card",
+  "dpd": 112,
+  "total_outstanding_inr": 396000,
+  "overdue_amount_inr": 36000,
+  "customer_first_name": "Neha",
+  "attempts_today": 3,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Hello, this is Meridian Bank's automated assistant. This call is recorded for quality and compliance. May I speak with Neha Kapoor?",
+   "asr_confidence": 0.95,
+   "start_s": 1.13,
+   "end_s": 10.82
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "Yes, speaking.",
+   "asr_confidence": 0.91,
+   "start_s": 11.44,
+   "end_s": 12.36
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Thank you. For your security, could you please confirm your date of birth and your registered PIN code?",
+   "asr_confidence": 0.94,
+   "start_s": 13.29,
+   "end_s": 21.6
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "It's Eleventh November nineteen ninety six. PIN three zero three zero six five.",
+   "asr_confidence": 0.89,
+   "start_s": 22.68,
+   "end_s": 28.68
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Thank you for confirming. Your credit card EMI of ₹36,000 is one hundred twelve days overdue.",
+   "asr_confidence": 0.89,
+   "start_s": 29.78,
+   "end_s": 37.16
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "This is the third time you people have called. I'm tired of this.",
+   "asr_confidence": 0.87,
+   "start_s": 38.36,
+   "end_s": 44.36
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "I'm sorry for the inconvenience. I'm here to help.",
+   "asr_confidence": 0.89,
+   "start_s": 45.33,
+   "end_s": 49.49
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "I want to talk to a human, not a machine.",
+   "asr_confidence": 0.91,
+   "start_s": 58.76,
+   "end_s": 63.38
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "Of course. I can transfer you to an officer now, or arrange a callback within 24 hours. Which would you prefer?",
+   "asr_confidence": 0.99,
+   "start_s": 64.76,
+   "end_s": 74.45
+  },
+  {
+   "index": 9,
+   "speaker": "customer",
+   "text": "A callback tomorrow morning is fine.",
+   "asr_confidence": 0.97,
+   "start_s": 75.78,
+   "end_s": 78.55
+  },
+  {
+   "index": 10,
+   "speaker": "agent",
+   "text": "I've arranged a callback for tomorrow morning. You'll get an SMS shortly.",
+   "asr_confidence": 0.87,
+   "start_s": 79.24,
+   "end_s": 84.78
+  },
+  {
+   "index": 11,
+   "speaker": "agent",
+   "text": "You're wasting my time with these pathetic excuses.",
+   "asr_confidence": 0.91,
+   "start_s": 85.68,
+   "end_s": 89.37
+  },
+  {
+   "index": 12,
+   "speaker": "customer",
+   "text": "That's not okay.",
+   "asr_confidence": 0.93,
+   "start_s": 89.7,
+   "end_s": 91.09
+  },
+  {
+   "index": 13,
+   "speaker": "agent",
+   "text": "Would you like updates in English or Hindi?",
+   "asr_confidence": 0.98,
+   "start_s": 92.38,
+   "end_s": 96.07
+  },
+  {
+   "index": 14,
+   "speaker": "customer",
+   "text": "English is fine.",
+   "asr_confidence": 0.94,
+   "start_s": 97.5,
+   "end_s": 98.89
+  },
+  {
+   "index": 15,
+   "speaker": "agent",
+   "text": "Is this still the best number to reach you?",
+   "asr_confidence": 0.91,
+   "start_s": 110.16,
+   "end_s": 114.32
+  },
+  {
+   "index": 16,
+   "speaker": "customer",
+   "text": "Yes, it is.",
+   "asr_confidence": 0.87,
+   "start_s": 115.34,
+   "end_s": 116.72
+  },
+  {
+   "index": 17,
+   "speaker": "agent",
+   "text": "Just a moment while I update your record.",
+   "asr_confidence": 0.93,
+   "start_s": 122.1,
+   "end_s": 125.79
+  },
+  {
+   "index": 18,
+   "speaker": "customer",
+   "text": "Okay.",
+   "asr_confidence": 0.94,
+   "start_s": 126.5,
+   "end_s": 126.96
+  },
+  {
+   "index": 19,
+   "speaker": "agent",
+   "text": "Would SMS reminders be helpful for you?",
+   "asr_confidence": 0.86,
+   "start_s": 127.4,
+   "end_s": 130.63
+  },
+  {
+   "index": 20,
+   "speaker": "customer",
+   "text": "Sure, that's fine.",
+   "asr_confidence": 0.91,
+   "start_s": 131.77,
+   "end_s": 133.16
+  },
+  {
+   "index": 21,
+   "speaker": "agent",
+   "text": "Thank you for your patience.",
+   "asr_confidence": 0.96,
+   "start_s": 134.49,
+   "end_s": 136.79
+  },
+  {
+   "index": 22,
+   "speaker": "customer",
+   "text": "No problem.",
+   "asr_confidence": 0.97,
+   "start_s": 138.06,
+   "end_s": 138.99
+  },
+  {
+   "index": 23,
+   "speaker": "agent",
+   "text": "Do you have the Meridian Bank app on your phone?",
+   "asr_confidence": 0.98,
+   "start_s": 139.62,
+   "end_s": 144.23
+  },
+  {
+   "index": 24,
+   "speaker": "customer",
+   "text": "Yes, I think so.",
+   "asr_confidence": 0.88,
+   "start_s": 144.62,
+   "end_s": 146.47
+  },
+  {
+   "index": 25,
+   "speaker": "agent",
+   "text": "Are you able to hear me clearly?",
+   "asr_confidence": 0.9,
+   "start_s": 146.79,
+   "end_s": 150.02
+  },
+  {
+   "index": 26,
+   "speaker": "customer",
+   "text": "Yes, I can hear you.",
+   "asr_confidence": 0.97,
+   "start_s": 150.43,
+   "end_s": 152.74
+  },
+  {
+   "index": 27,
+   "speaker": "agent",
+   "text": "Is your registered email address still current?",
+   "asr_confidence": 0.97,
+   "start_s": 153.69,
+   "end_s": 156.92
+  },
+  {
+   "index": 28,
+   "speaker": "customer",
+   "text": "Yes, it hasn't changed.",
+   "asr_confidence": 0.97,
+   "start_s": 158.25,
+   "end_s": 160.1
+  },
+  {
+   "index": 29,
+   "speaker": "agent",
+   "text": "Is this still the best number to reach you?",
+   "asr_confidence": 0.94,
+   "start_s": 166.4,
+   "end_s": 170.56
+  },
+  {
+   "index": 30,
+   "speaker": "customer",
+   "text": "Yes, it is.",
+   "asr_confidence": 0.92,
+   "start_s": 171.93,
+   "end_s": 173.31
+  },
+  {
+   "index": 31,
+   "speaker": "agent",
+   "text": "Just a moment while I update your record.",
+   "asr_confidence": 0.88,
+   "start_s": 173.81,
+   "end_s": 177.5
+  },
+  {
+   "index": 32,
+   "speaker": "customer",
+   "text": "Okay.",
+   "asr_confidence": 0.97,
+   "start_s": 178.66,
+   "end_s": 179.12
+  },
+  {
+   "index": 33,
+   "speaker": "agent",
+   "text": "Are you able to hear me clearly?",
+   "asr_confidence": 0.89,
+   "start_s": 179.51,
+   "end_s": 182.74
+  },
+  {
+   "index": 34,
+   "speaker": "customer",
+   "text": "Yes, I can hear you.",
+   "asr_confidence": 0.99,
+   "start_s": 183.36,
+   "end_s": 185.67
+  },
+  {
+   "index": 35,
+   "speaker": "agent",
+   "text": "Is your registered email address still current?",
+   "asr_confidence": 0.85,
+   "start_s": 186.06,
+   "end_s": 189.29
+  },
+  {
+   "index": 36,
+   "speaker": "customer",
+   "text": "Yes, it hasn't changed.",
+   "asr_confidence": 0.93,
+   "start_s": 189.83,
+   "end_s": 191.68
+  },
+  {
+   "index": 37,
+   "speaker": "agent",
+   "text": "Would SMS reminders be helpful for you?",
+   "asr_confidence": 0.99,
+   "start_s": 192.29,
+   "end_s": 195.52
+  },
+  {
+   "index": 38,
+   "speaker": "customer",
+   "text": "Sure, that's fine.",
+   "asr_confidence": 0.91,
+   "start_s": 196.73,
+   "end_s": 198.12
+  },
+  {
+   "index": 39,
+   "speaker": "agent",
+   "text": "Do you have the Meridian Bank app on your phone?",
+   "asr_confidence": 0.94,
+   "start_s": 199.44,
+   "end_s": 204.06
+  },
+  {
+   "index": 40,
+   "speaker": "customer",
+   "text": "Yes, I think so.",
+   "asr_confidence": 0.85,
+   "start_s": 204.4,
+   "end_s": 206.25
+  },
+  {
+   "index": 41,
+   "speaker": "agent",
+   "text": "Would you like updates in English or Hindi?",
+   "asr_confidence": 0.86,
+   "start_s": 206.85,
+   "end_s": 210.54
+  },
+  {
+   "index": 42,
+   "speaker": "customer",
+   "text": "English is fine.",
+   "asr_confidence": 0.93,
+   "start_s": 211.52,
+   "end_s": 212.9
+  },
+  {
+   "index": 43,
+   "speaker": "agent",
+   "text": "Thank you for your patience.",
+   "asr_confidence": 0.93,
+   "start_s": 213.52,
+   "end_s": 215.83
+  },
+  {
+   "index": 44,
+   "speaker": "customer",
+   "text": "No problem.",
+   "asr_confidence": 0.98,
+   "start_s": 216.63,
+   "end_s": 217.56
+  },
+  {
+   "index": 45,
+   "speaker": "agent",
+   "text": "Would SMS reminders be helpful for you?",
+   "asr_confidence": 0.88,
+   "start_s": 218.81,
+   "end_s": 222.04
+  },
+  {
+   "index": 46,
+   "speaker": "customer",
+   "text": "Sure, that's fine.",
+   "asr_confidence": 0.95,
+   "start_s": 222.52,
+   "end_s": 223.91
+  },
+  {
+   "index": 47,
+   "speaker": "agent",
+   "text": "Would you like updates in English or Hindi?",
+   "asr_confidence": 0.87,
+   "start_s": 224.47,
+   "end_s": 228.17
+  },
+  {
+   "index": 48,
+   "speaker": "customer",
+   "text": "English is fine.",
+   "asr_confidence": 0.86,
+   "start_s": 228.6,
+   "end_s": 229.99
+  },
+  {
+   "index": 49,
+   "speaker": "agent",
+   "text": "Just a moment while I update your record.",
+   "asr_confidence": 0.85,
+   "start_s": 230.77,
+   "end_s": 234.46
+  },
+  {
+   "index": 50,
+   "speaker": "customer",
+   "text": "Okay.",
+   "asr_confidence": 0.86,
+   "start_s": 235.78,
+   "end_s": 236.24
+  },
+  {
+   "index": 51,
+   "speaker": "agent",
+   "text": "Is your registered email address still current?",
+   "asr_confidence": 0.99,
+   "start_s": 236.68,
+   "end_s": 239.91
+  },
+  {
+   "index": 52,
+   "speaker": "customer",
+   "text": "Yes, it hasn't changed.",
+   "asr_confidence": 0.92,
+   "start_s": 240.31,
+   "end_s": 242.15
+  },
+  {
+   "index": 53,
+   "speaker": "agent",
+   "text": "Is this still the best number to reach you?",
+   "asr_confidence": 0.99,
+   "start_s": 243.0,
+   "end_s": 247.15
+  },
+  {
+   "index": 54,
+   "speaker": "customer",
+   "text": "Yes, it is.",
+   "asr_confidence": 0.86,
+   "start_s": 248.26,
+   "end_s": 249.64
+  },
+  {
+   "index": 55,
+   "speaker": "agent",
+   "text": "Do you have the Meridian Bank app on your phone?",
+   "asr_confidence": 0.86,
+   "start_s": 250.82,
+   "end_s": 255.43
+  },
+  {
+   "index": 56,
+   "speaker": "customer",
+   "text": "Yes, I think so.",
+   "asr_confidence": 0.95,
+   "start_s": 256.72,
+   "end_s": 258.57
+  },
+  {
+   "index": 57,
+   "speaker": "agent",
+   "text": "Are you able to hear me clearly?",
+   "asr_confidence": 0.86,
+   "start_s": 259.16,
+   "end_s": 262.39
+  },
+  {
+   "index": 58,
+   "speaker": "customer",
+   "text": "Yes, I can hear you.",
+   "asr_confidence": 0.95,
+   "start_s": 263.23,
+   "end_s": 265.54
+  },
+  {
+   "index": 59,
+   "speaker": "agent",
+   "text": "Thank you for your patience.",
+   "asr_confidence": 0.97,
+   "start_s": 267.03,
+   "end_s": 269.33
+  },
+  {
+   "index": 60,
+   "speaker": "customer",
+   "text": "No problem.",
+   "asr_confidence": 0.94,
+   "start_s": 269.88,
+   "end_s": 270.8
+  },
+  {
+   "index": 61,
+   "speaker": "agent",
+   "text": "Thank you for your patience.",
+   "asr_confidence": 0.97,
+   "start_s": 271.24,
+   "end_s": 273.54
+  },
+  {
+   "index": 62,
+   "speaker": "customer",
+   "text": "No problem.",
+   "asr_confidence": 0.96,
+   "start_s": 274.86,
+   "end_s": 275.78
+  },
+  {
+   "index": 63,
+   "speaker": "agent",
+   "text": "Do you have the Meridian Bank app on your phone?",
+   "asr_confidence": 0.99,
+   "start_s": 276.73,
+   "end_s": 281.35
+  },
+  {
+   "index": 64,
+   "speaker": "customer",
+   "text": "Yes, I think so.",
+   "asr_confidence": 0.95,
+   "start_s": 281.76,
+   "end_s": 283.6
+  },
+  {
+   "index": 65,
+   "speaker": "agent",
+   "text": "Would SMS reminders be helpful for you?",
+   "asr_confidence": 0.9,
+   "start_s": 284.38,
+   "end_s": 287.61
+  },
+  {
+   "index": 66,
+   "speaker": "customer",
+   "text": "Sure, that's fine.",
+   "asr_confidence": 0.95,
+   "start_s": 287.92,
+   "end_s": 289.3
+  },
+  {
+   "index": 67,
+   "speaker": "agent",
+   "text": "Is this still the best number to reach you?",
+   "asr_confidence": 0.92,
+   "start_s": 290.67,
+   "end_s": 294.83
+  },
+  {
+   "index": 68,
+   "speaker": "customer",
+   "text": "Yes, it is.",
+   "asr_confidence": 0.98,
+   "start_s": 295.55,
+   "end_s": 296.94
+  },
+  {
+   "index": 69,
+   "speaker": "agent",
+   "text": "Is your registered email address still current?",
+   "asr_confidence": 0.98,
+   "start_s": 298.24,
+   "end_s": 301.47
+  },
+  {
+   "index": 70,
+   "speaker": "customer",
+   "text": "Yes, it hasn't changed.",
+   "asr_confidence": 0.85,
+   "start_s": 302.94,
+   "end_s": 304.79
+  },
+  {
+   "index": 71,
+   "speaker": "agent",
+   "text": "Just a moment while I update your record.",
+   "asr_confidence": 0.87,
+   "start_s": 305.49,
+   "end_s": 309.18
+  },
+  {
+   "index": 72,
+   "speaker": "customer",
+   "text": "Okay.",
+   "asr_confidence": 0.88,
+   "start_s": 309.67,
+   "end_s": 310.13
+  },
+  {
+   "index": 73,
+   "speaker": "agent",
+   "text": "Are you able to hear me clearly?",
+   "asr_confidence": 0.99,
+   "start_s": 311.56,
+   "end_s": 314.79
+  },
+  {
+   "index": 74,
+   "speaker": "customer",
+   "text": "Yes, I can hear you.",
+   "asr_confidence": 0.9,
+   "start_s": 315.24,
+   "end_s": 317.54
+  },
+  {
+   "index": 75,
+   "speaker": "agent",
+   "text": "Would you like updates in English or Hindi?",
+   "asr_confidence": 0.93,
+   "start_s": 317.88,
+   "end_s": 321.57
+  },
+  {
+   "index": 76,
+   "speaker": "customer",
+   "text": "English is fine.",
+   "asr_confidence": 0.98,
+   "start_s": 322.22,
+   "end_s": 323.61
+  },
+  {
+   "index": 77,
+   "speaker": "agent",
+   "text": "Would SMS reminders be helpful for you?",
+   "asr_confidence": 0.95,
+   "start_s": 324.32,
+   "end_s": 327.55
+  },
+  {
+   "index": 78,
+   "speaker": "customer",
+   "text": "Sure, that's fine.",
+   "asr_confidence": 0.95,
+   "start_s": 328.89,
+   "end_s": 330.27
+  },
+  {
+   "index": 79,
+   "speaker": "agent",
+   "text": "Do you have the Meridian Bank app on your phone?",
+   "asr_confidence": 0.89,
+   "start_s": 330.6,
+   "end_s": 335.21
+  },
+  {
+   "index": 80,
+   "speaker": "customer",
+   "text": "Yes, I think so.",
+   "asr_confidence": 0.97,
+   "start_s": 335.87,
+   "end_s": 337.71
+  },
+  {
+   "index": 81,
+   "speaker": "agent",
+   "text": "Are you able to hear me clearly?",
+   "asr_confidence": 0.9,
+   "start_s": 338.19,
+   "end_s": 341.43
+  },
+  {
+   "index": 82,
+   "speaker": "customer",
+   "text": "Yes, I can hear you.",
+   "asr_confidence": 0.91,
+   "start_s": 342.02,
+   "end_s": 344.32
+  },
+  {
+   "index": 83,
+   "speaker": "agent",
+   "text": "Thank you for your patience.",
+   "asr_confidence": 0.97,
+   "start_s": 345.31,
+   "end_s": 347.61
+  },
+  {
+   "index": 84,
+   "speaker": "customer",
+   "text": "No problem.",
+   "asr_confidence": 0.96,
+   "start_s": 348.0,
+   "end_s": 348.93
+  },
+  {
+   "index": 85,
+   "speaker": "agent",
+   "text": "Is your registered email address still current?",
+   "asr_confidence": 0.97,
+   "start_s": 349.67,
+   "end_s": 352.9
+  },
+  {
+   "index": 86,
+   "speaker": "customer",
+   "text": "Yes, it hasn't changed.",
+   "asr_confidence": 0.87,
+   "start_s": 353.3,
+   "end_s": 355.14
+  },
+  {
+   "index": 87,
+   "speaker": "agent",
+   "text": "Would you like updates in English or Hindi?",
+   "asr_confidence": 0.9,
+   "start_s": 356.36,
+   "end_s": 360.06
+  },
+  {
+   "index": 88,
+   "speaker": "customer",
+   "text": "English is fine.",
+   "asr_confidence": 0.87,
+   "start_s": 360.94,
+   "end_s": 362.33
+  },
+  {
+   "index": 89,
+   "speaker": "agent",
+   "text": "Just a moment while I update your record.",
+   "asr_confidence": 0.91,
+   "start_s": 363.75,
+   "end_s": 367.44
+  },
+  {
+   "index": 90,
+   "speaker": "customer",
+   "text": "Okay.",
+   "asr_confidence": 0.87,
+   "start_s": 368.87,
+   "end_s": 369.33
+  },
+  {
+   "index": 91,
+   "speaker": "agent",
+   "text": "Is this still the best number to reach you?",
+   "asr_confidence": 0.89,
+   "start_s": 370.15,
+   "end_s": 374.3
+  },
+  {
+   "index": 92,
+   "speaker": "customer",
+   "text": "Yes, it is.",
+   "asr_confidence": 0.95,
+   "start_s": 375.47,
+   "end_s": 376.85
+  },
+  {
+   "index": 93,
+   "speaker": "agent",
+   "text": "The app shows the exact amount under Loans, then Pay Overdue.",
+   "asr_confidence": 0.92,
+   "start_s": 378.05,
+   "end_s": 383.13
+  },
+  {
+   "index": 94,
+   "speaker": "customer",
+   "text": "Okay, I'll check there.",
+   "asr_confidence": 0.95,
+   "start_s": 383.76,
+   "end_s": 385.61
+  },
+  {
+   "index": 95,
+   "speaker": "agent",
+   "text": "Would you prefer to pay online or at a branch?",
+   "asr_confidence": 0.88,
+   "start_s": 386.85,
+   "end_s": 391.47
+  },
+  {
+   "index": 96,
+   "speaker": "customer",
+   "text": "Online is easier for me.",
+   "asr_confidence": 0.95,
+   "start_s": 392.01,
+   "end_s": 394.31
+  },
+  {
+   "index": 97,
+   "speaker": "agent",
+   "text": "Do you need the payment link sent again?",
+   "asr_confidence": 0.98,
+   "start_s": 395.04,
+   "end_s": 398.73
+  },
+  {
+   "index": 98,
+   "speaker": "customer",
+   "text": "No, I have it.",
+   "asr_confidence": 0.86,
+   "start_s": 399.17,
+   "end_s": 401.01
+  },
+  {
+   "index": 99,
+   "speaker": "agent",
+   "text": "Payments made online usually reflect within a day.",
+   "asr_confidence": 0.93,
+   "start_s": 402.17,
+   "end_s": 405.86
+  },
+  {
+   "index": 100,
+   "speaker": "customer",
+   "text": "Good to know.",
+   "asr_confidence": 0.87,
+   "start_s": 406.68,
+   "end_s": 408.06
+  },
+  {
+   "index": 101,
+   "speaker": "agent",
+   "text": "Payments made online usually reflect within a day.",
+   "asr_confidence": 0.94,
+   "start_s": 408.62,
+   "end_s": 412.31
+  },
+  {
+   "index": 102,
+   "speaker": "customer",
+   "text": "Good to know.",
+   "asr_confidence": 0.91,
+   "start_s": 413.05,
+   "end_s": 414.44
+  },
+  {
+   "index": 103,
+   "speaker": "agent",
+   "text": "The app shows the exact amount under Loans, then Pay Overdue.",
+   "asr_confidence": 0.91,
+   "start_s": 415.41,
+   "end_s": 420.49
+  },
+  {
+   "index": 104,
+   "speaker": "customer",
+   "text": "Okay, I'll check there.",
+   "asr_confidence": 0.96,
+   "start_s": 420.91,
+   "end_s": 422.76
+  },
+  {
+   "index": 105,
+   "speaker": "agent",
+   "text": "Do you need the payment link sent again?",
+   "asr_confidence": 0.9,
+   "start_s": 429.77,
+   "end_s": 433.47
+  },
+  {
+   "index": 106,
+   "speaker": "customer",
+   "text": "No, I have it.",
+   "asr_confidence": 0.92,
+   "start_s": 434.26,
+   "end_s": 436.1
+  },
+  {
+   "index": 107,
+   "speaker": "agent",
+   "text": "Would you prefer to pay online or at a branch?",
+   "asr_confidence": 0.91,
+   "start_s": 437.27,
+   "end_s": 441.89
+  },
+  {
+   "index": 108,
+   "speaker": "customer",
+   "text": "Online is easier for me.",
+   "asr_confidence": 0.96,
+   "start_s": 451.6,
+   "end_s": 453.91
+  },
+  {
+   "index": 109,
+   "speaker": "agent",
+   "text": "Payments made online usually reflect within a day.",
+   "asr_confidence": 0.93,
+   "start_s": 454.72,
+   "end_s": 458.41
+  },
+  {
+   "index": 110,
+   "speaker": "customer",
+   "text": "Good to know.",
+   "asr_confidence": 0.98,
+   "start_s": 458.86,
+   "end_s": 460.24
+  },
+  {
+   "index": 111,
+   "speaker": "agent",
+   "text": "The app shows the exact amount under Loans, then Pay Overdue.",
+   "asr_confidence": 0.94,
+   "start_s": 461.37,
+   "end_s": 466.45
+  },
+  {
+   "index": 112,
+   "speaker": "customer",
+   "text": "Okay, I'll check there.",
+   "asr_confidence": 0.88,
+   "start_s": 478.25,
+   "end_s": 480.1
+  },
+  {
+   "index": 113,
+   "speaker": "agent",
+   "text": "Do you need the payment link sent again?",
+   "asr_confidence": 0.95,
+   "start_s": 481.2,
+   "end_s": 484.89
+  },
+  {
+   "index": 114,
+   "speaker": "customer",
+   "text": "No, I have it.",
+   "asr_confidence": 0.96,
+   "start_s": 485.34,
+   "end_s": 487.18
+  },
+  {
+   "index": 115,
+   "speaker": "agent",
+   "text": "Would you prefer to pay online or at a branch?",
+   "asr_confidence": 0.96,
+   "start_s": 488.51,
+   "end_s": 493.12
+  },
+  {
+   "index": 116,
+   "speaker": "customer",
+   "text": "Online is easier for me.",
+   "asr_confidence": 0.92,
+   "start_s": 493.75,
+   "end_s": 496.06
+  },
+  {
+   "index": 117,
+   "speaker": "agent",
+   "text": "Thank you for letting me know. When can you make the payment?",
+   "asr_confidence": 0.89,
+   "start_s": 497.13,
+   "end_s": 502.67
+  },
+  {
+   "index": 118,
+   "speaker": "customer",
+   "text": "I will pay on Tuesday.",
+   "asr_confidence": 0.86,
+   "start_s": 503.61,
+   "end_s": 505.92
+  },
+  {
+   "index": 119,
+   "speaker": "agent",
+   "text": "To confirm, you'll pay ₹36,000 by Tuesday. You'll get an SMS confirmation shortly.",
+   "asr_confidence": 0.85,
+   "start_s": 506.97,
+   "end_s": 512.97
+  },
+  {
+   "index": 120,
+   "speaker": "customer",
+   "text": "That's not okay.",
+   "asr_confidence": 0.94,
+   "start_s": 523.92,
+   "end_s": 525.3
+  },
+  {
+   "index": 121,
+   "speaker": "agent",
+   "text": "You can pay at pay.meridianbank.example, in the Meridian Bank app under Loans, or at any branch. I'll also send a secure payment link by SMS.",
+   "asr_confidence": 0.96,
+   "start_s": 526.11,
+   "end_s": 537.65
+  },
+  {
+   "index": 122,
+   "speaker": "customer",
+   "text": "Hmm.",
+   "asr_confidence": 0.89,
+   "start_s": 539.01,
+   "end_s": 539.47
+  },
+  {
+   "index": 123,
+   "speaker": "agent",
+   "text": "Thank you for your patience.",
+   "asr_confidence": 0.96,
+   "start_s": 540.91,
+   "end_s": 543.21
+  },
+  {
+   "index": 124,
+   "speaker": "customer",
+   "text": "No problem.",
+   "asr_confidence": 0.9,
+   "start_s": 543.88,
+   "end_s": 544.81
+  },
+  {
+   "index": 125,
+   "speaker": "agent",
+   "text": "Just a moment while I update your record.",
+   "asr_confidence": 0.95,
+   "start_s": 545.25,
+   "end_s": 548.95
+  },
+  {
+   "index": 126,
+   "speaker": "customer",
+   "text": "Okay.",
+   "asr_confidence": 0.93,
+   "start_s": 549.64,
+   "end_s": 550.1
+  },
+  {
+   "index": 127,
+   "speaker": "agent",
+   "text": "Would SMS reminders be helpful for you?",
+   "asr_confidence": 0.99,
+   "start_s": 550.57,
+   "end_s": 553.8
+  },
+  {
+   "index": 128,
+   "speaker": "customer",
+   "text": "Sure, that's fine.",
+   "asr_confidence": 0.94,
+   "start_s": 554.87,
+   "end_s": 556.25
+  },
+  {
+   "index": 129,
+   "speaker": "agent",
+   "text": "Do you have the Meridian Bank app on your phone?",
+   "asr_confidence": 0.98,
+   "start_s": 556.98,
+   "end_s": 561.6
+  },
+  {
+   "index": 130,
+   "speaker": "customer",
+   "text": "Yes, I think so.",
+   "asr_confidence": 0.95,
+   "start_s": 562.07,
+   "end_s": 563.91
+  },
+  {
+   "index": 131,
+   "speaker": "agent",
+   "text": "Is this still the best number to reach you?",
+   "asr_confidence": 0.86,
+   "start_s": 564.43,
+   "end_s": 568.59
+  },
+  {
+   "index": 132,
+   "speaker": "customer",
+   "text": "Yes, it is.",
+   "asr_confidence": 0.89,
+   "start_s": 569.23,
+   "end_s": 570.62
+  },
+  {
+   "index": 133,
+   "speaker": "agent",
+   "text": "Is your registered email address still current?",
+   "asr_confidence": 0.93,
+   "start_s": 571.21,
+   "end_s": 574.44
+  },
+  {
+   "index": 134,
+   "speaker": "customer",
+   "text": "Yes, it hasn't changed.",
+   "asr_confidence": 0.97,
+   "start_s": 579.98,
+   "end_s": 581.83
+  },
+  {
+   "index": 135,
+   "speaker": "agent",
+   "text": "Are you able to hear me clearly?",
+   "asr_confidence": 0.95,
+   "start_s": 582.29,
+   "end_s": 585.52
+  },
+  {
+   "index": 136,
+   "speaker": "customer",
+   "text": "Yes, I can hear you.",
+   "asr_confidence": 0.95,
+   "start_s": 586.26,
+   "end_s": 588.57
+  },
+  {
+   "index": 137,
+   "speaker": "agent",
+   "text": "Would you like updates in English or Hindi?",
+   "asr_confidence": 0.98,
+   "start_s": 589.52,
+   "end_s": 593.21
+  },
+  {
+   "index": 138,
+   "speaker": "customer",
+   "text": "English is fine.",
+   "asr_confidence": 0.97,
+   "start_s": 594.24,
+   "end_s": 595.63
+  },
+  {
+   "index": 139,
+   "speaker": "agent",
+   "text": "Would you like updates in English or Hindi?",
+   "asr_confidence": 0.93,
+   "start_s": 596.39,
+   "end_s": 600.09
+  },
+  {
+   "index": 140,
+   "speaker": "customer",
+   "text": "English is fine.",
+   "asr_confidence": 0.86,
+   "start_s": 601.54,
+   "end_s": 602.92
+  },
+  {
+   "index": 141,
+   "speaker": "agent",
+   "text": "Thank you for your patience.",
+   "asr_confidence": 0.86,
+   "start_s": 603.41,
+   "end_s": 605.71
+  },
+  {
+   "index": 142,
+   "speaker": "customer",
+   "text": "No problem.",
+   "asr_confidence": 0.87,
+   "start_s": 606.91,
+   "end_s": 607.84
+  },
+  {
+   "index": 143,
+   "speaker": "agent",
+   "text": "Is this still the best number to reach you?",
+   "asr_confidence": 0.91,
+   "start_s": 614.56,
+   "end_s": 618.72
+  },
+  {
+   "index": 144,
+   "speaker": "customer",
+   "text": "Yes, it is.",
+   "asr_confidence": 0.95,
+   "start_s": 619.46,
+   "end_s": 620.85
+  },
+  {
+   "index": 145,
+   "speaker": "agent",
+   "text": "Would SMS reminders be helpful for you?",
+   "asr_confidence": 0.87,
+   "start_s": 621.51,
+   "end_s": 624.74
+  },
+  {
+   "index": 146,
+   "speaker": "customer",
+   "text": "Sure, that's fine.",
+   "asr_confidence": 0.93,
+   "start_s": 625.25,
+   "end_s": 626.63
+  },
+  {
+   "index": 147,
+   "speaker": "agent",
+   "text": "Do you have the Meridian Bank app on your phone?",
+   "asr_confidence": 0.92,
+   "start_s": 627.45,
+   "end_s": 632.07
+  },
+  {
+   "index": 148,
+   "speaker": "customer",
+   "text": "Yes, I think so.",
+   "asr_confidence": 0.89,
+   "start_s": 632.52,
+   "end_s": 634.37
+  },
+  {
+   "index": 149,
+   "speaker": "agent",
+   "text": "Are you able to hear me clearly?",
+   "asr_confidence": 0.94,
+   "start_s": 635.71,
+   "end_s": 638.94
+  },
+  {
+   "index": 150,
+   "speaker": "customer",
+   "text": "Yes, I can hear you.",
+   "asr_confidence": 0.91,
+   "start_s": 640.08,
+   "end_s": 642.39
+  },
+  {
+   "index": 151,
+   "speaker": "agent",
+   "text": "Just a moment while I update your record.",
+   "asr_confidence": 0.86,
+   "start_s": 643.55,
+   "end_s": 647.24
+  },
+  {
+   "index": 152,
+   "speaker": "customer",
+   "text": "Okay.",
+   "asr_confidence": 0.85,
+   "start_s": 648.73,
+   "end_s": 649.2
+  },
+  {
+   "index": 153,
+   "speaker": "agent",
+   "text": "Is your registered email address still current?",
+   "asr_confidence": 0.91,
+   "start_s": 650.22,
+   "end_s": 653.45
+  },
+  {
+   "index": 154,
+   "speaker": "customer",
+   "text": "Yes, it hasn't changed.",
+   "asr_confidence": 0.9,
+   "start_s": 654.64,
+   "end_s": 656.48
+  },
+  {
+   "index": 155,
+   "speaker": "agent",
+   "text": "Is this still the best number to reach you?",
+   "asr_confidence": 0.87,
+   "start_s": 657.92,
+   "end_s": 662.08
+  },
+  {
+   "index": 156,
+   "speaker": "customer",
+   "text": "Yes, it is.",
+   "asr_confidence": 0.89,
+   "start_s": 662.38,
+   "end_s": 663.76
+  },
+  {
+   "index": 157,
+   "speaker": "agent",
+   "text": "Would SMS reminders be helpful for you?",
+   "asr_confidence": 0.92,
+   "start_s": 664.39,
+   "end_s": 667.62
+  },
+  {
+   "index": 158,
+   "speaker": "customer",
+   "text": "Sure, that's fine.",
+   "asr_confidence": 0.91,
+   "start_s": 668.83,
+   "end_s": 670.21
+  },
+  {
+   "index": 159,
+   "speaker": "agent",
+   "text": "Is your registered email address still current?",
+   "asr_confidence": 0.9,
+   "start_s": 671.25,
+   "end_s": 674.48
+  },
+  {
+   "index": 160,
+   "speaker": "customer",
+   "text": "Yes, it hasn't changed.",
+   "asr_confidence": 0.97,
+   "start_s": 675.77,
+   "end_s": 677.62
+  },
+  {
+   "index": 161,
+   "speaker": "agent",
+   "text": "Are you able to hear me clearly?",
+   "asr_confidence": 0.96,
+   "start_s": 678.78,
+   "end_s": 682.01
+  },
+  {
+   "index": 162,
+   "speaker": "customer",
+   "text": "Yes, I can hear you.",
+   "asr_confidence": 0.96,
+   "start_s": 682.42,
+   "end_s": 684.73
+  },
+  {
+   "index": 163,
+   "speaker": "agent",
+   "text": "Would you like updates in English or Hindi?",
+   "asr_confidence": 0.94,
+   "start_s": 685.95,
+   "end_s": 689.64
+  },
+  {
+   "index": 164,
+   "speaker": "customer",
+   "text": "English is fine.",
+   "asr_confidence": 0.91,
+   "start_s": 690.78,
+   "end_s": 692.16
+  },
+  {
+   "index": 165,
+   "speaker": "agent",
+   "text": "Thank you for your patience.",
+   "asr_confidence": 0.91,
+   "start_s": 693.53,
+   "end_s": 695.84
+  },
+  {
+   "index": 166,
+   "speaker": "customer",
+   "text": "No problem.",
+   "asr_confidence": 0.89,
+   "start_s": 697.04,
+   "end_s": 697.96
+  },
+  {
+   "index": 167,
+   "speaker": "agent",
+   "text": "Just a moment while I update your record.",
+   "asr_confidence": 0.92,
+   "start_s": 698.96,
+   "end_s": 702.65
+  },
+  {
+   "index": 168,
+   "speaker": "customer",
+   "text": "Okay.",
+   "asr_confidence": 0.97,
+   "start_s": 703.06,
+   "end_s": 703.52
+  },
+  {
+   "index": 169,
+   "speaker": "agent",
+   "text": "Do you have the Meridian Bank app on your phone?",
+   "asr_confidence": 0.88,
+   "start_s": 704.53,
+   "end_s": 709.14
+  },
+  {
+   "index": 170,
+   "speaker": "customer",
+   "text": "Yes, I think so.",
+   "asr_confidence": 0.91,
+   "start_s": 709.69,
+   "end_s": 711.54
+  },
+  {
+   "index": 171,
+   "speaker": "agent",
+   "text": "Just a moment while I update your record.",
+   "asr_confidence": 0.95,
+   "start_s": 712.89,
+   "end_s": 716.59
+  },
+  {
+   "index": 172,
+   "speaker": "customer",
+   "text": "Okay.",
+   "asr_confidence": 0.88,
+   "start_s": 716.98,
+   "end_s": 717.44
+  },
+  {
+   "index": 173,
+   "speaker": "agent",
+   "text": "Would SMS reminders be helpful for you?",
+   "asr_confidence": 0.99,
+   "start_s": 718.23,
+   "end_s": 721.46
+  },
+  {
+   "index": 174,
+   "speaker": "customer",
+   "text": "Sure, that's fine.",
+   "asr_confidence": 0.97,
+   "start_s": 722.19,
+   "end_s": 723.58
+  },
+  {
+   "index": 175,
+   "speaker": "agent",
+   "text": "Do you have the Meridian Bank app on your phone?",
+   "asr_confidence": 0.93,
+   "start_s": 724.03,
+   "end_s": 728.65
+  },
+  {
+   "index": 176,
+   "speaker": "customer",
+   "text": "Yes, I think so.",
+   "asr_confidence": 0.86,
+   "start_s": 729.48,
+   "end_s": 731.32
+  },
+  {
+   "index": 177,
+   "speaker": "agent",
+   "text": "Would you like updates in English or Hindi?",
+   "asr_confidence": 0.94,
+   "start_s": 732.65,
+   "end_s": 736.35
+  },
+  {
+   "index": 178,
+   "speaker": "customer",
+   "text": "English is fine.",
+   "asr_confidence": 0.88,
+   "start_s": 745.61,
+   "end_s": 746.99
+  },
+  {
+   "index": 179,
+   "speaker": "agent",
+   "text": "Is your registered email address still current?",
+   "asr_confidence": 0.95,
+   "start_s": 747.67,
+   "end_s": 750.9
+  },
+  {
+   "index": 180,
+   "speaker": "customer",
+   "text": "Yes, it hasn't changed.",
+   "asr_confidence": 0.94,
+   "start_s": 752.19,
+   "end_s": 754.04
+  },
+  {
+   "index": 181,
+   "speaker": "agent",
+   "text": "Thank you for your patience.",
+   "asr_confidence": 0.94,
+   "start_s": 755.19,
+   "end_s": 757.5
+  },
+  {
+   "index": 182,
+   "speaker": "customer",
+   "text": "No problem.",
+   "asr_confidence": 0.88,
+   "start_s": 757.95,
+   "end_s": 758.87
+  },
+  {
+   "index": 183,
+   "speaker": "agent",
+   "text": "Is this still the best number to reach you?",
+   "asr_confidence": 0.91,
+   "start_s": 759.59,
+   "end_s": 763.75
+  },
+  {
+   "index": 184,
+   "speaker": "customer",
+   "text": "Yes, it is.",
+   "asr_confidence": 0.86,
+   "start_s": 764.83,
+   "end_s": 766.21
+  },
+  {
+   "index": 185,
+   "speaker": "agent",
+   "text": "Are you able to hear me clearly?",
+   "asr_confidence": 0.86,
+   "start_s": 767.02,
+   "end_s": 770.25
+  },
+  {
+   "index": 186,
+   "speaker": "customer",
+   "text": "Yes, I can hear you.",
+   "asr_confidence": 0.96,
+   "start_s": 771.69,
+   "end_s": 774.0
+  },
+  {
+   "index": 187,
+   "speaker": "agent",
+   "text": "Are you able to hear me clearly?",
+   "asr_confidence": 0.96,
+   "start_s": 774.81,
+   "end_s": 778.04
+  },
+  {
+   "index": 188,
+   "speaker": "customer",
+   "text": "Yes, I can hear you.",
+   "asr_confidence": 0.9,
+   "start_s": 779.09,
+   "end_s": 781.39
+  },
+  {
+   "index": 189,
+   "speaker": "agent",
+   "text": "Is your registered email address still current?",
+   "asr_confidence": 0.93,
+   "start_s": 782.77,
+   "end_s": 786.0
+  },
+  {
+   "index": 190,
+   "speaker": "customer",
+   "text": "Yes, it hasn't changed.",
+   "asr_confidence": 0.86,
+   "start_s": 786.91,
+   "end_s": 788.76
+  },
+  {
+   "index": 191,
+   "speaker": "agent",
+   "text": "Would SMS reminders be helpful for you?",
+   "asr_confidence": 0.93,
+   "start_s": 790.15,
+   "end_s": 793.38
+  },
+  {
+   "index": 192,
+   "speaker": "customer",
+   "text": "Sure, that's fine.",
+   "asr_confidence": 0.86,
+   "start_s": 794.63,
+   "end_s": 796.01
+  },
+  {
+   "index": 193,
+   "speaker": "agent",
+   "text": "Do you have the Meridian Bank app on your phone?",
+   "asr_confidence": 0.92,
+   "start_s": 797.07,
+   "end_s": 801.69
+  },
+  {
+   "index": 194,
+   "speaker": "customer",
+   "text": "Yes, I think so.",
+   "asr_confidence": 0.94,
+   "start_s": 802.97,
+   "end_s": 804.82
+  },
+  {
+   "index": 195,
+   "speaker": "agent",
+   "text": "Thank you. For any questions, you can call us on 1800 555 0199. Have a good day.",
+   "asr_confidence": 0.92,
+   "start_s": 806.18,
+   "end_s": 814.02
+  },
+  {
+   "index": 196,
+   "speaker": "customer",
+   "text": "Alright. Bye.",
+   "asr_confidence": 0.96,
+   "start_s": 814.75,
+   "end_s": 815.67
+  }
+ ]
+}

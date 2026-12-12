@@ -228,7 +228,7 @@ HARD_CRITICAL_COUNT_MIX = ((0, 0.15), (1, 0.60), (2, 0.25))
 def sample_recipe(rng: random.Random, index: int, profile: Profile, mode: str = "standard") -> Recipe:
     """mode "hard_critical": calls that can carry violations, 85% with 1-2 critical kinds from the
     held-out paraphrase bank (phrases_holdout.py), always in their hard wording."""
-    hard_mode = mode == "hard_critical"
+    hard_mode = mode in ("hard_critical", "dev_critical")  # dev_critical: same recipe, dev phrase bank
     if hard_mode:
         from voiceaudit.datagen.phrases_holdout import HOLDOUT_KINDS
 

@@ -96,9 +96,11 @@ src/voiceaudit/
 data/samples/      12 hand-written calls + labels.json
 data/synthetic/    400 generated calls: tune/ (for development) and test/ (held out)
 data/synthetic_v2/ 60 calls under the Northwind policy
+data/synthetic_dev/ 200 calls with independently written paraphrases (phrases_dev.py): the tuning set for indirect wording
+data/synthetic_hard/ 200 held-out paraphrased criticals (phrases_holdout.py): measured, never tuned on
 scripts/token_analysis/   tokens-per-word measurements behind the routing cutoffs
 docs/ai_audit_log.md      every AI-tool mistake found during the build
-tests/             unit, edge-case and invariant tests (714)
+tests/             unit, edge-case and invariant tests (762)
 ```
 
 ## Other commands
@@ -140,5 +142,6 @@ was run live on the 12 samples: about 5.4k tokens and 34 s per call; results in 
 
 The default numbers come from the **fake provider**, a rule-of-thumb heuristic judge that exists so the
 pipeline runs offline and deterministically. They measure the plumbing, Layer 0 and the escalation logic,
-not the quality of a real LLM. On the held-out split, critical recall is 0.927, below the 0.98 release
-gate, and the dashboard says FAIL. See `SUBMISSION.md` for the full numbers and assumptions.
+not the quality of a real LLM. Critical recall on held-out data: 0.979 on the template test split and 0.709
+on paraphrased violations (Layer 0 v2 was tuned only on the separate dev paraphrase bank, where it reaches
+0.979, so tuning on your own wording overstates). Both are below the 0.98 gate, and the dashboard says FAIL. See `SUBMISSION.md` for the full numbers and assumptions.

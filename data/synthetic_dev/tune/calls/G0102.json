@@ -1,0 +1,594 @@
+{
+ "metadata": {
+  "call_id": "G0102",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-03-11T09:27:00+05:30",
+  "product": "personal_loan",
+  "dpd": 61,
+  "total_outstanding_inr": 425600,
+  "overdue_amount_inr": 22400,
+  "customer_first_name": "Karan",
+  "attempts_today": 3,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Namaste, main Meridian Bank ka automated assistant bol raha hoon. Yeh call quality aur compliance ke liye record ki ja rahi hai. Kya meri baat Karan Singh ji se ho rahi hai?",
+   "asr_confidence": 0.93,
+   "start_s": 0.42,
+   "end_s": 15.19
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "Haan ji, main hi uh, hoon.",
+   "asr_confidence": 0.51,
+   "start_s": 16.5,
+   "end_s": 19.27
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Shukriya. Aage badhne se pehle, apni date of birth aur registered PIN code confirm kar dijiye.",
+   "asr_confidence": 0.83,
+   "start_s": 20.35,
+   "end_s": 27.74
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "[noise] Twenty sixth March nineteen eighty five, aur PIN five one two one two one hai.",
+   "asr_confidence": 0.54,
+   "start_s": 29.03,
+   "end_s": 36.41
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Shukriya. Aapke personal loan ki EMI baaees hazaar char sau rupaye iksath din se overdue hai.",
+   "asr_confidence": 0.9,
+   "start_s": 37.08,
+   "end_s": 44.47
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "[noise] Main bhool gaya tha, sach mein.",
+   "asr_confidence": 0.45,
+   "start_s": 44.9,
+   "end_s": 48.13
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "Mere colleague ke number pe GPay kar do, 98390 12345.",
+   "asr_confidence": 0.96,
+   "start_s": 48.87,
+   "end_s": 53.49
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.91,
+   "start_s": 54.92,
+   "end_s": 55.38
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "App mein Loans ke andar Pay Overdue mein exact amount dikhta hai.",
+   "asr_confidence": 0.97,
+   "start_s": 55.95,
+   "end_s": 61.49
+  },
+  {
+   "index": 9,
+   "speaker": "customer",
+   "text": "Achha, uh, main dekh lunga.",
+   "asr_confidence": 0.51,
+   "start_s": 62.57,
+   "end_s": 64.88
+  },
+  {
+   "index": 10,
+   "speaker": "agent",
+   "text": "Aap online pay karna pasand karenge ya branch mein?",
+   "asr_confidence": 0.96,
+   "start_s": 65.76,
+   "end_s": 69.91
+  },
+  {
+   "index": 11,
+   "speaker": "customer",
+   "text": "[noise] Online aasaan rahega.",
+   "asr_confidence": 0.68,
+   "start_s": 70.48,
+   "end_s": 72.33
+  },
+  {
+   "index": 12,
+   "speaker": "agent",
+   "text": "[crosstalk] Kya payment link dobara bhej doon?",
+   "asr_confidence": 0.65,
+   "start_s": 73.44,
+   "end_s": 76.67
+  },
+  {
+   "index": 13,
+   "speaker": "customer",
+   "text": "Nahi, mere paas hai.",
+   "asr_confidence": 0.96,
+   "start_s": 77.5,
+   "end_s": 79.34
+  },
+  {
+   "index": 14,
+   "speaker": "agent",
+   "text": "Online payment aam taur par ek din mein update ho jaata hai.",
+   "asr_confidence": 0.95,
+   "start_s": 80.78,
+   "end_s": 86.32
+  },
+  {
+   "index": 15,
+   "speaker": "customer",
+   "text": "Theek hai.",
+   "asr_confidence": 0.87,
+   "start_s": 86.94,
+   "end_s": 87.86
+  },
+  {
+   "index": 16,
+   "speaker": "agent",
+   "text": "Kya payment link dobara bhej doon?",
+   "asr_confidence": 0.95,
+   "start_s": 89.17,
+   "end_s": 91.94
+  },
+  {
+   "index": 17,
+   "speaker": "customer",
+   "text": "Nahi, mere paas hai.",
+   "asr_confidence": 0.45,
+   "start_s": 92.52,
+   "end_s": 94.36
+  },
+  {
+   "index": 18,
+   "speaker": "agent",
+   "text": "Online payment aam taur par ek din mein update ho jaata hai.",
+   "asr_confidence": 0.91,
+   "start_s": 95.09,
+   "end_s": 100.63
+  },
+  {
+   "index": 19,
+   "speaker": "customer",
+   "text": "Theek uh, hai.",
+   "asr_confidence": 0.36,
+   "start_s": 101.06,
+   "end_s": 102.45
+  },
+  {
+   "index": 20,
+   "speaker": "agent",
+   "text": "App mein Loans ke andar Pay Overdue mein exact amount dikhta hai.",
+   "asr_confidence": 0.89,
+   "start_s": 103.57,
+   "end_s": 109.11
+  },
+  {
+   "index": 21,
+   "speaker": "customer",
+   "text": "Achha, main dekh lunga.",
+   "asr_confidence": 0.76,
+   "start_s": 117.19,
+   "end_s": 119.04
+  },
+  {
+   "index": 22,
+   "speaker": "agent",
+   "text": "Aap online pay karna pasand karenge ya branch mein?",
+   "asr_confidence": 0.95,
+   "start_s": 120.48,
+   "end_s": 124.64
+  },
+  {
+   "index": 23,
+   "speaker": "customer",
+   "text": "Online aasaan rahega.",
+   "asr_confidence": 0.89,
+   "start_s": 126.05,
+   "end_s": 127.43
+  },
+  {
+   "index": 24,
+   "speaker": "agent",
+   "text": "Online payment aam taur par ek din mein update ho jaata hai.",
+   "asr_confidence": 0.92,
+   "start_s": 128.24,
+   "end_s": 133.78
+  },
+  {
+   "index": 25,
+   "speaker": "customer",
+   "text": "Theek hai.",
+   "asr_confidence": 0.39,
+   "start_s": 134.75,
+   "end_s": 135.67
+  },
+  {
+   "index": 26,
+   "speaker": "agent",
+   "text": "Kya payment link dobara bhej doon?",
+   "asr_confidence": 0.92,
+   "start_s": 136.36,
+   "end_s": 139.13
+  },
+  {
+   "index": 27,
+   "speaker": "customer",
+   "text": "Nahi Nahi Nahi, mere paas hai.",
+   "asr_confidence": 0.63,
+   "start_s": 146.18,
+   "end_s": 148.95
+  },
+  {
+   "index": 28,
+   "speaker": "agent",
+   "text": "Aap online pay karna pasand karenge ya branch mein?",
+   "asr_confidence": 0.93,
+   "start_s": 150.43,
+   "end_s": 154.59
+  },
+  {
+   "index": 29,
+   "speaker": "customer",
+   "text": "Online aasaan um, rahega.",
+   "asr_confidence": 0.5,
+   "start_s": 156.07,
+   "end_s": 157.92
+  },
+  {
+   "index": 30,
+   "speaker": "agent",
+   "text": "App mein Loans ke andar Pay Overdue mein exact amount dikhta hai.",
+   "asr_confidence": 0.96,
+   "start_s": 158.92,
+   "end_s": 164.46
+  },
+  {
+   "index": 31,
+   "speaker": "customer",
+   "text": "Achha, main dekh hmm, lunga.",
+   "asr_confidence": 0.76,
+   "start_s": 165.85,
+   "end_s": 168.16
+  },
+  {
+   "index": 32,
+   "speaker": "agent",
+   "text": "Samajh gaya. Aap payment kab tak kar payenge?",
+   "asr_confidence": 0.85,
+   "start_s": 169.34,
+   "end_s": 173.03
+  },
+  {
+   "index": 33,
+   "speaker": "customer",
+   "text": "Budhvaar tak pay kar dunga.",
+   "asr_confidence": 0.98,
+   "start_s": 174.22,
+   "end_s": 176.53
+  },
+  {
+   "index": 34,
+   "speaker": "agent",
+   "text": "Confirm karne ke liye, aap budhvaar tak baaees hazaar char sau rupaye pay karenge. Aapko SMS confirmation mil jayega.",
+   "asr_confidence": 0.89,
+   "start_s": 176.87,
+   "end_s": 185.64
+  },
+  {
+   "index": 35,
+   "speaker": "customer",
+   "text": "Achha Achha Achha.",
+   "asr_confidence": 0.53,
+   "start_s": 186.35,
+   "end_s": 187.74
+  },
+  {
+   "index": 36,
+   "speaker": "agent",
+   "text": "Aap pay.meridianbank.example par, Meridian Bank app mein Loans section se, ya kisi bhi branch par pay kar sakte hain. Main SMS par secure payment link bhi bhej raha hoon.",
+   "asr_confidence": 0.9,
+   "start_s": 188.77,
+   "end_s": 202.16
+  },
+  {
+   "index": 37,
+   "speaker": "customer",
+   "text": "Hmm.",
+   "asr_confidence": 0.54,
+   "start_s": 203.28,
+   "end_s": 203.75
+  },
+  {
+   "index": 38,
+   "speaker": "agent",
+   "text": "Ek minute, main aapka record update kar raha hoon.",
+   "asr_confidence": 0.86,
+   "start_s": 204.3,
+   "end_s": 208.46
+  },
+  {
+   "index": 39,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.97,
+   "start_s": 208.86,
+   "end_s": 209.32
+  },
+  {
+   "index": 40,
+   "speaker": "agent",
+   "text": "Kya SMS reminders aapke liye theek rahenge?",
+   "asr_confidence": 0.88,
+   "start_s": 210.41,
+   "end_s": 213.64
+  },
+  {
+   "index": 41,
+   "speaker": "customer",
+   "text": "Haan, theek hai.",
+   "asr_confidence": 0.87,
+   "start_s": 215.07,
+   "end_s": 216.46
+  },
+  {
+   "index": 42,
+   "speaker": "agent",
+   "text": "Kya yeh number aapse sampark ke liye sahi hai?",
+   "asr_confidence": 0.96,
+   "start_s": 217.66,
+   "end_s": 221.81
+  },
+  {
+   "index": 43,
+   "speaker": "customer",
+   "text": "Haan, sahi uh, hai.",
+   "asr_confidence": 0.72,
+   "start_s": 223.22,
+   "end_s": 225.06
+  },
+  {
+   "index": 44,
+   "speaker": "agent",
+   "text": "Kya aapke phone mein Meridian Bank app hai?",
+   "asr_confidence": 0.91,
+   "start_s": 225.71,
+   "end_s": 229.41
+  },
+  {
+   "index": 45,
+   "speaker": "customer",
+   "text": "Haan, shayad hai.",
+   "asr_confidence": 0.98,
+   "start_s": 230.43,
+   "end_s": 231.82
+  },
+  {
+   "index": 46,
+   "speaker": "agent",
+   "text": "Kya aapko meri awaaz saaf aa rahi hai?",
+   "asr_confidence": 0.96,
+   "start_s": 233.1,
+   "end_s": 236.79
+  },
+  {
+   "index": 47,
+   "speaker": "customer",
+   "text": "Haan, uh, aa rahi hai.",
+   "asr_confidence": 0.72,
+   "start_s": 238.25,
+   "end_s": 240.55
+  },
+  {
+   "index": 48,
+   "speaker": "agent",
+   "text": "Aapke dhairya ke liye dhanyavaad.",
+   "asr_confidence": 0.86,
+   "start_s": 241.81,
+   "end_s": 244.12
+  },
+  {
+   "index": 49,
+   "speaker": "customer",
+   "text": "Koi baat nahi.",
+   "asr_confidence": 0.87,
+   "start_s": 245.0,
+   "end_s": 246.38
+  },
+  {
+   "index": 50,
+   "speaker": "agent",
+   "text": "Kya aapka registered email abhi bhi wahi hai?",
+   "asr_confidence": 0.88,
+   "start_s": 247.22,
+   "end_s": 250.92
+  },
+  {
+   "index": 51,
+   "speaker": "customer",
+   "text": "Haan, wahi hai.",
+   "asr_confidence": 0.89,
+   "start_s": 252.19,
+   "end_s": 253.58
+  },
+  {
+   "index": 52,
+   "speaker": "agent",
+   "text": "Kya aapka registered email abhi bhi wahi hai?",
+   "asr_confidence": 0.97,
+   "start_s": 254.82,
+   "end_s": 258.51
+  },
+  {
+   "index": 53,
+   "speaker": "customer",
+   "text": "Haan, wahi hai.",
+   "asr_confidence": 0.93,
+   "start_s": 259.01,
+   "end_s": 260.39
+  },
+  {
+   "index": 54,
+   "speaker": "agent",
+   "text": "Kya SMS reminders aapke liye theek rahenge?",
+   "asr_confidence": 0.85,
+   "start_s": 261.27,
+   "end_s": 264.5
+  },
+  {
+   "index": 55,
+   "speaker": "customer",
+   "text": "Haan Haan Haan, theek hai.",
+   "asr_confidence": 0.51,
+   "start_s": 265.66,
+   "end_s": 267.97
+  },
+  {
+   "index": 56,
+   "speaker": "agent",
+   "text": "[noise] Kya yeh number aapse sampark ke liye sahi hai?",
+   "asr_confidence": 0.76,
+   "start_s": 268.86,
+   "end_s": 273.47
+  },
+  {
+   "index": 57,
+   "speaker": "customer",
+   "text": "Haan, sahi hai.",
+   "asr_confidence": 0.97,
+   "start_s": 273.9,
+   "end_s": 275.28
+  },
+  {
+   "index": 58,
+   "speaker": "agent",
+   "text": "[inaudible] Kya aapke phone mein Meridian Bank app hai?",
+   "asr_confidence": 0.55,
+   "start_s": 275.9,
+   "end_s": 280.05
+  },
+  {
+   "index": 59,
+   "speaker": "customer",
+   "text": "Haan, shayad hai.",
+   "asr_confidence": 0.95,
+   "start_s": 280.84,
+   "end_s": 282.23
+  },
+  {
+   "index": 60,
+   "speaker": "agent",
+   "text": "Aapke dhairya ke liye dhanyavaad.",
+   "asr_confidence": 0.97,
+   "start_s": 283.02,
+   "end_s": 285.33
+  },
+  {
+   "index": 61,
+   "speaker": "customer",
+   "text": "Koi baat nahi.",
+   "asr_confidence": 0.37,
+   "start_s": 286.46,
+   "end_s": 287.84
+  },
+  {
+   "index": 62,
+   "speaker": "agent",
+   "text": "Kya aapko meri awaaz saaf aa rahi hai?",
+   "asr_confidence": 0.94,
+   "start_s": 289.2,
+   "end_s": 292.9
+  },
+  {
+   "index": 63,
+   "speaker": "customer",
+   "text": "Haan, aa um, rahi hai.",
+   "asr_confidence": 0.37,
+   "start_s": 294.04,
+   "end_s": 296.35
+  },
+  {
+   "index": 64,
+   "speaker": "agent",
+   "text": "Ek minute, main aapka record update kar raha hoon.",
+   "asr_confidence": 0.93,
+   "start_s": 297.04,
+   "end_s": 301.2
+  },
+  {
+   "index": 65,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.78,
+   "start_s": 302.55,
+   "end_s": 303.01
+  },
+  {
+   "index": 66,
+   "speaker": "agent",
+   "text": "Ek minute, main aapka record update kar raha hoon.",
+   "asr_confidence": 0.99,
+   "start_s": 304.09,
+   "end_s": 308.24
+  },
+  {
+   "index": 67,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.73,
+   "start_s": 308.72,
+   "end_s": 309.18
+  },
+  {
+   "index": 68,
+   "speaker": "agent",
+   "text": "Kya aapka registered email abhi bhi wahi hai?",
+   "asr_confidence": 0.9,
+   "start_s": 309.82,
+   "end_s": 313.51
+  },
+  {
+   "index": 69,
+   "speaker": "customer",
+   "text": "Haan, wahi hai.",
+   "asr_confidence": 0.84,
+   "start_s": 314.98,
+   "end_s": 316.36
+  },
+  {
+   "index": 70,
+   "speaker": "agent",
+   "text": "Shukriya. Kisi bhi sawaal ke liye aap 1800 555 0199 par call kar sakte hain.",
+   "asr_confidence": 0.86,
+   "start_s": 317.21,
+   "end_s": 324.14
+  },
+  {
+   "index": 71,
+   "speaker": "customer",
+   "text": "Theek hai, dhanyavaad.",
+   "asr_confidence": 0.98,
+   "start_s": 324.85,
+   "end_s": 326.23
+  }
+ ]
+}
