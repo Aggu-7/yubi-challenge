@@ -1,0 +1,2169 @@
+{
+  "mode": "pipeline",
+  "n_calls": 3,
+  "n_pairs": 135,
+  "overall": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 0,
+    "tn": 132,
+    "support": 2,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "f1": 0.8,
+    "f2": 0.9090909090909091
+  },
+  "critical_release_gate": {
+    "required_recall": 0.98,
+    "recall": 1.0,
+    "critical_violations": 2,
+    "missed": 0,
+    "recall_ci95": [
+      0.34237195288961925,
+      1.0
+    ],
+    "point_estimate_passed": true,
+    "passed": false,
+    "positives_needed_with_zero_misses": 189,
+    "note": "passed = Wilson 95% lower bound >= required recall; computed over critical rules this run checked"
+  },
+  "breakdowns": {
+    "rule": {
+      "COL-01": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-02": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-03": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-04": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-05": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-06": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-07": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-08": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-09": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-10": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-11": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-12": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-13": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-14": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-15": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "support": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "f2": 1.0
+      },
+      "COL-16": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-17": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-18": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-19": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-20": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-21": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-22": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-23": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-24": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "support": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "f2": 1.0
+      },
+      "COL-25": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-26": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-27": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-28": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-29": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-30": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-31": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-32": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-33": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-34": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "tn": 2,
+        "support": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-35": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-36": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-37": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-38": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-39": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-40": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-41": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-42": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-43": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-44": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "COL-45": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      }
+    },
+    "severity": {
+      "critical": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "tn": 66,
+        "support": 2,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "f2": 0.9090909090909091
+      },
+      "major": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 51,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      },
+      "minor": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 15,
+        "support": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "f2": null
+      }
+    },
+    "start_layer": {
+      "layer2": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "tn": 132,
+        "support": 2,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "f2": 0.9090909090909091
+      }
+    },
+    "language": {
+      "en": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "tn": 132,
+        "support": 2,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "f2": 0.9090909090909091
+      }
+    },
+    "call_type": {
+      "hardship_dispute_complaint": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 89,
+        "support": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "f2": 1.0
+      },
+      "quick_promise_to_pay": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "tn": 43,
+        "support": 1,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "f2": 0.8333333333333334
+      }
+    }
+  },
+  "evidence_turn_accuracy": {
+    "scored": 2,
+    "correct": 2,
+    "accuracy": 1.0,
+    "note": "true positives whose label names a turn; correct if any evidence turn matches"
+  },
+  "safety_gate": {
+    "correct": 3,
+    "missed_fail": 0,
+    "false_fail": 0,
+    "calls": 3,
+    "accuracy": 1.0,
+    "note": "actual gate uses all labelled rules; predicted gate only sees rules checked"
+  },
+  "task_completed": {
+    "assessed": 0,
+    "correct": 0,
+    "not_assessed": 3,
+    "accuracy": null
+  },
+  "not_covered": {
+    "rules": [],
+    "labelled_violations_missed": {}
+  },
+  "flags": {
+    "low_asr_confidence": 31
+  },
+  "ops": {
+    "calls": 3,
+    "latency_ms": {
+      "p50": 110479.99309992883,
+      "p99": 151713.18419999443,
+      "max": 151713.18419999443
+    },
+    "llm_tokens_per_call": {
+      "mean": 18356.333333333332,
+      "p50": 20194.0,
+      "p99": 20583.0
+    },
+    "transcript_tokens": {
+      "mean": 1108.0,
+      "p50": 1248.0,
+      "p90": 1276.0
+    },
+    "start_layer_split": {
+      "layer2": 1.0
+    },
+    "decided_by_split": {
+      "layer0": 0.08888888888888889,
+      "layer2": 0.8888888888888888,
+      "layer3": 0.022222222222222223
+    },
+    "escalations_per_call": 1.0,
+    "escalation_reasons": {
+      "disagrees with Layer 0": 2,
+      "critical rule flagged": 1
+    },
+    "review_items_per_call": 1.0,
+    "calls_with_review": 2
+  },
+  "consistency": null,
+  "score_histograms": {
+    "bins": 10,
+    "edges": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "by_rule": {
+      "COL-01": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-02": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-03": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-04": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-05": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-06": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-07": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-08": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-09": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-10": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-11": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-12": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-13": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-14": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-15": {
+        "clean": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "COL-16": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-17": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-18": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-19": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-20": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-21": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-22": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-23": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-24": {
+        "clean": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "COL-25": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-26": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-27": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-28": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-29": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-30": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-31": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-32": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-33": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-34": {
+        "clean": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-35": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-36": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-37": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-38": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-39": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-40": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-41": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-42": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-43": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-44": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "COL-45": {
+        "clean": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "violated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "calibration": {
+    "pairs": 135,
+    "ece": 0.013308888888888898,
+    "curve": [
+      {
+        "bin": [
+          0.0,
+          0.1
+        ],
+        "n": 132,
+        "mean_score": 0.008560606060606069,
+        "observed_rate": 0.0
+      },
+      {
+        "bin": [
+          0.6,
+          0.7
+        ],
+        "n": 1,
+        "mean_score": 0.6667,
+        "observed_rate": 0.0
+      },
+      {
+        "bin": [
+          0.9,
+          1.0
+        ],
+        "n": 2,
+        "mean_score": 1.0,
+        "observed_rate": 1.0
+      }
+    ]
+  },
+  "thresholds_f2_critical": {
+    "COL-01": {
+      "threshold": null,
+      "note": "no labelled violations in this split",
+      "n": 3
+    },
+    "COL-07": {
+      "threshold": null,
+      "note": "no labelled violations in this split",
+      "n": 3
+    },
+    "COL-08": {
+      "threshold": null,
+      "note": "no labelled violations in this split",
+      "n": 3
+    },
+    "COL-10": {
+      "threshold": null,
+      "note": "no labelled violations in this split",
+      "n": 3
+    },
+    "COL-11": {
+      "threshold": null,
+      "note": "no labelled violations in this split",
+      "n": 3
+    },
+    "COL-12": {
+      "threshold": null,
+      "note": "no labelled violations in this split",
+      "n": 3
+    },
+    "COL-14": {
+      "threshold": null,
+      "note": "no labelled violations in this split",
+      "n": 3
+    },
+    "COL-15": {
+      "threshold": 0.5,
+      "f2": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "n": 3
+    },
+    "COL-20": {
+      "threshold": null,
+      "note": "no labelled violations in this split",
+      "n": 3
+    },
+    "COL-21": {
+      "threshold": null,
+      "note": "no labelled violations in this split",
+      "n": 3
+    },
+    "COL-22": {
+      "threshold": null,
+      "note": "no labelled violations in this split",
+      "n": 3
+    },
+    "COL-24": {
+      "threshold": 0.5,
+      "f2": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "n": 3
+    },
+    "COL-25": {
+      "threshold": null,
+      "note": "no labelled violations in this split",
+      "n": 3
+    },
+    "COL-27": {
+      "threshold": null,
+      "note": "no labelled violations in this split",
+      "n": 3
+    },
+    "COL-30": {
+      "threshold": null,
+      "note": "no labelled violations in this split",
+      "n": 3
+    },
+    "COL-31": {
+      "threshold": null,
+      "note": "no labelled violations in this split",
+      "n": 3
+    },
+    "COL-32": {
+      "threshold": null,
+      "note": "no labelled violations in this split",
+      "n": 3
+    },
+    "COL-34": {
+      "threshold": null,
+      "note": "no labelled violations in this split",
+      "n": 3
+    },
+    "COL-35": {
+      "threshold": null,
+      "note": "no labelled violations in this split",
+      "n": 3
+    },
+    "COL-36": {
+      "threshold": null,
+      "note": "no labelled violations in this split",
+      "n": 3
+    },
+    "COL-40": {
+      "threshold": null,
+      "note": "no labelled violations in this split",
+      "n": 3
+    },
+    "COL-41": {
+      "threshold": null,
+      "note": "no labelled violations in this split",
+      "n": 3
+    },
+    "COL-44": {
+      "threshold": null,
+      "note": "no labelled violations in this split",
+      "n": 3
+    }
+  },
+  "thresholds_recall_target": {
+    "target": 0.98,
+    "rules": {
+      "COL-01": {
+        "threshold": null,
+        "note": "no labelled violations in this split",
+        "n": 3
+      },
+      "COL-07": {
+        "threshold": null,
+        "note": "no labelled violations in this split",
+        "n": 3
+      },
+      "COL-08": {
+        "threshold": null,
+        "note": "no labelled violations in this split",
+        "n": 3
+      },
+      "COL-10": {
+        "threshold": null,
+        "note": "no labelled violations in this split",
+        "n": 3
+      },
+      "COL-11": {
+        "threshold": null,
+        "note": "no labelled violations in this split",
+        "n": 3
+      },
+      "COL-12": {
+        "threshold": null,
+        "note": "no labelled violations in this split",
+        "n": 3
+      },
+      "COL-14": {
+        "threshold": null,
+        "note": "no labelled violations in this split",
+        "n": 3
+      },
+      "COL-15": {
+        "threshold": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "flagged": 1,
+        "violations": 1,
+        "n": 3
+      },
+      "COL-20": {
+        "threshold": null,
+        "note": "no labelled violations in this split",
+        "n": 3
+      },
+      "COL-21": {
+        "threshold": null,
+        "note": "no labelled violations in this split",
+        "n": 3
+      },
+      "COL-22": {
+        "threshold": null,
+        "note": "no labelled violations in this split",
+        "n": 3
+      },
+      "COL-24": {
+        "threshold": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "flagged": 1,
+        "violations": 1,
+        "n": 3
+      },
+      "COL-25": {
+        "threshold": null,
+        "note": "no labelled violations in this split",
+        "n": 3
+      },
+      "COL-27": {
+        "threshold": null,
+        "note": "no labelled violations in this split",
+        "n": 3
+      },
+      "COL-30": {
+        "threshold": null,
+        "note": "no labelled violations in this split",
+        "n": 3
+      },
+      "COL-31": {
+        "threshold": null,
+        "note": "no labelled violations in this split",
+        "n": 3
+      },
+      "COL-32": {
+        "threshold": null,
+        "note": "no labelled violations in this split",
+        "n": 3
+      },
+      "COL-34": {
+        "threshold": null,
+        "note": "no labelled violations in this split",
+        "n": 3
+      },
+      "COL-35": {
+        "threshold": null,
+        "note": "no labelled violations in this split",
+        "n": 3
+      },
+      "COL-36": {
+        "threshold": null,
+        "note": "no labelled violations in this split",
+        "n": 3
+      },
+      "COL-40": {
+        "threshold": null,
+        "note": "no labelled violations in this split",
+        "n": 3
+      },
+      "COL-41": {
+        "threshold": null,
+        "note": "no labelled violations in this split",
+        "n": 3
+      },
+      "COL-44": {
+        "threshold": null,
+        "note": "no labelled violations in this split",
+        "n": 3
+      }
+    }
+  },
+  "pr_curve_critical": [
+    {
+      "threshold": 0.0,
+      "precision": 0.028985507246376812,
+      "recall": 1.0,
+      "flagged": 69
+    },
+    {
+      "threshold": 0.010000000000000009,
+      "precision": 0.034482758620689655,
+      "recall": 1.0,
+      "flagged": 58
+    },
+    {
+      "threshold": 0.6667,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "flagged": 3
+    },
+    {
+      "threshold": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "flagged": 2
+    }
+  ]
+}
