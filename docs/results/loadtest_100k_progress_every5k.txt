@@ -1,0 +1,28 @@
+[  5,000/100,000] LT002-00972 start=layer1 violations=0 | 32.1 ms | 81 calls/s overall | 62s
+[ 10,000/100,000] LT004-01966 start=layer3 violations=1 COL-12 | 161.0 ms | 85 calls/s overall | 118s
+[ 15,000/100,000] LT007-01026 start=layer1 violations=0 | 11.2 ms | 86 calls/s overall | 174s
+[ 20,000/100,000] LT009-01962 start=layer3 violations=0 | 84.6 ms | 87 calls/s overall | 229s
+[ 25,000/100,000] LT012-01042 start=layer2 violations=0 | 40.6 ms | 88 calls/s overall | 285s
+[ 30,000/100,000] LT015-00023 start=layer1 violations=1 COL-03 | 15.9 ms | 88 calls/s overall | 342s
+[ 35,000/100,000] LT017-01012 start=layer1 violations=2 COL-01,COL-03 | 16.2 ms | 88 calls/s overall | 396s
+[ 40,000/100,000] LT019-01951 start=layer2 violations=0 | 44.9 ms | 88 calls/s overall | 454s
+[ 45,000/100,000] LT022-01012 start=layer2 violations=2 COL-02,COL-07 | 42.6 ms | 88 calls/s overall | 509s
+[ 50,000/100,000] LT025-00049 start=layer1 violations=0 | 20.8 ms | 88 calls/s overall | 566s
+[ 55,000/100,000] LT027-01011 start=layer1 violations=0 | 26.0 ms | 88 calls/s overall | 625s
+[ 60,000/100,000] LT030-00049 start=layer1 violations=0 | 12.1 ms | 88 calls/s overall | 682s
+[ 65,000/100,000] LT032-00985 start=layer2 violations=0 | 52.3 ms | 88 calls/s overall | 739s
+[ 70,000/100,000] LT034-01951 start=layer1 violations=0 | 16.2 ms | 88 calls/s overall | 800s
+[ 75,000/100,000] LT037-01013 start=layer2 violations=1 COL-12 | 40.8 ms | 86 calls/s overall | 870s
+[ 80,000/100,000] LT040-00010 start=layer1 violations=2 COL-05,COL-21 | 23.8 ms | 85 calls/s overall | 936s
+[ 85,000/100,000] LT042-00956 start=layer3 violations=1 COL-03 | 74.7 ms | 84 calls/s overall | 1,010s
+[ 90,000/100,000] LT044-01977 start=layer2 violations=0 | 36.0 ms | 84 calls/s overall | 1,074s
+[ 95,000/100,000] LT047-01002 start=layer1 violations=0 | 33.7 ms | 83 calls/s overall | 1,141s
+[100,000/100,000] LT049-01999 start=layer3 violations=0 | 97.7 ms | 83 calls/s overall | 1,211s
+== 100,000 calls, 8 workers (redis), 1,211.2s -> 82.6 calls/s
+   100k calls take 0.34 h; capacity = 71.3x a 100k/day load
+   latency per call: p50 32.96 ms, p90 93.52 ms, p99 166.84 ms, max 10339.02 ms
+   invariant HOLDS: stored 100,000, dead-lettered 0, lost 0, stored+dead 0, re-delivered to 2 shards 0
+   start layer: {'layer1': 0.444, 'layer2': 0.362, 'layer3': 0.194}  safety-gate FAIL rate 23.9%
+   violations per 1k calls: {'critical': 354.0, 'major': 206.5, 'minor': 12.3}
+   (fake provider (deterministic keyword judge): LLM inference time and cost are NOT included)
+wrote out\loadtest\report_redis_8w_100000.json

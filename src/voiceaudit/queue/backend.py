@@ -50,6 +50,10 @@ class StreamBackend(ABC):
     @abstractmethod
     def add(self, stream: str, fields: dict[str, str]) -> str: ...
 
+    def add_many(self, stream: str, items: list[dict[str, str]]) -> list[str]:
+        """Append several messages in order. Backends with a network hop batch the round trips."""
+        return [self.add(stream, f) for f in items]
+
     @abstractmethod
     def read(self, stream: str, group: str, consumer: str, count: int, block_ms: int = 0) -> list[Message]: ...
 
@@ -211,6 +215,16 @@ class RedisStream(StreamBackend):
 
     def add(self, stream: str, fields: dict[str, str]) -> str:
         return self.r.xadd(stream, fields)
+
+    def add_many(self, stream: str, items: list[dict[str, str]], batch: int = 500) -> list[str]:
+        # one round trip per batch instead of per message (a 100k enqueue went from ~45 min to seconds)
+        ids: list[str] = []
+        for i in range(0, len(items), batch):
+            pipe = self.r.pipeline(transaction=False)
+            for f in items[i:i + batch]:
+                pipe.xadd(stream, f)
+            ids.extend(pipe.execute())
+        return ids
 
     def read(self, stream: str, group: str, consumer: str, count: int, block_ms: int = 0) -> list[Message]:
         resp = self.r.xreadgroup(group, consumer, {stream: ">"}, count=count, block=block_ms or None)

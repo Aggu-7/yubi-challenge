@@ -50,7 +50,7 @@ class QueueConfig:
 
 def enqueue(backend: StreamBackend, calls: Iterable[Call], cfg: QueueConfig = QueueConfig()) -> list[str]:
     backend.ensure_group(cfg.stream, cfg.group)
-    return [backend.add(cfg.stream, {"call_id": c.call_id, "call": c.model_dump_json()}) for c in calls]
+    return backend.add_many(cfg.stream, [{"call_id": c.call_id, "call": c.model_dump_json()} for c in calls])
 
 
 @dataclass

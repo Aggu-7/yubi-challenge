@@ -1,0 +1,102 @@
+{
+  "calls": 100000,
+  "backend": "redis",
+  "workers": 8,
+  "generation_s": 37.6,
+  "wall_s": 1211.2,
+  "calls_per_s": 82.6,
+  "hours_for_100k": 0.34,
+  "headroom_vs_100k_per_day": 71.3,
+  "latency_ms": {
+    "p50": 32.96,
+    "p90": 93.52,
+    "p99": 166.84,
+    "max": 10339.02
+  },
+  "invariant": {
+    "stored": 100000,
+    "dead_lettered": 0,
+    "lost": 0,
+    "stored_and_dead": 0,
+    "stored_in_two_shards": 0,
+    "unexpected_ids": 0
+  },
+  "start_layer_split": {
+    "layer1": 0.444,
+    "layer2": 0.362,
+    "layer3": 0.194
+  },
+  "safety_gate_fail_rate": 0.239,
+  "violations_per_1k_calls": {
+    "critical": 354.0,
+    "major": 206.5,
+    "minor": 12.3
+  },
+  "judge": "fake provider (deterministic keyword judge): LLM inference time and cost are NOT included",
+  "worker_stats": {
+    "7": {
+      "processed": 12512,
+      "failed_attempts": 0,
+      "dead_lettered": 0,
+      "reclaimed": 0,
+      "lost_leases": 0,
+      "errors": {}
+    },
+    "5": {
+      "processed": 12512,
+      "failed_attempts": 0,
+      "dead_lettered": 0,
+      "reclaimed": 0,
+      "lost_leases": 0,
+      "errors": {}
+    },
+    "6": {
+      "processed": 12448,
+      "failed_attempts": 0,
+      "dead_lettered": 0,
+      "reclaimed": 0,
+      "lost_leases": 0,
+      "errors": {}
+    },
+    "0": {
+      "processed": 12576,
+      "failed_attempts": 0,
+      "dead_lettered": 0,
+      "reclaimed": 0,
+      "lost_leases": 0,
+      "errors": {}
+    },
+    "1": {
+      "processed": 12448,
+      "failed_attempts": 0,
+      "dead_lettered": 0,
+      "reclaimed": 0,
+      "lost_leases": 0,
+      "errors": {}
+    },
+    "3": {
+      "processed": 12496,
+      "failed_attempts": 0,
+      "dead_lettered": 0,
+      "reclaimed": 0,
+      "lost_leases": 0,
+      "errors": {}
+    },
+    "4": {
+      "processed": 12544,
+      "failed_attempts": 0,
+      "dead_lettered": 0,
+      "reclaimed": 0,
+      "lost_leases": 0,
+      "errors": {}
+    },
+    "2": {
+      "processed": 12464,
+      "failed_attempts": 0,
+      "dead_lettered": 0,
+      "reclaimed": 0,
+      "lost_leases": 0,
+      "errors": {}
+    }
+  }
+}
