@@ -54,6 +54,11 @@ class EscalationCfg(_M):
     # saving the vote tokens; the human, not the vote, confirms it. Votes can never clear a miss,
     # only a false alarm, so recall is unchanged; false alarms reach the human instead of the vote.
     recheck_flagged_critical: bool = True
+    # True: a critical rule judged OK below Layer 3 is not final; it goes up to Layer 3 (the strongest
+    # model, with the vote). Escalation on confidence alone cannot catch a model that is confidently
+    # wrong: live, gpt-oss-20b cleared 5 of 8 paraphrased critical violations at score < 0.2 that
+    # gpt-oss-120b caught. Costs Layer 3 tokens on every call with an LLM-judged critical rule.
+    escalate_critical_ok: bool = False
 
     @model_validator(mode="after")
     def _band(self) -> EscalationCfg:
@@ -80,6 +85,11 @@ class Judging(_M):
     # provider's per-request token cap, so the transcript is sent once or twice instead of once per
     # group (it was ~62% of all LLM tokens). No cap (fake, Ollama) = one request.
     pack_groups: bool = False
+    # True: a layer whose provider and model are the same as the next layer's is skipped (calls that
+    # would start there, and rules escalating into it, go straight to the higher layer). Asking the
+    # same model twice only spends quota; the top layer adds the vote. Only applies when both layers
+    # name a model, so the offline fake provider, which simulates distinct layers, is unaffected.
+    skip_same_model_layers: bool = False
 
 
 class LayerProvider(_M):

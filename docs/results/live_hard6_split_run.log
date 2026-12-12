@@ -1,0 +1,58 @@
+  03:09:06 groq:openai/gpt-oss-20b ok 3661 tokens 2.3s
+  03:09:07 groq:openai/gpt-oss-20b ok 1922 tokens 0.8s
+  03:09:08 groq:openai/gpt-oss-120b ok 1709 tokens 1.1s
+  03:09:09 groq:openai/gpt-oss-120b ok 1657 tokens 0.9s
+  03:09:10 groq:openai/gpt-oss-120b ok 1743 tokens 1.2s
+[1/60] G0001 | start=layer2 | tokens=10692 | 6s | caught 2/2 | critical missed: none | false flags: none | elapsed 0.1 min
+  03:09:42 groq:openai/gpt-oss-120b waited 32s for the rate limiter
+  03:09:45 groq:openai/gpt-oss-120b ok 4947 tokens 2.8s
+  03:10:19 groq:openai/gpt-oss-120b waited 34s for the rate limiter
+  03:10:21 groq:openai/gpt-oss-120b ok 4888 tokens 2.5s
+  03:10:39 groq:openai/gpt-oss-120b ok 3401 tokens 0.5s
+  03:11:21 groq:openai/gpt-oss-120b waited 42s for the rate limiter
+  03:11:23 groq:openai/gpt-oss-120b ok 4942 tokens 2.6s
+  03:11:42 groq:openai/gpt-oss-120b ok 3425 tokens 0.4s
+  03:12:24 groq:openai/gpt-oss-120b waited 42s for the rate limiter
+  03:12:26 groq:openai/gpt-oss-120b ok 4916 tokens 2.6s
+  03:12:44 groq:openai/gpt-oss-120b ok 3433 tokens 0.6s
+[2/60] G0002 | start=layer3 | tokens=29952 | 214s | caught 1/1 | critical missed: none | false flags: none | elapsed 3.7 min
+  03:12:46 groq:openai/gpt-oss-20b ok 3787 tokens 1.5s
+  03:12:51 groq:openai/gpt-oss-20b ok 2526 tokens 1.0s
+[3/60] G0003 | start=layer2 | tokens=6313 | 7s | caught 0/2 | critical missed: COL-14,COL-31 | false flags: none | elapsed 3.8 min
+  03:13:25 groq:openai/gpt-oss-120b waited 33s for the rate limiter
+  03:13:27 groq:openai/gpt-oss-120b ok 4623 tokens 2.5s
+  03:14:01 groq:openai/gpt-oss-120b waited 34s for the rate limiter
+  03:14:04 groq:openai/gpt-oss-120b ok 5032 tokens 3.0s
+  03:14:39 groq:openai/gpt-oss-120b waited 35s for the rate limiter
+  03:14:42 groq:openai/gpt-oss-120b ok 5107 tokens 3.0s
+  03:15:17 groq:openai/gpt-oss-120b waited 35s for the rate limiter
+  03:15:20 groq:openai/gpt-oss-120b ok 5019 tokens 2.9s
+[4/60] G0004 | start=layer3 | tokens=19781 | 149s | caught 3/3 | critical missed: none | false flags: COL-14,COL-16,COL-19,COL-22 | elapsed 6.3 min
+  03:15:22 groq:openai/gpt-oss-20b ok 3512 tokens 1.7s
+  03:15:23 groq:openai/gpt-oss-20b ok 1574 tokens 0.7s
+[5/60] G0005 | start=layer1 | tokens=5086 | 2s | caught 0/3 | critical missed: COL-14,COL-24,COL-31 | false flags: none | elapsed 6.3 min
+  03:15:53 groq:openai/gpt-oss-20b waited 30s for the rate limiter
+  03:15:55 groq:openai/gpt-oss-20b ok 3842 tokens 2.1s
+  03:16:02 groq:openai/gpt-oss-20b ok 1896 tokens 0.9s
+[6/60] G0006 | start=layer2 | tokens=5738 | 40s | caught 1/1 | critical missed: none | false flags: none | elapsed 7.0 min
+  03:16:05 groq:openai/gpt-oss-120b ok 3946 tokens 2.9s
+  03:16:24 groq:openai/gpt-oss-120b ok 4199 tokens 2.7s
+  03:16:56 groq:openai/gpt-oss-120b ok 4167 tokens 2.7s
+  03:17:27 groq:openai/gpt-oss-120b ok 4133 tokens 3.0s
+[7/60] G0007 | start=layer3 | tokens=16445 | 85s | caught 1/1 | critical missed: none | false flags: COL-20 | elapsed 8.4 min
+  03:17:55 groq:openai/gpt-oss-120b daily quota used up; refusing it for 26 min: daily limit reached: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_REDACTED` service tier `on_demand` on tokens per day (TPD): Limit 20
+  03:17:55 groq:openai/gpt-oss-120b refused before sending: provider daily quota used up for 1537s more
+  03:17:55 groq:openai/gpt-oss-120b refused before sending: provider daily quota used up for 1537s more
+  03:17:55 groq:openai/gpt-oss-120b refused before sending: provider daily quota used up for 1537s more
+  03:17:55 groq:openai/gpt-oss-120b refused before sending: provider daily quota used up for 1537s more
+  03:17:55 groq:openai/gpt-oss-120b refused before sending: provider daily quota used up for 1537s more
+  03:17:55 groq:openai/gpt-oss-120b refused before sending: provider daily quota used up for 1537s more
+  03:17:55 groq:openai/gpt-oss-120b refused before sending: provider daily quota used up for 1537s more
+  03:17:58 gemini:gemini-3.5-flash ok 2536 tokens 2.0s
+  03:18:00 gemini:gemini-3.5-flash ok 2536 tokens 2.0s
+  03:18:01 gemini:gemini-3.5-flash ok 2538 tokens 1.6s
+  03:18:03 gemini:gemini-3.5-flash ok 2538 tokens 2.3s
+  03:18:05 gemini:gemini-3.5-flash ok 2562 tokens 2.1s
+  03:18:10 gemini:gemini-3.5-flash ok 2533 tokens 2.2s
+  03:18:22 gemini:gemini-3.5-flash ok 2545 tokens 2.2s
+  03:18:34 gemini:gemini-3.5-flash ok 2545 tokens 2.0s

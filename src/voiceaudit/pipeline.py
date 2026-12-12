@@ -115,7 +115,7 @@ class Pipeline:
         last_decided: dict[str, tuple[Layer, JudgeItem]] = {}
 
         pending = {r.id for r in self.policy.judged_rules}
-        layer: Layer | None = first
+        layer: Layer | None = self._skip_same_model(first)
         while pending and layer is not None:
             items = (self._judge_top(call, chunks, pending, run) if layer is Layer.L3
                      else self._judge(self.judges[layer], call, chunks, pending, run))
@@ -139,7 +139,7 @@ class Pipeline:
                     escalations.append(Escalation(rule_id=rid, from_layer=layer, reason=reason))
                     carry.add(rid)
             pending = carry
-            layer = next_layer(layer) if layer is not None else None
+            layer = self._skip_same_model(next_layer(layer)) if layer is not None else None
 
         return CallReport(
             call_id=call.call_id, policy_version=call.metadata.policy_version, start_layer=first,
@@ -149,6 +149,18 @@ class Pipeline:
         )
 
     # -- internals ----------------------------------------------------------------
+
+    def _same_model(self, a: Layer, b: Layer) -> bool:
+        pa, pb = self.config.layers[LAYER_KEYS[a]], self.config.layers[LAYER_KEYS[b]]
+        return pa.model is not None and (pa.provider, pa.model) == (pb.provider, pb.model)
+
+    def _skip_same_model(self, layer: Layer | None) -> Layer | None:
+        """Move up past layers that run the same model as the layer above them."""
+        if not self.config.judging.skip_same_model_layers:
+            return layer
+        while layer is not None and layer is not Layer.L3 and self._same_model(layer, next_layer(layer)):
+            layer = next_layer(layer)
+        return layer
 
     def _critical(self, rid: str) -> bool:
         return self._severity[rid] is Severity.CRITICAL
@@ -261,6 +273,9 @@ class Pipeline:
         if (layer is not Layer.L3 and self._critical(rid) and item.verdict is Verdict.VIOLATED
                 and esc.recheck_flagged_critical):
             return "critical rule flagged"
+        if (layer is not Layer.L3 and self._critical(rid) and item.verdict is Verdict.OK
+                and esc.escalate_critical_ok):
+            return "critical rule cleared below Layer 3"
         return None
 
     def _to_verdict(self, call: Call, rid: str, item: JudgeItem, layer: Layer) -> RuleVerdict:
