@@ -19,7 +19,7 @@ from dataclasses import dataclass
 
 from voiceaudit.config import PipelineConfig, load_config
 from voiceaudit.layers.layer0 import run_layer0
-from voiceaudit.layers.llm_judge import JudgeItem, LLMJudge
+from voiceaudit.layers.llm_judge import JudgeItem, LLMJudge, build_request
 from voiceaudit.models import (
     Call,
     CallReport,
@@ -27,6 +27,7 @@ from voiceaudit.models import (
     Escalation,
     Layer,
     ReviewItem,
+    Rule,
     RuleVerdict,
     Severity,
     Turn,
@@ -36,7 +37,7 @@ from voiceaudit.policy import Policy
 from voiceaudit.preprocess.filler import filter_call
 from voiceaudit.preprocess.format import TokenCounter, format_transcript
 from voiceaudit.providers import Provider, get_provider
-from voiceaudit.providers.ratelimit import RateLimitedProvider, RateLimiter
+from voiceaudit.providers.ratelimit import RateLimitedProvider, RateLimiter, estimate_tokens
 from voiceaudit.router import chunk_turns, needs_chunking, next_layer, start_layer
 
 LAYER_KEYS = {Layer.L1: "layer1", Layer.L2: "layer2", Layer.L3: "layer3"}
@@ -155,13 +156,40 @@ class Pipeline:
     def _judge(self, judge: LLMJudge, call: Call, chunks: list[tuple[Turn, ...] | None], rule_ids: set[str],
                run: _Run, seed: int | None = None, temperature: float | None = None) -> dict[str, JudgeItem]:
         per_rule: dict[str, list[JudgeItem]] = {}
-        for group, rules in self.policy.judge_group_rules(rule_ids).items():
-            for chunk in chunks:
+        groups = self.policy.judge_group_rules(rule_ids)
+        for chunk in chunks:
+            plan = self._pack(judge, call, groups, chunk) if self.config.judging.pack_groups else groups
+            for group, rules in plan.items():
                 result = judge.judge_group(call, group, rules, seed=seed, turns=chunk, temperature=temperature)
                 run.tokens += result.prompt_tokens + result.completion_tokens
                 for item in result.items:
                     per_rule.setdefault(item.rule_id, []).append(item)
         return {rid: merge_chunks(items) for rid, items in per_rule.items()}
+
+    def _pack(self, judge: LLMJudge, call: Call, groups: dict[str, tuple[Rule, ...]],
+              chunk: tuple[Turn, ...] | None) -> dict[str, tuple[Rule, ...]]:
+        """Merge rule groups greedily, in policy order, while one request still fits the provider's
+        per-request cap (prompt + answer budget + reasoning headroom). A single group over the cap is
+        sent alone, so the rate limiter can shrink its reasoning budget or refuse it, as before."""
+        cap = judge.provider.max_request_tokens()
+        plan: dict[str, tuple[Rule, ...]] = {}
+        names: list[str] = []
+        rules: tuple[Rule, ...] = ()
+
+        def size(rs: tuple[Rule, ...]) -> int:
+            req = build_request(call, rs, self.policy, "+".join(names), turns=chunk)
+            return estimate_tokens(req, judge.provider.extra_completion_tokens(req))
+
+        for name, group_rules in groups.items():
+            merged = rules + group_rules
+            if rules and cap is not None and size(merged) > cap:
+                plan["+".join(names)] = rules
+                names, merged = [], group_rules
+            names.append(name)
+            rules = merged
+        if rules:
+            plan["+".join(names)] = rules
+        return plan
 
     def _judge_top(self, call: Call, chunks: list[tuple[Turn, ...] | None], rule_ids: set[str],
                    run: _Run) -> dict[str, JudgeItem]:
@@ -230,7 +258,8 @@ class Pipeline:
             return f"uncertain (violation score {score:.2f})"
         if l0v is not None and l0v.verdict is not item.verdict:
             return f"disagrees with Layer 0 ({l0v.verdict.value})"
-        if layer is not Layer.L3 and self._critical(rid) and item.verdict is Verdict.VIOLATED:
+        if (layer is not Layer.L3 and self._critical(rid) and item.verdict is Verdict.VIOLATED
+                and esc.recheck_flagged_critical):
             return "critical rule flagged"
         return None
 

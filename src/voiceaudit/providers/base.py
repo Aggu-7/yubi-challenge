@@ -66,6 +66,10 @@ class Provider(ABC):
         The rate limiter counts them: Groq charges max_completion_tokens against the per-minute cap."""
         return 0
 
+    def max_request_tokens(self) -> int | None:
+        """Largest single request (prompt + completion budget) this provider accepts; None = no cap."""
+        return None
+
     def __repr__(self) -> str:
         return f"{type(self).__name__}(model={self.model!r})"
 

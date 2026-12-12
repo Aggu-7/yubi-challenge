@@ -174,6 +174,11 @@ class RateLimitedProvider(Provider):
     def extra_completion_tokens(self, request: LLMRequest) -> int:
         return self.inner.extra_completion_tokens(request)
 
+    def max_request_tokens(self) -> int | None:
+        if self.limiter.tpm is None:
+            return self.inner.max_request_tokens()
+        return int(self.limiter.tpm.capacity) - FIT_MARGIN_TOKENS
+
     def fit(self, request: LLMRequest) -> LLMRequest:
         """Shrink the reasoning budget so one request fits the per-minute token cap, or fail fast:
         a request over the cap is rejected by the API every time, so waiting or retrying is useless."""

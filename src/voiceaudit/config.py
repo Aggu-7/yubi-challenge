@@ -49,6 +49,11 @@ class EscalationCfg(_M):
     critical_low: float | None = Field(None, ge=0, le=1)
     rule_low: dict[str, float] = {}
     critical_ok_vote: Literal["unanimous", "majority"] = "unanimous"
+    # True: a critical rule confidently flagged below Layer 3 (evidence verified) still goes up for the
+    # Layer 3 vote. False: it is final where it was found and goes straight to mandatory human review,
+    # saving the vote tokens; the human, not the vote, confirms it. Votes can never clear a miss,
+    # only a false alarm, so recall is unchanged; false alarms reach the human instead of the vote.
+    recheck_flagged_critical: bool = True
 
     @model_validator(mode="after")
     def _band(self) -> EscalationCfg:
@@ -70,6 +75,13 @@ class Preprocess(_M):
     filler_filter: bool = True
 
 
+class Judging(_M):
+    # True: pending rule groups are merged into as few requests per layer (and per vote) as fit the
+    # provider's per-request token cap, so the transcript is sent once or twice instead of once per
+    # group (it was ~62% of all LLM tokens). No cap (fake, Ollama) = one request.
+    pack_groups: bool = False
+
+
 class LayerProvider(_M):
     provider: str = "fake"
     model: str | None = None
@@ -86,6 +98,7 @@ class PipelineConfig(_M):
     routing: Routing = Routing()
     preprocess: Preprocess = Preprocess()
     escalation: EscalationCfg = EscalationCfg()
+    judging: Judging = Judging()
     layers: dict[str, LayerProvider] = Field(default_factory=lambda: {
         k: LayerProvider() for k in ("layer1", "layer2", "layer3", "tiebreaker")})
     rate_limits: dict[str, RateLimitCfg] = {}
