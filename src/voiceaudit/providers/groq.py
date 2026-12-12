@@ -31,6 +31,11 @@ class GroqProvider(Provider):
         self.url = url
         self.timeout_s = timeout_s
 
+    def extra_completion_tokens(self, request: LLMRequest) -> int:
+        if not is_reasoning_model(self.model):
+            return 0
+        return REASONING_HEADROOM_TOKENS if request.reasoning_tokens is None else request.reasoning_tokens
+
     def complete(self, request: LLMRequest) -> LLMResponse:  # noqa: C901
         if not self._key:
             raise ProviderError("GROQ_API_KEY is not set (put it in .env)", retryable=False)
@@ -45,7 +50,7 @@ class GroqProvider(Provider):
             # gpt-oss writes hidden reasoning that counts against max_completion_tokens; with only
             # the answer's budget the JSON came back empty (HTTP 400 json_validate_failed)
             payload["reasoning_effort"] = REASONING_EFFORT
-            payload["max_completion_tokens"] = request.max_tokens + REASONING_HEADROOM_TOKENS
+            payload["max_completion_tokens"] = request.max_tokens + self.extra_completion_tokens(request)
         if request.json_mode:
             payload["response_format"] = {"type": "json_object"}
         if request.seed is not None:

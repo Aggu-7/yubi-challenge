@@ -119,6 +119,12 @@ python -m voiceaudit.datagen --profile meridian_v1 --n 400 --seed 20261211 --out
 2. Copy `.env.example` to `.env` and set `GROQ_API_KEY` and `GEMINI_API_KEY`. `.env` is git-ignored.
 3. Run `python -m voiceaudit run --config config/live.yaml`.
 
+**No GPU?** The graded run (`make run`, tests) never needs one: it uses the offline fake judge. With
+`config/live.yaml`, Layer 1 runs Llama 3.1 8B locally, and on a CPU that takes about 3 minutes per request
+(15–20 minutes per call). After the first request the run checks where Ollama loaded the model and prints a
+warning if it is on the CPU. Use `config/live_groq_l1.yaml` instead: Layer 1 on Groq `gpt-oss-20b`, Layers 2–3
+on `gpt-oss-120b`, no local model needed. The live Ollama test only runs with `VOICEAUDIT_LIVE=1`.
+
 Every provider sits behind a rate limiter (rpm, tpm, rpd, tpd). The free-tier limits in `live.yaml` come
 from third-party reports and are **unverified**; check your console. The live config has not been run end
 to end in this repository: Ollama was not installed on the build machine.

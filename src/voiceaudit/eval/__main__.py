@@ -1,20 +1,23 @@
 """python -m voiceaudit.eval <data_dir>  ->  metrics table on stdout + out/metrics.json
 
-<data_dir> holds calls/*.json and labels.json. Labels are read only here, after
-the audit has produced its reports.
+<data_dir> holds calls/*.json and labels.json. Labels are never passed to the
+pipeline: they are only compared with each report after the audit returned it.
 
   --mode pipeline   full pipeline (Layer 0 + routed LLM layers), default
   --mode layer0     Layer 0 only (no AI)
   --config PATH     pipeline config (default config/default.yaml: fake provider, offline)
   --repeat N        audit every call N times and report the verdict flip rate
   --db PATH         also store results in SQLite (idempotent per call x rule)
+  --quiet           no per-call progress lines / LLM request log on stderr
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import logging
 import sys
+import time
 from pathlib import Path
 
 from voiceaudit.config import load_config
@@ -51,6 +54,27 @@ def format_ops(ops: dict, cons: dict | None, thresholds: dict) -> str:
     return "\n".join(lines)
 
 
+def progress_line(i: int, n: int, report, label, critical: set[str], elapsed_s: float) -> str:
+    """One line per audited call: what was found vs the answer key, so a long live run shows progress."""
+    found = {v.rule_id for v in report.violations()}
+    truth = {v.rule_id for v in label.violations} if label else set()
+    missed, extra = sorted(truth - found), sorted(found - truth)
+    crit_missed = [r for r in missed if r in critical]
+    held = sum(1 for v in report.verdicts if v.decided_by == "human")
+    parts = [f"[{i}/{n}] {report.call_id}", f"start={report.start_layer}",
+             f"tokens={report.tokens_used}", f"{report.latency_ms / 1000:.0f}s",
+             f"caught {len(truth & found)}/{len(truth)}"]
+    if label is not None:
+        parts.append(f"critical missed: {','.join(crit_missed) or 'none'}")
+        if missed and missed != crit_missed:
+            parts.append(f"other missed: {','.join(r for r in missed if r not in critical)}")
+        parts.append(f"false flags: {','.join(extra) or 'none'}")
+    if held:
+        parts.append(f"held for human={held}")
+    parts.append(f"elapsed {elapsed_s / 60:.1f} min")
+    return " | ".join(parts)
+
+
 def build_payload(reports, labels, policy, mode: str = "pipeline", cons: dict | None = None,
                   target_recall: float = 0.98) -> dict:
     """Everything the metrics JSON (and the dashboard) needs, from finished reports."""
@@ -85,7 +109,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--write-config", type=Path, default=None,
                         help="write a copy of --config with escalation.rule_low set to the recall-target "
                              "thresholds found on THIS data (run on the tune split only)")
+    parser.add_argument("--quiet", action="store_true", help="no per-call progress or LLM request log")
     args = parser.parse_args(argv)
+    if not args.quiet:
+        logging.basicConfig(level=logging.INFO, stream=sys.stderr, format="  %(asctime)s %(message)s",
+                            datefmt="%H:%M:%S")
 
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -103,8 +131,14 @@ def main(argv: list[str] | None = None) -> int:
 
         audit = Pipeline(policy, load_config(args.config)).audit
 
-    reports = [audit(c) for c in calls]
     labels = load_labels(args.data_dir / "labels.json")
+    critical = policy.critical_rule_ids
+    reports, t0 = [], time.monotonic()
+    for i, call in enumerate(calls, 1):
+        reports.append(audit(call))
+        if not args.quiet:
+            print(progress_line(i, len(calls), reports[-1], labels.get(call.call_id), critical,
+                                time.monotonic() - t0), file=sys.stderr, flush=True)
     cons = consistency(audit, calls, args.repeat) if args.repeat > 1 else None
     payload = build_payload(reports, labels, policy, args.mode, cons, args.target_recall)
     result = payload.pop("_result")

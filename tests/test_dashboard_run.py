@@ -47,3 +47,20 @@ def test_written_config_only_tightens_clean_thresholds(tmp_path):
                       "--out", str(tmp_path / "m.json")]) == 0
     cfg = PipelineConfig.model_validate(yaml.safe_load(out.read_text(encoding="utf-8")))
     assert all(v < cfg.escalation.low for v in cfg.escalation.rule_low.values())
+
+
+def test_eval_prints_one_progress_line_per_call(tmp_path, capsys):
+    from voiceaudit.eval.__main__ import main as eval_main
+
+    assert eval_main(["data/samples", "--out", str(tmp_path / "m.json")]) == 0
+    lines = [ln for ln in capsys.readouterr().err.splitlines() if ln.startswith("[")]
+    n = len(list((__import__("pathlib").Path("data/samples/calls")).glob("*.json")))
+    assert len(lines) == n
+    assert lines[-1].startswith(f"[{n}/{n}]") and "caught" in lines[-1] and "critical missed" in lines[-1]
+
+
+def test_eval_quiet_prints_no_progress(tmp_path, capsys):
+    from voiceaudit.eval.__main__ import main as eval_main
+
+    assert eval_main(["data/samples", "--quiet", "--out", str(tmp_path / "m.json")]) == 0
+    assert not [ln for ln in capsys.readouterr().err.splitlines() if ln.startswith("[")]

@@ -213,3 +213,42 @@ def test_groq_gives_reasoning_models_headroom(monkeypatch):
     sent.clear()
     groq_mod.GroqProvider(model="some-other-model").complete(req)
     assert "reasoning_effort" not in sent and sent["max_completion_tokens"] == 500
+
+
+def test_ollama_gpu_share_from_api_ps():
+    from voiceaudit.providers.ollama import gpu_share
+
+    models = [{"name": "llama3.1:8b", "size": 6_000, "size_vram": 0},
+              {"name": "other:1b", "size": 1_000, "size_vram": 1_000}]
+    assert gpu_share(models, "llama3.1:8b") == 0.0
+    assert gpu_share(models, "other:1b") == 1.0
+    assert gpu_share(models, "missing") is None
+    assert gpu_share([{"name": "x", "size": 0}], "x") is None
+
+
+def test_groq_reasoning_budget_is_overridable_and_counted():
+    g = GroqProvider("openai/gpt-oss-120b", api_key="k")
+    assert g.extra_completion_tokens(LLMRequest(system="s", user="u")) == 2048
+    assert g.extra_completion_tokens(LLMRequest(system="s", user="u", reasoning_tokens=700)) == 700
+    assert GroqProvider("llama-3.3-70b-versatile", api_key="k").extra_completion_tokens(
+        LLMRequest(system="s", user="u")) == 0
+
+
+def test_groq_request_too_large_429_is_not_retried(hserver):
+    h, url = hserver
+    h.status, h.body = 429, {"error": {"message": "Request too large for model on tokens per minute (TPM): "
+                                                  "Limit 8000, Requested 9100"}}
+    with pytest.raises(ProviderError) as e:
+        GroqProvider(api_key="k", url=url).complete(REQ)
+    assert not isinstance(e.value, RateLimitError) and not e.value.retryable
+
+
+def test_groq_daily_quota_429_fails_fast_with_retry_hint(hserver):
+    from voiceaudit.providers.base import DailyLimitError
+
+    h, url = hserver
+    h.status, h.body = 429, {"error": {"message": "Rate limit reached on tokens per day (TPD): Limit 200000, "
+                                                  "Used 199848, Requested 2637. Please try again in 17m53.5s."}}
+    with pytest.raises(DailyLimitError) as e:
+        GroqProvider(api_key="k", url=url).complete(REQ)
+    assert not e.value.retryable and e.value.retry_in_s == pytest.approx(17 * 60 + 53.5)

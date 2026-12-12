@@ -12,15 +12,23 @@ Clock and sleep are injectable, so tests run instantly and deterministically.
 
 from __future__ import annotations
 
+import logging
+import dataclasses
 import math
 import random
 import threading
 import time
 from collections.abc import Callable
 
-from voiceaudit.providers.base import LLMRequest, LLMResponse, Provider, ProviderError, RateLimitError
+from voiceaudit.providers.base import (DailyLimitError, LLMRequest, LLMResponse, Provider, ProviderError,
+                                       RateLimitError)
 
 DAY_S = 86_400.0
+MIN_REASONING_TOKENS = 512  # below this gpt-oss tends to return empty JSON (see audit log)
+FIT_MARGIN_TOKENS = 300     # our chars/4 prompt estimate is rough; leave slack under the cap
+LONG_WAIT_S = 30.0  # waits longer than this are logged, so a throttled run never looks frozen
+
+log = logging.getLogger("voiceaudit.llm")
 
 
 class BudgetExhausted(ProviderError):
@@ -80,12 +88,17 @@ class RateLimiter:
         self.rpd = DailyBudget(rpd, now) if rpd else None
         self.tpd = DailyBudget(tpd, now) if tpd else None
         self.paused_until = 0.0
+        self.blocked_until = 0.0  # set when the API reports its daily quota used up
         self._lock = threading.Lock()
 
-    def acquire(self, est_tokens: int) -> None:
+    def acquire(self, est_tokens: int) -> float:
+        """Block until the request fits; return the seconds spent waiting."""
+        waited = 0.0
         while True:
             with self._lock:
                 now = self.clock()
+                if now < self.blocked_until:
+                    raise BudgetExhausted(f"provider daily quota used up for {self.blocked_until - now:.0f}s more")
                 if self.rpd and not self.rpd.fits(1, now):
                     raise BudgetExhausted(f"daily request budget ({self.rpd.limit}) used up")
                 if self.tpd and not self.tpd.fits(est_tokens, now):
@@ -108,8 +121,9 @@ class RateLimiter:
                         self.rpd.add(1, now)
                     if self.tpd:
                         self.tpd.add(est_tokens, now)
-                    return
+                    return waited
             self.sleep(wait)
+            waited += wait
 
     def settle(self, est_tokens: int, actual_tokens: int) -> None:
         """Correct token buckets once the real usage is known."""
@@ -123,13 +137,17 @@ class RateLimiter:
             if self.tpd:
                 self.tpd.add(delta, now)
 
+    def block(self, seconds: float) -> None:
+        with self._lock:
+            self.blocked_until = max(self.blocked_until, self.clock() + seconds)
+
     def pause(self, seconds: float) -> None:
         with self._lock:
             self.paused_until = max(self.paused_until, self.clock() + seconds)
 
 
-def estimate_tokens(request: LLMRequest) -> int:
-    return (len(request.system) + len(request.user)) // 4 + request.max_tokens
+def estimate_tokens(request: LLMRequest, extra_completion: int = 0) -> int:
+    return (len(request.system) + len(request.user)) // 4 + request.max_tokens + extra_completion
 
 
 class RateLimitedProvider(Provider):
@@ -153,18 +171,61 @@ class RateLimitedProvider(Provider):
         raw = min(self.max_delay_s, self.base_delay_s * 2 ** attempt)
         return raw * (0.5 + self._rng.random() / 2)
 
+    def extra_completion_tokens(self, request: LLMRequest) -> int:
+        return self.inner.extra_completion_tokens(request)
+
+    def fit(self, request: LLMRequest) -> LLMRequest:
+        """Shrink the reasoning budget so one request fits the per-minute token cap, or fail fast:
+        a request over the cap is rejected by the API every time, so waiting or retrying is useless."""
+        cap = self.limiter.tpm.capacity if self.limiter.tpm else None
+        extra = self.inner.extra_completion_tokens(request)
+        if cap is None or estimate_tokens(request, extra) <= cap - FIT_MARGIN_TOKENS:
+            return request
+        room = cap - FIT_MARGIN_TOKENS - estimate_tokens(request)
+        if extra and room >= MIN_REASONING_TOKENS:
+            log.warning("%s:%s request ~%d tokens > %d/min cap: reasoning budget cut %d -> %d", self.name,
+                        self.model, estimate_tokens(request, extra), cap, extra, room)
+            return dataclasses.replace(request, reasoning_tokens=int(room))
+        raise ProviderError(f"request of ~{estimate_tokens(request, extra)} tokens cannot fit the "
+                            f"{cap:.0f}/min token limit", retryable=False)
+
     def complete(self, request: LLMRequest) -> LLMResponse:
-        est = estimate_tokens(request)
+        tag = f"{self.name}:{self.model}"
+        try:
+            request = self.fit(request)
+        except ProviderError as e:
+            log.warning("%s refused before sending: %s", tag, e)
+            raise
+        est = estimate_tokens(request, self.inner.extra_completion_tokens(request))
         last: RateLimitError | None = None
         for attempt in range(self.max_retries + 1):
-            self.limiter.acquire(est)
+            try:
+                waited = self.limiter.acquire(est)
+            except ProviderError as e:
+                log.warning("%s refused before sending: %s", tag, e)
+                raise
+            if waited > LONG_WAIT_S:
+                log.warning("%s waited %.0fs for the rate limiter", tag, waited)
             try:
                 response = self.inner.complete(request)
             except RateLimitError as e:
                 last = e
                 self.retries += 1
-                self.limiter.pause(self.backoff(attempt, e.retry_after_s))
+                delay = self.backoff(attempt, e.retry_after_s)
+                log.warning("%s HTTP 429, backing off %.0fs (retry %d/%d): %s", tag, delay, attempt + 1,
+                            self.max_retries, str(e)[:160])
+                self.limiter.pause(delay)
                 continue
+            except DailyLimitError as e:
+                block = e.retry_in_s or 3600.0
+                log.warning("%s daily quota used up; refusing it for %.0f min: %s", tag, block / 60, str(e)[:200])
+                self.limiter.block(block)
+                raise
+            except ProviderError as e:
+                log.warning("%s failed: %s", tag, e)
+                raise
             self.limiter.settle(est, response.total_tokens or est)
+            log.info("%s ok %d tokens %.1fs", tag, response.total_tokens or 0,
+                     (response.latency_ms or 0) / 1000)
             return response
         raise RateLimitError(f"still rate limited after {self.max_retries} retries: {last}")

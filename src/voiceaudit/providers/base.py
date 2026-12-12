@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 import urllib.error
 import urllib.request
@@ -19,6 +20,8 @@ class LLMRequest:
     max_tokens: int = 2048
     json_mode: bool = True
     seed: int | None = None
+    # hidden-reasoning budget on top of max_tokens (reasoning models only); None = provider default
+    reasoning_tokens: int | None = None
 
 
 @dataclass(frozen=True)
@@ -58,8 +61,30 @@ class Provider(ABC):
     @abstractmethod
     def complete(self, request: LLMRequest) -> LLMResponse: ...
 
+    def extra_completion_tokens(self, request: LLMRequest) -> int:
+        """Completion tokens the provider adds on top of request.max_tokens (e.g. reasoning headroom).
+        The rate limiter counts them: Groq charges max_completion_tokens against the per-minute cap."""
+        return 0
+
     def __repr__(self) -> str:
         return f"{type(self).__name__}(model={self.model!r})"
+
+
+class DailyLimitError(ProviderError):
+    """The provider's daily quota is used up. `retry_in_s` is the provider's hint, if any."""
+
+    def __init__(self, message: str, retry_in_s: float | None = None) -> None:
+        super().__init__(message, retryable=False)
+        self.retry_in_s = retry_in_s
+
+
+def _parse_retry_in(detail: str) -> float | None:
+    """Groq says e.g. 'Please try again in 17m53.52s' (also 1h2m3s, 45.1s)."""
+    m = re.search(r"try again in ((?:\d+h)?(?:\d+m)?(?:[\d.]+s)?)", detail)
+    if not m or not m.group(1):
+        return None
+    parts = re.findall(r"([\d.]+)([hms])", m.group(1))
+    return sum(float(v) * {"h": 3600, "m": 60, "s": 1}[u] for v, u in parts) or None
 
 
 # generic client name: some API edges (Cloudflare 1010) block the default "Python-urllib" agent
@@ -78,6 +103,13 @@ def post_json(url: str, payload: dict[str, Any], headers: dict[str, str] | None 
             body = json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         detail = e.read().decode("utf-8", "replace")[:300]
+        if e.code == 429 and "request too large" in detail.lower():
+            # a single request bigger than the per-minute token cap: retrying can never succeed
+            raise ProviderError(f"request too large for the per-minute token limit: {detail}",
+                                retryable=False) from e
+        if e.code == 429 and ("per day" in detail.lower() or "(rpd)" in detail.lower()):
+            # a daily quota (e.g. Groq TPD): backing off for seconds cannot help, fail fast
+            raise DailyLimitError(f"daily limit reached: {detail}", _parse_retry_in(detail)) from e
         if e.code == 429:
             retry_after = e.headers.get("retry-after") if e.headers else None
             raise RateLimitError(f"429 from {url}: {detail}",

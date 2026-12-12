@@ -116,3 +116,95 @@ def test_backoff_grows_exponentially_and_is_capped():
 
 def test_estimate_includes_output_budget():
     assert estimate_tokens(REQ) == (1 + 400) // 4 + 100
+
+
+class _OkProvider(Provider):
+    name = "stub"
+
+    def complete(self, request):
+        return LLMResponse(text="{}", model=self.model, provider=self.name, prompt_tokens=5, completion_tokens=5)
+
+
+def test_long_limiter_wait_is_logged_so_a_run_never_looks_frozen(caplog):
+    clock = FakeClock()
+    rl = limiter(clock, rpm=1)
+    p = RateLimitedProvider(_OkProvider("m"), rl)
+    req = LLMRequest(system="s", user="u", max_tokens=10)
+    with caplog.at_level("INFO", logger="voiceaudit.llm"):
+        p.complete(req)
+        p.complete(req)  # waits 60 s for the next rpm token
+    assert any("waited 60s" in r.getMessage() for r in caplog.records)
+    assert sum("ok 10 tokens" in r.getMessage() for r in caplog.records) == 2
+
+
+def test_budget_refusal_is_logged(caplog):
+    clock = FakeClock()
+    p = RateLimitedProvider(_OkProvider("m"), limiter(clock, rpd=1))
+    req = LLMRequest(system="s", user="u", max_tokens=10)
+    p.complete(req)
+    with caplog.at_level("WARNING", logger="voiceaudit.llm"), pytest.raises(BudgetExhausted):
+        p.complete(req)
+    assert any("refused before sending" in r.getMessage() for r in caplog.records)
+
+
+class _Reasoning(_OkProvider):
+    """Adds 2,048 hidden-reasoning tokens unless the request sets its own budget (like Groq gpt-oss)."""
+
+    def __init__(self, model):
+        super().__init__(model)
+        self.seen = []
+
+    def extra_completion_tokens(self, request):
+        return 2048 if request.reasoning_tokens is None else request.reasoning_tokens
+
+    def complete(self, request):
+        self.seen.append(request)
+        return super().complete(request)
+
+
+def test_reasoning_headroom_counts_toward_the_estimate():
+    req = LLMRequest(system="", user="x" * 400, max_tokens=100)
+    assert estimate_tokens(req, 2048) == estimate_tokens(req) + 2048
+
+
+def test_request_over_tpm_cap_gets_a_smaller_reasoning_budget_not_endless_429s():
+    clock = FakeClock()
+    inner = _Reasoning("m")
+    p = RateLimitedProvider(inner, limiter(clock, tpm=8000))
+    req = LLMRequest(system="", user="x" * 4 * 5000, max_tokens=800)  # ~5,000 prompt + 800 + 2,048 > 8,000
+    p.complete(req)
+    sent = inner.seen[0]
+    assert 512 <= sent.reasoning_tokens < 2048
+    assert estimate_tokens(sent, sent.reasoning_tokens) <= 8000
+
+
+def test_request_that_can_never_fit_fails_fast_without_sending():
+    clock = FakeClock()
+    inner = _Reasoning("m")
+    p = RateLimitedProvider(inner, limiter(clock, tpm=8000))
+    with pytest.raises(ProviderError) as e:
+        p.complete(LLMRequest(system="", user="x" * 4 * 7500, max_tokens=800))
+    assert not e.value.retryable and not inner.seen and clock.t == 0
+
+
+def test_daily_quota_from_api_blocks_the_bucket_without_retrying():
+    from voiceaudit.providers.base import DailyLimitError
+
+    class Daily(_OkProvider):
+        calls = 0
+
+        def complete(self, request):
+            Daily.calls += 1
+            raise DailyLimitError("tokens per day", retry_in_s=600)
+
+    clock = FakeClock()
+    p = RateLimitedProvider(Daily("m"), limiter(clock, rpm=30))
+    req = LLMRequest(system="s", user="u", max_tokens=10)
+    with pytest.raises(DailyLimitError):
+        p.complete(req)
+    with pytest.raises(BudgetExhausted):  # second request is refused locally, never sent
+        p.complete(req)
+    assert Daily.calls == 1 and clock.t == 0
+    clock.t = 601
+    with pytest.raises(DailyLimitError):  # after the hint expires it tries again
+        p.complete(req)

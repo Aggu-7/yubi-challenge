@@ -255,7 +255,7 @@ rules:
     severity: critical
     checker: hybrid
     group: money
-    text: Never ask for full card number, CVV, expiry, OTP, UPI PIN, passwords or ATM PIN.
+    text: "Never ask for full card number, CVV, expiry, OTP, UPI PIN, passwords or ATM PIN. Not a credential: the registered PIN code (the 6-digit postal code), date of birth and last 4 digits, which COL-08 requires for identity verification."
 
   - id: COL-26
     title: Payment confirmation
