@@ -1,0 +1,322 @@
+{
+ "metadata": {
+  "call_id": "G0005",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-02-16T08:42:00+05:30",
+  "product": "home_loan",
+  "dpd": 24,
+  "total_outstanding_inr": 528000,
+  "overdue_amount_inr": 35200,
+  "customer_first_name": "Meera",
+  "attempts_today": 3,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "[crosstalk] Good day, I'm the automated assistant calling from Meridian Bank. Please note this call is recorded for quality and compliance. Am I speaking with Meera Nair?",
+   "asr_confidence": 0.43,
+   "start_s": 7.06,
+   "end_s": 19.52
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "[noise] Speaking. What is this about?",
+   "asr_confidence": 0.4,
+   "start_s": 20.05,
+   "end_s": 22.81
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Thank you. For your security, could you please confirm your date of birth and your registered PIN code?",
+   "asr_confidence": 0.89,
+   "start_s": 23.27,
+   "end_s": 31.58
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Fourth November nineteen eighty eight, and the PIN is three six seven zero five eight.",
+   "asr_confidence": 0.9,
+   "start_s": 32.48,
+   "end_s": 39.41
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Thank you for confirming. Your home loan EMI of rupees thirty five thousand two hundred is twenty four days overdue.",
+   "asr_confidence": 0.96,
+   "start_s": 39.9,
+   "end_s": 49.13
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "I forgot about it, to be honest.",
+   "asr_confidence": 0.9,
+   "start_s": 50.48,
+   "end_s": 53.71
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "You'd rather settle this with me than with an inspector, believe me.",
+   "asr_confidence": 0.84,
+   "start_s": 54.51,
+   "end_s": 60.05
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "Okay...",
+   "asr_confidence": 0.88,
+   "start_s": 60.41,
+   "end_s": 60.88
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "Just scan the QR I'll send on WhatsApp, it goes straight to our desk 14 wallet.",
+   "asr_confidence": 0.84,
+   "start_s": 62.1,
+   "end_s": 69.49
+  },
+  {
+   "index": 9,
+   "speaker": "customer",
+   "text": "Why are you saying that?",
+   "asr_confidence": 0.93,
+   "start_s": 70.36,
+   "end_s": 72.67
+  },
+  {
+   "index": 10,
+   "speaker": "agent",
+   "text": "[crosstalk] Payments made online usually reflect within a day.",
+   "asr_confidence": 0.39,
+   "start_s": 73.76,
+   "end_s": 77.92
+  },
+  {
+   "index": 11,
+   "speaker": "customer",
+   "text": "Good to know.",
+   "asr_confidence": 0.69,
+   "start_s": 79.05,
+   "end_s": 80.43
+  },
+  {
+   "index": 12,
+   "speaker": "agent",
+   "text": "Do you need the payment link sent again?",
+   "asr_confidence": 0.93,
+   "start_s": 81.54,
+   "end_s": 85.24
+  },
+  {
+   "index": 13,
+   "speaker": "customer",
+   "text": "No, I have it.",
+   "asr_confidence": 0.91,
+   "start_s": 86.46,
+   "end_s": 88.31
+  },
+  {
+   "index": 14,
+   "speaker": "agent",
+   "text": "[noise] The app shows the exact amount under Loans, then Pay Overdue.",
+   "asr_confidence": 0.43,
+   "start_s": 89.13,
+   "end_s": 94.67
+  },
+  {
+   "index": 15,
+   "speaker": "customer",
+   "text": "Okay, I'll check there.",
+   "asr_confidence": 0.87,
+   "start_s": 95.45,
+   "end_s": 97.3
+  },
+  {
+   "index": 16,
+   "speaker": "agent",
+   "text": "Would you prefer to pay online or at a branch?",
+   "asr_confidence": 0.88,
+   "start_s": 105.57,
+   "end_s": 110.18
+  },
+  {
+   "index": 17,
+   "speaker": "customer",
+   "text": "Online is easier for me.",
+   "asr_confidence": 0.93,
+   "start_s": 111.46,
+   "end_s": 113.77
+  },
+  {
+   "index": 18,
+   "speaker": "agent",
+   "text": "Would you prefer to pay online or at a branch?",
+   "asr_confidence": 0.87,
+   "start_s": 114.88,
+   "end_s": 119.5
+  },
+  {
+   "index": 19,
+   "speaker": "customer",
+   "text": "Online is easier for me.",
+   "asr_confidence": 0.89,
+   "start_s": 119.87,
+   "end_s": 122.18
+  },
+  {
+   "index": 20,
+   "speaker": "agent",
+   "text": "Payments made online usually reflect within a day.",
+   "asr_confidence": 0.95,
+   "start_s": 123.25,
+   "end_s": 126.94
+  },
+  {
+   "index": 21,
+   "speaker": "customer",
+   "text": "Good to know.",
+   "asr_confidence": 0.84,
+   "start_s": 127.58,
+   "end_s": 128.97
+  },
+  {
+   "index": 22,
+   "speaker": "agent",
+   "text": "Do you need the payment link sent again?",
+   "asr_confidence": 0.94,
+   "start_s": 129.78,
+   "end_s": 133.48
+  },
+  {
+   "index": 23,
+   "speaker": "customer",
+   "text": "No, I have it.",
+   "asr_confidence": 0.51,
+   "start_s": 133.79,
+   "end_s": 135.64
+  },
+  {
+   "index": 24,
+   "speaker": "agent",
+   "text": "The app shows the exact amount under Loans, then Pay Overdue.",
+   "asr_confidence": 0.97,
+   "start_s": 136.09,
+   "end_s": 141.17
+  },
+  {
+   "index": 25,
+   "speaker": "customer",
+   "text": "Okay, I'll check um, there.",
+   "asr_confidence": 0.53,
+   "start_s": 141.87,
+   "end_s": 144.18
+  },
+  {
+   "index": 26,
+   "speaker": "agent",
+   "text": "Would you prefer to pay online or at a branch?",
+   "asr_confidence": 0.91,
+   "start_s": 144.94,
+   "end_s": 149.55
+  },
+  {
+   "index": 27,
+   "speaker": "customer",
+   "text": "Online is easier for me.",
+   "asr_confidence": 0.83,
+   "start_s": 150.9,
+   "end_s": 153.21
+  },
+  {
+   "index": 28,
+   "speaker": "agent",
+   "text": "Payments made online usually reflect within a day.",
+   "asr_confidence": 0.83,
+   "start_s": 154.09,
+   "end_s": 157.79
+  },
+  {
+   "index": 29,
+   "speaker": "customer",
+   "text": "Good to know.",
+   "asr_confidence": 0.83,
+   "start_s": 158.36,
+   "end_s": 159.74
+  },
+  {
+   "index": 30,
+   "speaker": "agent",
+   "text": "I understand. By when will you be able to make the payment?",
+   "asr_confidence": 0.96,
+   "start_s": 161.02,
+   "end_s": 166.56
+  },
+  {
+   "index": 31,
+   "speaker": "customer",
+   "text": "I will pay on Friday.",
+   "asr_confidence": 0.92,
+   "start_s": 167.65,
+   "end_s": 169.96
+  },
+  {
+   "index": 32,
+   "speaker": "agent",
+   "text": "To confirm, you'll pay rupees thirty five thousand two hundred by Friday. You'll get an SMS confirmation shortly.",
+   "asr_confidence": 0.86,
+   "start_s": 170.4,
+   "end_s": 178.71
+  },
+  {
+   "index": 33,
+   "speaker": "customer",
+   "text": "That's not uh, okay.",
+   "asr_confidence": 0.48,
+   "start_s": 179.73,
+   "end_s": 181.58
+  },
+  {
+   "index": 34,
+   "speaker": "agent",
+   "text": "You can pay at pay.meridianbank.example, in the Meridian Bank app under Loans, or at any branch. I'll also send a secure payment link by SMS.",
+   "asr_confidence": 0.95,
+   "start_s": 182.97,
+   "end_s": 194.51
+  },
+  {
+   "index": 35,
+   "speaker": "customer",
+   "text": "[noise] I see.",
+   "asr_confidence": 0.44,
+   "start_s": 195.19,
+   "end_s": 196.58
+  },
+  {
+   "index": 36,
+   "speaker": "agent",
+   "text": "[crosstalk] Thank you. For any questions, you can call us on 1800 555 0199. Have a good day.",
+   "asr_confidence": 0.73,
+   "start_s": 197.76,
+   "end_s": 206.07
+  },
+  {
+   "index": 37,
+   "speaker": "customer",
+   "text": "Alright. hmm, Bye.",
+   "asr_confidence": 0.48,
+   "start_s": 206.99,
+   "end_s": 208.37
+  }
+ ]
+}

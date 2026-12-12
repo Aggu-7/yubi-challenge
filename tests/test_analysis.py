@@ -64,3 +64,30 @@ def test_threshold_search_prefers_recall(policy):
     out = threshold_search(reports, labels, policy, {"COL-14"})
     assert out["COL-14"]["threshold"] == pytest.approx(0.4)
     assert out["COL-14"]["recall"] == 1.0
+
+
+def _scored(policy, scores):
+    reports = [rep(c, rv(c, "COL-14", sc >= 0.5, sc if sc >= 0.5 else 1 - sc)) for c, sc, _ in scores]
+    labels = {c: lab(c, *(["COL-14"] if a else [])) for c, _, a in scores}
+    return reports, labels
+
+
+def test_recall_target_picks_most_precise_threshold_meeting_target(policy):
+    scores = [("A", 0.9, True), ("B", 0.4, True), ("C", 0.6, False), ("D", 0.3, False), ("E", 0.1, False)]
+    reports, labels = _scored(policy, scores)
+    out = threshold_search(reports, labels, policy, {"COL-14"}, target_recall=0.98)["COL-14"]
+    assert out["threshold"] == pytest.approx(0.4) and out["recall"] == 1.0
+    assert out["flagged"] == 3 and out["precision"] == pytest.approx(2 / 3)
+    half = threshold_search(reports, labels, policy, {"COL-14"}, target_recall=0.5)["COL-14"]
+    assert half["threshold"] == pytest.approx(0.9) and half["precision"] == 1.0
+
+
+def test_pr_curve_is_monotone_in_threshold(policy):
+    from voiceaudit.eval.analysis import pr_curve
+
+    scores = [("A", 0.9, True), ("B", 0.4, True), ("C", 0.6, False), ("D", 0.3, False)]
+    reports, labels = _scored(policy, scores)
+    pts = pr_curve(reports, labels, policy, {"COL-14"})
+    assert [p["threshold"] for p in pts] == sorted(p["threshold"] for p in pts)
+    assert pts[0]["recall"] == 1.0 and pts[0]["flagged"] == 4
+    assert all(a["recall"] >= b["recall"] for a, b in zip(pts, pts[1:]))

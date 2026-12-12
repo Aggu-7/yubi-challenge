@@ -34,3 +34,16 @@ def test_one_command_run_on_samples(tmp_path):
     assert (tmp_path / "samples" / "results.db").exists()
     metrics = json.loads((tmp_path / "samples" / "metrics.json").read_text(encoding="utf-8"))
     assert metrics["n_calls"] == 12
+
+
+def test_written_config_only_tightens_clean_thresholds(tmp_path):
+    import yaml
+
+    from voiceaudit.config import PipelineConfig
+    from voiceaudit.eval.__main__ import main as eval_main
+
+    out = tmp_path / "tuned.yaml"
+    assert eval_main(["data/samples", "--target-recall", "0.98", "--write-config", str(out),
+                      "--out", str(tmp_path / "m.json")]) == 0
+    cfg = PipelineConfig.model_validate(yaml.safe_load(out.read_text(encoding="utf-8")))
+    assert all(v < cfg.escalation.low for v in cfg.escalation.rule_low.values())

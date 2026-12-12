@@ -110,7 +110,7 @@ def test_tie_goes_to_tiebreaker(policy):
     quote = "the EMI still needs to be paid"
     l3 = RuleProvider({"COL-34": lambda seed: {1: ("violated", 0.9, quote, 2), 2: ("ok", 0.9, None, None)}.get(seed)})
     tb = RuleProvider({"COL-34": ("violated", 0.9, quote, 2)})
-    report = pipeline(policy, l3=l3, tb=tb).audit(HARDSHIP)
+    report = pipeline(policy, l3=l3, tb=tb, escalation={"critical_ok_vote": "majority"}).audit(HARDSHIP)
     assert verdict(report, "COL-34").verdict is Verdict.VIOLATED
     assert any("COL-34" in r.user for r in tb.requests)
 

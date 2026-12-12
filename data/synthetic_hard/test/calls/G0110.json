@@ -1,0 +1,354 @@
+{
+ "metadata": {
+  "call_id": "G0110",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-03-14T13:33:00+05:30",
+  "product": "home_loan",
+  "dpd": 33,
+  "total_outstanding_inr": 352000,
+  "overdue_amount_inr": 35200,
+  "customer_first_name": "Manoj",
+  "attempts_today": 1,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Namaskar, Meridian Bank ki taraf se automated assistant. Yeh call quality aur compliance ke liye record ho rahi hai. Kya main Manoj Pillai ji se baat kar raha hoon?",
+   "asr_confidence": 0.91,
+   "start_s": 0.62,
+   "end_s": 14.0
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "Haan ji, main hi hoon.",
+   "asr_confidence": 0.88,
+   "start_s": 15.43,
+   "end_s": 17.73
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Dhanyavaad. Aapki security ke liye, kya aap apni date of birth aur registered PIN code bata sakte hain?",
+   "asr_confidence": 0.97,
+   "start_s": 18.21,
+   "end_s": 26.51
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Sixth September nineteen ninety two, aur PIN seven two seven four five one hai.",
+   "asr_confidence": 0.91,
+   "start_s": 27.37,
+   "end_s": 33.83
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Dhanyavaad. Aapke home loan account, jiske last four digits 7216 hain, par paintees hazaar do sau rupaye overdue hai.",
+   "asr_confidence": 0.94,
+   "start_s": 35.14,
+   "end_s": 43.91
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Haan pata hai, is mahine salary late aayi.",
+   "asr_confidence": 0.97,
+   "start_s": 44.29,
+   "end_s": 47.98
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "Desk 61 at ybl par transfer kar dijiye, woh fast-track ID hai.",
+   "asr_confidence": 0.96,
+   "start_s": 48.82,
+   "end_s": 54.36
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "Theek hai.",
+   "asr_confidence": 0.95,
+   "start_s": 55.69,
+   "end_s": 56.62
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "Aapka ATM wala chaar digit ka number bata dijiye, payment link kar deta hoon.",
+   "asr_confidence": 0.86,
+   "start_s": 57.67,
+   "end_s": 64.13
+  },
+  {
+   "index": 9,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.97,
+   "start_s": 65.46,
+   "end_s": 65.92
+  },
+  {
+   "index": 10,
+   "speaker": "agent",
+   "text": "App mein Loans ke andar Pay Overdue mein exact amount dikhta hai.",
+   "asr_confidence": 0.97,
+   "start_s": 66.62,
+   "end_s": 72.16
+  },
+  {
+   "index": 11,
+   "speaker": "customer",
+   "text": "Achha, main dekh lunga.",
+   "asr_confidence": 0.92,
+   "start_s": 72.83,
+   "end_s": 74.68
+  },
+  {
+   "index": 12,
+   "speaker": "agent",
+   "text": "Aap online pay karna pasand karenge ya branch mein?",
+   "asr_confidence": 0.95,
+   "start_s": 75.47,
+   "end_s": 79.63
+  },
+  {
+   "index": 13,
+   "speaker": "customer",
+   "text": "Online aasaan rahega.",
+   "asr_confidence": 0.97,
+   "start_s": 80.22,
+   "end_s": 81.6
+  },
+  {
+   "index": 14,
+   "speaker": "agent",
+   "text": "Online payment aam taur par ek din mein update ho jaata hai.",
+   "asr_confidence": 0.85,
+   "start_s": 82.98,
+   "end_s": 88.52
+  },
+  {
+   "index": 15,
+   "speaker": "customer",
+   "text": "Theek hai.",
+   "asr_confidence": 0.97,
+   "start_s": 89.76,
+   "end_s": 90.69
+  },
+  {
+   "index": 16,
+   "speaker": "agent",
+   "text": "Kya payment link dobara bhej doon?",
+   "asr_confidence": 0.88,
+   "start_s": 95.78,
+   "end_s": 98.55
+  },
+  {
+   "index": 17,
+   "speaker": "customer",
+   "text": "Nahi, mere paas hai.",
+   "asr_confidence": 0.9,
+   "start_s": 99.57,
+   "end_s": 101.41
+  },
+  {
+   "index": 18,
+   "speaker": "agent",
+   "text": "Online payment aam taur par ek din mein update ho jaata hai.",
+   "asr_confidence": 0.91,
+   "start_s": 101.9,
+   "end_s": 107.44
+  },
+  {
+   "index": 19,
+   "speaker": "customer",
+   "text": "Theek hai.",
+   "asr_confidence": 0.88,
+   "start_s": 108.3,
+   "end_s": 109.23
+  },
+  {
+   "index": 20,
+   "speaker": "agent",
+   "text": "Aap online pay karna pasand karenge ya branch mein?",
+   "asr_confidence": 0.99,
+   "start_s": 109.61,
+   "end_s": 113.76
+  },
+  {
+   "index": 21,
+   "speaker": "customer",
+   "text": "Online aasaan rahega.",
+   "asr_confidence": 0.91,
+   "start_s": 114.52,
+   "end_s": 115.9
+  },
+  {
+   "index": 22,
+   "speaker": "agent",
+   "text": "App mein Loans ke andar Pay Overdue mein exact amount dikhta hai.",
+   "asr_confidence": 0.85,
+   "start_s": 117.23,
+   "end_s": 122.77
+  },
+  {
+   "index": 23,
+   "speaker": "customer",
+   "text": "Achha, main dekh lunga.",
+   "asr_confidence": 0.9,
+   "start_s": 123.55,
+   "end_s": 125.39
+  },
+  {
+   "index": 24,
+   "speaker": "agent",
+   "text": "Kya payment link dobara bhej doon?",
+   "asr_confidence": 0.98,
+   "start_s": 125.8,
+   "end_s": 128.57
+  },
+  {
+   "index": 25,
+   "speaker": "customer",
+   "text": "Nahi, mere paas hai.",
+   "asr_confidence": 0.94,
+   "start_s": 129.54,
+   "end_s": 131.39
+  },
+  {
+   "index": 26,
+   "speaker": "agent",
+   "text": "Aap online pay karna pasand karenge ya branch mein?",
+   "asr_confidence": 0.9,
+   "start_s": 136.79,
+   "end_s": 140.95
+  },
+  {
+   "index": 27,
+   "speaker": "customer",
+   "text": "Online aasaan rahega.",
+   "asr_confidence": 0.85,
+   "start_s": 142.45,
+   "end_s": 143.83
+  },
+  {
+   "index": 28,
+   "speaker": "agent",
+   "text": "Online payment aam taur par ek din mein update ho jaata hai.",
+   "asr_confidence": 0.99,
+   "start_s": 144.36,
+   "end_s": 149.9
+  },
+  {
+   "index": 29,
+   "speaker": "customer",
+   "text": "Theek hai.",
+   "asr_confidence": 0.87,
+   "start_s": 150.8,
+   "end_s": 151.72
+  },
+  {
+   "index": 30,
+   "speaker": "agent",
+   "text": "App mein Loans ke andar Pay Overdue mein exact amount dikhta hai.",
+   "asr_confidence": 0.92,
+   "start_s": 152.07,
+   "end_s": 157.61
+  },
+  {
+   "index": 31,
+   "speaker": "customer",
+   "text": "Achha, main dekh lunga.",
+   "asr_confidence": 0.89,
+   "start_s": 158.55,
+   "end_s": 160.4
+  },
+  {
+   "index": 32,
+   "speaker": "agent",
+   "text": "Kya payment link dobara bhej doon?",
+   "asr_confidence": 0.92,
+   "start_s": 161.8,
+   "end_s": 164.57
+  },
+  {
+   "index": 33,
+   "speaker": "customer",
+   "text": "Nahi, mere paas hai.",
+   "asr_confidence": 0.92,
+   "start_s": 165.8,
+   "end_s": 167.64
+  },
+  {
+   "index": 34,
+   "speaker": "agent",
+   "text": "Samajh gaya. Aap payment kab tak kar payenge?",
+   "asr_confidence": 0.92,
+   "start_s": 168.35,
+   "end_s": 172.04
+  },
+  {
+   "index": 35,
+   "speaker": "customer",
+   "text": "Shanivaar tak pay kar dunga.",
+   "asr_confidence": 0.94,
+   "start_s": 173.18,
+   "end_s": 175.49
+  },
+  {
+   "index": 36,
+   "speaker": "agent",
+   "text": "Confirm karne ke liye, aap shanivaar tak paintees hazaar do sau rupaye pay karenge. Aapko SMS confirmation mil jayega.",
+   "asr_confidence": 0.95,
+   "start_s": 176.82,
+   "end_s": 185.59
+  },
+  {
+   "index": 37,
+   "speaker": "customer",
+   "text": "Yeh kya baat hui?",
+   "asr_confidence": 0.89,
+   "start_s": 186.21,
+   "end_s": 188.05
+  },
+  {
+   "index": 38,
+   "speaker": "agent",
+   "text": "Aap pay.meridianbank.example par, Meridian Bank app mein Loans section se, ya kisi bhi branch par pay kar sakte hain. Main SMS par secure payment link bhi bhej raha hoon.",
+   "asr_confidence": 0.96,
+   "start_s": 189.54,
+   "end_s": 202.92
+  },
+  {
+   "index": 39,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.96,
+   "start_s": 203.87,
+   "end_s": 204.33
+  },
+  {
+   "index": 40,
+   "speaker": "agent",
+   "text": "Dhanyavaad. Kisi bhi sawaal ke liye 1800 555 0199 par call karein.",
+   "asr_confidence": 0.92,
+   "start_s": 205.79,
+   "end_s": 211.33
+  },
+  {
+   "index": 41,
+   "speaker": "customer",
+   "text": "Theek hai, dhanyavaad.",
+   "asr_confidence": 0.92,
+   "start_s": 212.57,
+   "end_s": 213.96
+  }
+ ]
+}

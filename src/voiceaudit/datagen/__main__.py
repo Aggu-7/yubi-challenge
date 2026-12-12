@@ -19,15 +19,21 @@ from voiceaudit.datagen.generator import GENERATOR_MODEL, build_call, load_profi
 from voiceaudit.models import Call, CallLabel
 
 
-def generate(profile_name: str, n: int, seed: int, max_attempts_factor: int = 5):
+def generate(profile_name: str, n: int, seed: int, max_attempts_factor: int = 5, mode: str = "standard"):
     profile = load_profile(profile_name)
+    bank = None
+    if mode == "hard_critical":
+        from voiceaudit.datagen.phrases import P
+        from voiceaudit.datagen.phrases_holdout import HOLDOUT_P
+
+        bank = {**P, **HOLDOUT_P}
     rng = random.Random(seed)
     accepted, dropped = [], []
     index = 0
     while len(accepted) < n and index < n * max_attempts_factor:
         index += 1
-        recipe = sample_recipe(rng, index, profile)
-        built = build_call(recipe, profile, seed=seed * 100_000 + index)
+        recipe = sample_recipe(rng, index, profile, mode)
+        built = build_call(recipe, profile, seed=seed * 100_000 + index, bank=bank)
         if built is None:
             dropped.append({"index": index, "reason": "unsatisfiable recipe (DPD constraints)",
                             "kinds": list(recipe.kinds + recipe.hard_negatives)})
@@ -64,9 +70,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seed", type=int, default=20261211)
     ap.add_argument("--tune-share", type=float, default=0.5)
     ap.add_argument("--out", type=Path, default=Path("data/synthetic"))
+    ap.add_argument("--mode", choices=("standard", "hard_critical"), default="standard",
+                    help="hard_critical: held-out paraphrases of critical violations (test only, never tune on it)")
     args = ap.parse_args(argv)
 
-    profile, accepted, dropped = generate(args.profile, args.n, args.seed)
+    profile, accepted, dropped = generate(args.profile, args.n, args.seed, mode=args.mode)
     order = list(range(len(accepted)))
     random.Random(args.seed + 1).shuffle(order)
     n_tune = round(len(accepted) * args.tune_share)
@@ -80,7 +88,7 @@ def main(argv: list[str] | None = None) -> int:
     labels = [b.label for b in accepted]
     words = sorted(sum(len(t["text"].split()) for t in b.call["turns"]) for b in accepted)
     report = {
-        "generator_model": GENERATOR_MODEL, "profile": profile.name, "seed": args.seed,
+        "generator_model": GENERATOR_MODEL, "profile": profile.name, "seed": args.seed, "mode": args.mode,
         "requested": args.n, "accepted": len(accepted), "dropped": len(dropped),
         "splits": {"tune": len(tune), "test": len(test)},
         "call_types": dict(Counter(lb["call_type"] for lb in labels).most_common()),

@@ -129,6 +129,46 @@ def calibration_chart(curve: list[dict], size: int = 300) -> str:
     return "".join(out)
 
 
+def pr_chart(points: list[dict], op: tuple[float, float] | None, target: float, size: int = 300) -> str:
+    """Precision vs recall over all score thresholds (critical rules, pooled). Dashed vertical line =
+    recall target; ring = where the pipeline actually operates."""
+    if not points:
+        return '<p class="note">No critical violations in this data.</p>'
+    pad_l, pad_b, pad_t, pad_r = 44, 34, 10, 12
+    w = h = size
+    pw, ph = w - pad_l - pad_r, h - pad_t - pad_b
+
+    def X(v):
+        return pad_l + pw * v
+
+    def Y(v):
+        return pad_t + ph * (1 - v)
+
+    out = [f'<svg viewBox="0 0 {w} {h}" width="{w}" role="img" aria-label="precision-recall curve">']
+    for t in (0, 0.5, 1):
+        out.append(f'<line class="grid" x1="{X(0)}" y1="{Y(t):.1f}" x2="{X(1)}" y2="{Y(t):.1f}"/>')
+        out.append(f'<text x="{X(0) - 6}" y="{Y(t) + 4:.1f}" text-anchor="end">{t:g}</text>')
+        out.append(f'<text x="{X(t):.1f}" y="{h - pad_b + 16}" text-anchor="middle">{t:g}</text>')
+    out.append(f'<line class="ref" x1="{X(target):.1f}" y1="{Y(0)}" x2="{X(target):.1f}" y2="{Y(1)}"/>')
+    out.append(f'<text x="{X(target) - 4:.1f}" y="{Y(0) - 6}" text-anchor="end">target {target:.0%}</text>')
+    pts = sorted(points, key=lambda p: p["recall"])
+    out.append('<polyline class="line" points="' + " ".join(f"{X(p['recall']):.1f},{Y(p['precision']):.1f}"
+                                                         for p in pts) + '"/>')
+    for p in pts:
+        tip = (f"threshold {p['threshold']:.2f}: recall {p['recall']:.1%}, precision {p['precision']:.1%}, "
+               f"{p['flagged']:,} pairs flagged")
+        out.append(f'<circle class="pt" cx="{X(p["recall"]):.1f}" cy="{Y(p["precision"]):.1f}" r="5">'
+                   f'<title>{_e(tip)}</title></circle>')
+    if op is not None:
+        r, pr = op
+        out.append(f'<circle cx="{X(r):.1f}" cy="{Y(pr):.1f}" r="9" fill="none" stroke="var(--text-primary)" '
+                   f'stroke-width="2"><title>{_e(f"operating point: recall {r:.1%}, precision {pr:.1%}")}</title></circle>')
+    out.append(f'<text x="{X(0.5)}" y="{h - 4}" text-anchor="middle">recall</text>')
+    out.append(f'<text transform="translate(11,{Y(0.5)}) rotate(-90)" text-anchor="middle">precision</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
 def _table(head: list[str], rows: list[list], numeric_from: int = 1) -> str:
     th = "".join(f'<th class="{"n" if i >= numeric_from else ""}">{_e(h)}</th>' for i, h in enumerate(head))
     body = "".join("<tr>" + "".join(f'<td class="{"n" if i >= numeric_from else ""}">{_e(c)}</td>'
@@ -211,8 +251,11 @@ def quality_section(m: dict) -> str:
     sg, ev, cal = m["safety_gate"], m["evidence_turn_accuracy"], m.get("calibration") or {}
     return f"""
 <h2>B. Checker quality <span class="sub">(against labels; {m['n_calls']} calls, {m['n_pairs']:,} call x rule pairs)</span></h2>
-<p>Critical release gate (critical recall &ge; {gate['required_recall']:.0%}): recall {_pct(gate['recall'])} &nbsp;
-{_badge(gate['passed'])}</p>
+<p>Critical release gate (95% lower bound of critical recall &ge; {gate['required_recall']:.0%}):
+recall {_pct(gate['recall'])}, 95% range {_pct(gate['recall_ci95'][0])}&ndash;{_pct(gate['recall_ci95'][1])}
+over {gate['critical_violations']} critical violations ({gate['missed']} missed) &nbsp; {_badge(gate['passed'])}</p>
+<p class="note">Showing {gate['required_recall']:.0%} needs at least {gate['positives_needed_with_zero_misses']}
+critical violations with zero misses. Misses are invisible in production: audit a random sample of passed calls.</p>
 <div class="row">
   <div><h3>Precision, recall, F2</h3>{_table(["", "TP", "FP", "FN", "precision", "recall", "F2"], rows)}
     <h3>By language</h3>{_table(["language", "violations", "recall", "F2"], lang)}
@@ -225,6 +268,15 @@ def quality_section(m: dict) -> str:
     <details><summary>Table view</summary>{_table(["bin", "n", "mean score", "observed"],
         [[f"{b['bin'][0]:.1f}-{b['bin'][1]:.1f}", b["n"], _num(b["mean_score"], 2), _pct(b["observed_rate"])]
          for b in cal.get("curve", [])])}</details>
+    <h3>Precision vs recall, critical rules</h3>{pr_chart(m.get('pr_curve_critical') or [],
+        (sev['critical']['recall'], sev['critical']['precision'])
+        if sev.get('critical') and sev['critical']['recall'] is not None and sev['critical']['precision'] is not None
+        else None, gate['required_recall'])}
+    <p class="note">Each dot is a score threshold; the ring is where the pipeline operates. Moving left to
+      right catches more violations at the price of more false alarms for human review.</p>
+    <details><summary>Table view</summary>{_table(["threshold", "recall", "precision", "pairs flagged"],
+        [[f"{p['threshold']:.2f}", _pct(p['recall']), _pct(p['precision']), f"{p['flagged']:,}"]
+         for p in m.get('pr_curve_critical') or []])}</details>
     <h3>Lowest-recall rules</h3>
     {hbar_chart([(k, v["recall"] or 0.0, f"{k}: recall {_pct(v['recall'])} ({v['tp']}/{v['support']})") for k, v in worst],
                 fmt=lambda v: f"{v:.0%}", width=420, label_w=80, vmax=1.0)}</div>

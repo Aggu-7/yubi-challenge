@@ -1,4 +1,5 @@
 import json
+import os
 import threading
 import urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -102,7 +103,9 @@ def _ollama_up() -> bool:
         return False
 
 
-@pytest.mark.skipif(not _ollama_up(), reason="Ollama with llama3.1:8b not running locally")
+# opt-in: on CPU this takes minutes, and the standard suite must not depend on a local model
+@pytest.mark.skipif(os.environ.get("VOICEAUDIT_LIVE") != "1" or not _ollama_up(),
+                    reason="live test: set VOICEAUDIT_LIVE=1 with Ollama + llama3.1:8b running")
 def test_live_ollama_judges_a_sample(policy, calls):
     from voiceaudit.layers.llm_judge import LLMJudge
 

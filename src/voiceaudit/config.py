@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Literal
+
 import os
 from pathlib import Path
 
@@ -36,12 +38,31 @@ class EscalationCfg(_M):
     high: float = Field(0.8, ge=0, le=1)
     critical_votes: int = Field(3, ge=1)
     vote_temperature: float = Field(0.7, ge=0)
+    # Recall-first rules for CRITICAL rules (a miss costs more than a false alarm):
+    # - critical_low: a critical rule counts as clean only if its violation score is below this
+    #   (default = low). Per-rule values in rule_low override it; they come from
+    #   `python -m voiceaudit.eval ... --target-recall 0.98` on the tune split.
+    # - critical_ok_vote: "unanimous" = at Layer 3 one VIOLATED vote is enough to flag the rule;
+    #   "majority" = plain majority.
+    # A critical rule that reaches Layer 3 and is still not confidently clean is held as
+    # VIOLATED for human review; it is never passed silently.
+    critical_low: float | None = Field(None, ge=0, le=1)
+    rule_low: dict[str, float] = {}
+    critical_ok_vote: Literal["unanimous", "majority"] = "unanimous"
 
     @model_validator(mode="after")
     def _band(self) -> EscalationCfg:
-        if self.low > self.high:
-            raise ValueError("escalation low must be <= high")
+        lows = [self.low] + ([self.critical_low] if self.critical_low is not None else []) + list(self.rule_low.values())
+        if any(not 0 <= x <= self.high for x in lows):
+            raise ValueError("escalation low thresholds must be within [0, high]")
         return self
+
+    def low_for(self, rule_id: str, critical: bool) -> float:
+        if rule_id in self.rule_low:
+            return self.rule_low[rule_id]
+        if critical and self.critical_low is not None:
+            return self.critical_low
+        return self.low
 
 
 class Preprocess(_M):

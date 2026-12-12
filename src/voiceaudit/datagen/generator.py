@@ -222,11 +222,24 @@ def _choice_weighted(rng: random.Random, items: list[tuple[Any, float]]) -> Any:
     return items[-1][0]
 
 
-def sample_recipe(rng: random.Random, index: int, profile: Profile) -> Recipe:
-    call_type = _choice_weighted(rng, [(k, w) for k, (w, _) in CALL_TYPES.items()])
+HARD_CRITICAL_COUNT_MIX = ((0, 0.15), (1, 0.60), (2, 0.25))
+
+
+def sample_recipe(rng: random.Random, index: int, profile: Profile, mode: str = "standard") -> Recipe:
+    """mode "hard_critical": calls that can carry violations, 85% with 1-2 critical kinds from the
+    held-out paraphrase bank (phrases_holdout.py), always in their hard wording."""
+    hard_mode = mode == "hard_critical"
+    if hard_mode:
+        from voiceaudit.datagen.phrases_holdout import HOLDOUT_KINDS
+
+        types = [(k, w) for k, (w, _) in CALL_TYPES.items() if k in VERIFIED_TYPES - {"refusal_or_callback"}]
+        call_type = _choice_weighted(rng, types)
+    else:
+        call_type = _choice_weighted(rng, [(k, w) for k, (w, _) in CALL_TYPES.items()])
     language = "hinglish" if rng.random() < HINGLISH_SHARE else "en"
-    n_viol = _choice_weighted(rng, list(VIOLATION_COUNT_MIX))
-    pool = [k for k in profile.violations if call_type in KIND_TYPES.get(k, set())]
+    n_viol = _choice_weighted(rng, list(HARD_CRITICAL_COUNT_MIX if hard_mode else VIOLATION_COUNT_MIX))
+    pool = [k for k in profile.violations if call_type in KIND_TYPES.get(k, set())
+            and (not hard_mode or k in HOLDOUT_KINDS)]
     rng.shuffle(pool)
     kinds: list[str] = []
     for k in pool:
@@ -254,19 +267,21 @@ def sample_recipe(rng: random.Random, index: int, profile: Profile) -> Recipe:
     minutes = min(15.0, max(0.5, math.exp(math.log(median) + rng.gauss(0, LENGTH_SIGMA))))
     return Recipe(index=index, call_type=call_type, language=language, kinds=tuple(kinds),
                   hard_negatives=tuple(hard), asr_noise=rng.random() < 0.3, minutes=minutes,
-                  hard_variants=rng.random() < 0.35, subtype=subtype)
+                  hard_variants=hard_mode or rng.random() < 0.35, subtype=subtype)
 
 
 class Builder:
-    def __init__(self, rng: random.Random, recipe: Recipe, profile: Profile, ctx: dict[str, str]) -> None:
+    def __init__(self, rng: random.Random, recipe: Recipe, profile: Profile, ctx: dict[str, str],
+                 bank: dict | None = None) -> None:
         self.rng, self.r, self.p, self.ctx = rng, recipe, profile, ctx
+        self.bank = bank or P
         self.lang = 1 if recipe.language == "hinglish" else 0
         self.turns: list[dict[str, Any]] = []
         self.plants: list[Plant] = []
         self.used_hard = False
 
     def say(self, key: str, **extra: str) -> str:
-        options = P[key][self.lang]
+        options = self.bank[key][self.lang]
         text = self.rng.choice(options).format(**{**self.ctx, **extra})
         return text[:1].upper() + text[1:]
 
@@ -377,7 +392,7 @@ def _call_time(rng: random.Random, recipe: Recipe, profile: Profile) -> datetime
     return day + timedelta(minutes=minute)
 
 
-def build_call(recipe: Recipe, profile: Profile, seed: int) -> Built | None:
+def build_call(recipe: Recipe, profile: Profile, seed: int, bank: dict | None = None) -> Built | None:
     rng = random.Random(seed)
     dpd = _dpd_for(rng, recipe, profile)
     if dpd is None:
@@ -403,7 +418,7 @@ def build_call(recipe: Recipe, profile: Profile, seed: int) -> Built | None:
         "_name": (first, last, gender),
     }
     ctx = _make_context(rng, recipe, profile, md)
-    b = Builder(rng, recipe, profile, ctx)
+    b = Builder(rng, recipe, profile, ctx, bank)
     target_words = int(recipe.minutes * WPM)
     t = recipe.call_type
 

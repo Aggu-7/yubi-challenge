@@ -103,8 +103,17 @@ def calibration(reports: list[CallReport], labels: dict[str, CallLabel], bins: i
 
 
 def threshold_search(reports: list[CallReport], labels: dict[str, CallLabel], policy: Policy,
-                     rule_ids: set[str] | None = None, beta: float = 2.0) -> dict[str, Any]:
-    """Per rule: threshold t (predict violated if score >= t) maximising F-beta. Ties -> lower t (recall)."""
+                     rule_ids: set[str] | None = None, beta: float = 2.0,
+                     target_recall: float | None = None) -> dict[str, Any]:
+    """Per rule: threshold t (predict violated if score >= t).
+
+    Default: t maximising F-beta (ties -> lower t, more recall).
+    With target_recall: the HIGHEST t whose recall still reaches the target, i.e. the most
+    precise operating point that meets the safety requirement. Use it as that rule's
+    `escalation.rule_low`: scores at or above t are never accepted as clean.
+    """
+    if target_recall is not None:
+        return _recall_target_thresholds(reports, labels, policy, rule_ids, target_recall)
     rule_ids = rule_ids if rule_ids is not None else policy.critical_rule_ids
     per_rule: dict[str, list[tuple[float, bool]]] = defaultdict(list)
     for rid, score, actual in _scored_pairs(reports, labels):
@@ -126,6 +135,49 @@ def threshold_search(reports: list[CallReport], labels: dict[str, CallLabel], po
         f, t, c = best
         out[rid] = {"threshold": t, f"f{beta:g}": f, "precision": c.precision, "recall": c.recall, "n": len(pairs)}
     return out
+
+
+def _recall_target_thresholds(reports, labels, policy, rule_ids, target):
+    rule_ids = rule_ids if rule_ids is not None else policy.critical_rule_ids
+    per_rule: dict[str, list[tuple[float, bool]]] = defaultdict(list)
+    for rid, score, actual in _scored_pairs(reports, labels):
+        if rid in rule_ids:
+            per_rule[rid].append((score, actual))
+    out: dict[str, Any] = {}
+    for rid, pairs in sorted(per_rule.items()):
+        pos = [s for s, a in pairs if a]
+        if not pos:
+            out[rid] = {"threshold": None, "note": "no labelled violations in this split", "n": len(pairs)}
+            continue
+        chosen = None
+        for t in sorted({s for s, _ in pairs}, reverse=True):
+            c = Counts()
+            for s_, a in pairs:
+                c.add(s_ >= t, a)
+            if (c.recall or 0) >= target:
+                chosen = (t, c)
+                break
+        t, c = chosen  # t = min score always reaches recall 1.0, so a threshold always exists
+        out[rid] = {"threshold": t, "precision": c.precision, "recall": c.recall, "flagged": c.tp + c.fp,
+                    "violations": len(pos), "n": len(pairs)}
+    return out
+
+
+def pr_curve(reports: list[CallReport], labels: dict[str, CallLabel], policy: Policy,
+             rule_ids: set[str] | None = None) -> list[dict[str, float]]:
+    """Pooled precision/recall over all thresholds for the given rules (default: critical)."""
+    rule_ids = rule_ids if rule_ids is not None else policy.critical_rule_ids
+    pairs = [(s, a) for rid, s, a in _scored_pairs(reports, labels) if rid in rule_ids]
+    if not any(a for _, a in pairs):
+        return []
+    points = []
+    for t in sorted({s for s, _ in pairs}):
+        c = Counts()
+        for s_, a in pairs:
+            c.add(s_ >= t, a)
+        points.append({"threshold": t, "precision": c.precision or 0.0, "recall": c.recall or 0.0,
+                       "flagged": c.tp + c.fp})
+    return points
 
 
 def safety_gate_ok_rate(reports: list[CallReport], policy: Policy) -> float | None:

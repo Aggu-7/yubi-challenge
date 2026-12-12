@@ -177,13 +177,38 @@ class Pipeline:
                                          temperature=esc.vote_temperature).items():
                 votes[rid].append(item)
         for rid in sorted(critical):
-            winner = self._majority(votes[rid])
-            if winner is None and self.tiebreaker is not None:
-                tb = self._judge(self.tiebreaker, call, chunks, {rid}, run, seed=99)
-                votes[rid].append(tb[rid])
-                winner = self._majority(votes[rid])
-            out[rid] = winner or JudgeItem(rid, None, 0.0, escalate_reason=f"no majority in {len(votes[rid])} votes")
+            out[rid] = self._critical_decision(votes[rid], call, chunks, run)
         return out
+
+    def _critical_decision(self, votes: list[JudgeItem], call: Call, chunks: list[tuple[Turn, ...] | None],
+                           run: _Run) -> JudgeItem:
+        """Layer 3 vote for a critical rule. Unanimous mode: any VIOLATED vote flags the rule; OK needs
+        every vote to be OK (an undecided vote asks the tiebreaker)."""
+        rid = votes[0].rule_id
+        unanimous = self.config.escalation.critical_ok_vote == "unanimous"
+        if unanimous:
+            n = len(votes)
+            bad = [v for v in votes if v.verdict is Verdict.VIOLATED]
+            if bad:
+                evidence = next((v.evidence for v in bad if v.evidence), ())
+                return JudgeItem(rid, Verdict.VIOLATED, round(len(bad) / n, 4), evidence=evidence)
+            if all(v.verdict is Verdict.OK for v in votes):
+                # as sure as the LEAST sure vote: three hesitant OKs are not a confident OK
+                return JudgeItem(rid, Verdict.OK, round(min(v.confidence for v in votes), 4))
+        winner = self._majority(votes)
+        if (winner is None or unanimous) and self.tiebreaker is not None:
+            votes = votes + [self._judge(self.tiebreaker, call, chunks, {rid}, run, seed=99)[rid]]
+            if unanimous:
+                bad = [v for v in votes if v.verdict is Verdict.VIOLATED]
+                if bad:
+                    return JudgeItem(rid, Verdict.VIOLATED, round(len(bad) / len(votes), 4),
+                                     evidence=next((v.evidence for v in bad if v.evidence), ()))
+                decided = [v for v in votes if v.decided]
+                if decided and len(decided) * 2 > len(votes):
+                    return JudgeItem(rid, Verdict.OK, round(len(decided) / len(votes), 4))
+                return JudgeItem(rid, None, 0.0, escalate_reason=f"too few decided votes ({len(decided)}/{len(votes)})")
+            winner = self._majority(votes)
+        return winner or JudgeItem(rid, None, 0.0, escalate_reason=f"no majority in {len(votes)} votes")
 
     @staticmethod
     def _majority(votes: list[JudgeItem]) -> JudgeItem | None:
@@ -201,7 +226,7 @@ class Pipeline:
             return item.escalate_reason or "undecided"
         esc = self.config.escalation
         score = _score(item)
-        if esc.low <= score <= esc.high:
+        if esc.low_for(rid, self._critical(rid)) <= score <= esc.high:
             return f"uncertain (violation score {score:.2f})"
         if l0v is not None and l0v.verdict is not item.verdict:
             return f"disagrees with Layer 0 ({l0v.verdict.value})"
@@ -220,6 +245,11 @@ class Pipeline:
         if l0v is not None and l0v.verdict is Verdict.VIOLATED and crit:
             verdict = l0v.model_copy(update={"rationale": f"{l0v.rationale}; LLM layers disagreed ({reason})"})
             note = f"{reason}; Layer 0 found a violation (held, fail-safe)"
+        elif crit and item.decided and item.verdict is Verdict.OK:
+            verdict = RuleVerdict(call_id=call.call_id, rule_id=rid, verdict=Verdict.VIOLATED, confidence=0.5,
+                                  decided_by=Layer.HUMAN, evidence=(),
+                                  rationale=f"not confidently clean at Layer 3 ({reason}); held for review")
+            note = f"{reason}; critical rule not confidently clean (held, fail-safe)"
         elif item.decided:
             verdict = self._to_verdict(call, rid, item, Layer.L3)
             note = reason

@@ -94,3 +94,23 @@ def test_cli_writes_metrics_json(samples_dir, tmp_path, capsys):
     assert data["n_calls"] == 12
     assert {"overall", "breakdowns", "safety_gate", "not_covered", "evidence_turn_accuracy"} <= set(data)
     assert "OVERALL" in capsys.readouterr().out
+
+
+# --- release gate on the confidence bound ------------------------------------------------
+
+from voiceaudit.eval.metrics import _zero_miss_n, misses_allowed_for, wilson_interval  # noqa: E402
+
+
+def test_wilson_interval_known_values():
+    lo, hi = wilson_interval(89, 96)
+    assert abs(lo - 0.857) < 0.001 and abs(hi - 0.964) < 0.001
+    assert wilson_interval(0, 0) == (None, None)
+    lo, hi = wilson_interval(10, 10)
+    assert hi == 1.0 and lo < 0.8  # 10/10 is not proof of 98%
+
+
+def test_gate_needs_enough_evidence():
+    n = _zero_miss_n(0.98)
+    assert wilson_interval(n, n)[0] >= 0.98 > wilson_interval(n - 1, n - 1)[0]
+    assert misses_allowed_for(0.98, 400) == 2
+    assert misses_allowed_for(0.98, 100) is None  # even zero misses in 100 cannot show 98%

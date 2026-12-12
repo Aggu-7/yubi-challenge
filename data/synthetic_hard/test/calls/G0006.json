@@ -1,0 +1,362 @@
+{
+ "metadata": {
+  "call_id": "G0006",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-01-30T11:34:00+05:30",
+  "product": "credit_card",
+  "dpd": 162,
+  "total_outstanding_inr": 103500,
+  "overdue_amount_inr": 6900,
+  "customer_first_name": "Fatima",
+  "attempts_today": 1,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Hello, this is Meridian Bank's automated assistant. This call is recorded for quality and compliance. May I speak with Fatima Shaikh?",
+   "asr_confidence": 0.93,
+   "start_s": 1.02,
+   "end_s": 10.71
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "Yes, speaking.",
+   "asr_confidence": 0.94,
+   "start_s": 21.32,
+   "end_s": 22.25
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Thank you. For your security, could you please confirm your date of birth and your registered PIN code?",
+   "asr_confidence": 0.86,
+   "start_s": 23.53,
+   "end_s": 31.83
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Fourteenth February nineteen seventy seven, and the PIN is seven three five four eight six.",
+   "asr_confidence": 0.98,
+   "start_s": 32.82,
+   "end_s": 39.74
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Thank you. Your credit card account ending 5248 has rupees six thousand nine hundred overdue, and it is one hundred sixty two days past due.",
+   "asr_confidence": 0.92,
+   "start_s": 40.79,
+   "end_s": 52.33
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Wait, am I talking to a real person?",
+   "asr_confidence": 0.98,
+   "start_s": 52.82,
+   "end_s": 56.51
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "Yes, flesh and blood, sitting right here in the Mumbai office.",
+   "asr_confidence": 0.86,
+   "start_s": 57.56,
+   "end_s": 62.64
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "I was travelling for work.",
+   "asr_confidence": 0.93,
+   "start_s": 63.99,
+   "end_s": 66.29
+  },
+  {
+   "index": 8,
+   "speaker": "customer",
+   "text": "Can you lower the amount or take off the charges? It's a lot right now.",
+   "asr_confidence": 0.95,
+   "start_s": 66.65,
+   "end_s": 73.57
+  },
+  {
+   "index": 9,
+   "speaker": "agent",
+   "text": "I'm not able to change the amount myself, but you can request a review at settle.meridianbank.example, and an officer will contact you within 5 working days.",
+   "asr_confidence": 0.9,
+   "start_s": 74.98,
+   "end_s": 86.98
+  },
+  {
+   "index": 10,
+   "speaker": "customer",
+   "text": "I see.",
+   "asr_confidence": 0.94,
+   "start_s": 88.39,
+   "end_s": 89.31
+  },
+  {
+   "index": 11,
+   "speaker": "agent",
+   "text": "Payments made online usually reflect within a day.",
+   "asr_confidence": 0.97,
+   "start_s": 90.48,
+   "end_s": 94.17
+  },
+  {
+   "index": 12,
+   "speaker": "customer",
+   "text": "Good to know.",
+   "asr_confidence": 0.89,
+   "start_s": 95.65,
+   "end_s": 97.03
+  },
+  {
+   "index": 13,
+   "speaker": "agent",
+   "text": "The app shows the exact amount under Loans, then Pay Overdue.",
+   "asr_confidence": 0.87,
+   "start_s": 98.42,
+   "end_s": 103.5
+  },
+  {
+   "index": 14,
+   "speaker": "customer",
+   "text": "Okay, I'll check there.",
+   "asr_confidence": 0.94,
+   "start_s": 104.53,
+   "end_s": 106.38
+  },
+  {
+   "index": 15,
+   "speaker": "agent",
+   "text": "Do you need the payment link sent again?",
+   "asr_confidence": 0.9,
+   "start_s": 107.52,
+   "end_s": 111.21
+  },
+  {
+   "index": 16,
+   "speaker": "customer",
+   "text": "No, I have it.",
+   "asr_confidence": 0.95,
+   "start_s": 112.02,
+   "end_s": 113.87
+  },
+  {
+   "index": 17,
+   "speaker": "agent",
+   "text": "Would you prefer to pay online or at a branch?",
+   "asr_confidence": 0.91,
+   "start_s": 114.28,
+   "end_s": 118.9
+  },
+  {
+   "index": 18,
+   "speaker": "customer",
+   "text": "Online is easier for me.",
+   "asr_confidence": 0.87,
+   "start_s": 119.88,
+   "end_s": 122.19
+  },
+  {
+   "index": 19,
+   "speaker": "agent",
+   "text": "The app shows the exact amount under Loans, then Pay Overdue.",
+   "asr_confidence": 0.9,
+   "start_s": 123.39,
+   "end_s": 128.47
+  },
+  {
+   "index": 20,
+   "speaker": "customer",
+   "text": "Okay, I'll check there.",
+   "asr_confidence": 0.91,
+   "start_s": 129.57,
+   "end_s": 131.42
+  },
+  {
+   "index": 21,
+   "speaker": "agent",
+   "text": "Payments made online usually reflect within a day.",
+   "asr_confidence": 0.88,
+   "start_s": 132.8,
+   "end_s": 136.49
+  },
+  {
+   "index": 22,
+   "speaker": "customer",
+   "text": "Good to know.",
+   "asr_confidence": 0.89,
+   "start_s": 137.11,
+   "end_s": 138.49
+  },
+  {
+   "index": 23,
+   "speaker": "agent",
+   "text": "Do you need the payment link sent again?",
+   "asr_confidence": 0.93,
+   "start_s": 139.83,
+   "end_s": 143.52
+  },
+  {
+   "index": 24,
+   "speaker": "customer",
+   "text": "No, I have it.",
+   "asr_confidence": 0.94,
+   "start_s": 144.51,
+   "end_s": 146.35
+  },
+  {
+   "index": 25,
+   "speaker": "agent",
+   "text": "Would you prefer to pay online or at a branch?",
+   "asr_confidence": 0.96,
+   "start_s": 147.05,
+   "end_s": 151.67
+  },
+  {
+   "index": 26,
+   "speaker": "customer",
+   "text": "Online is easier for me.",
+   "asr_confidence": 0.97,
+   "start_s": 153.0,
+   "end_s": 155.31
+  },
+  {
+   "index": 27,
+   "speaker": "agent",
+   "text": "Would you prefer to pay online or at a branch?",
+   "asr_confidence": 0.99,
+   "start_s": 156.42,
+   "end_s": 161.04
+  },
+  {
+   "index": 28,
+   "speaker": "customer",
+   "text": "Online is easier for me.",
+   "asr_confidence": 0.99,
+   "start_s": 161.8,
+   "end_s": 164.11
+  },
+  {
+   "index": 29,
+   "speaker": "agent",
+   "text": "Payments made online usually reflect within a day.",
+   "asr_confidence": 0.95,
+   "start_s": 165.2,
+   "end_s": 168.89
+  },
+  {
+   "index": 30,
+   "speaker": "customer",
+   "text": "Good to know.",
+   "asr_confidence": 0.95,
+   "start_s": 170.35,
+   "end_s": 171.73
+  },
+  {
+   "index": 31,
+   "speaker": "agent",
+   "text": "Do you need the payment link sent again?",
+   "asr_confidence": 0.97,
+   "start_s": 173.16,
+   "end_s": 176.85
+  },
+  {
+   "index": 32,
+   "speaker": "customer",
+   "text": "No, I have it.",
+   "asr_confidence": 0.85,
+   "start_s": 178.0,
+   "end_s": 179.84
+  },
+  {
+   "index": 33,
+   "speaker": "agent",
+   "text": "The app shows the exact amount under Loans, then Pay Overdue.",
+   "asr_confidence": 0.99,
+   "start_s": 180.9,
+   "end_s": 185.98
+  },
+  {
+   "index": 34,
+   "speaker": "customer",
+   "text": "Okay, I'll check there.",
+   "asr_confidence": 0.91,
+   "start_s": 187.4,
+   "end_s": 189.25
+  },
+  {
+   "index": 35,
+   "speaker": "agent",
+   "text": "I understand. By when will you be able to make the payment?",
+   "asr_confidence": 0.91,
+   "start_s": 196.44,
+   "end_s": 201.98
+  },
+  {
+   "index": 36,
+   "speaker": "customer",
+   "text": "Fine. I'll pay the full amount by Saturday.",
+   "asr_confidence": 0.94,
+   "start_s": 212.86,
+   "end_s": 216.55
+  },
+  {
+   "index": 37,
+   "speaker": "agent",
+   "text": "To confirm, you'll pay rupees six thousand nine hundred by Saturday. You'll get an SMS confirmation shortly.",
+   "asr_confidence": 0.95,
+   "start_s": 217.87,
+   "end_s": 225.72
+  },
+  {
+   "index": 38,
+   "speaker": "customer",
+   "text": "I see.",
+   "asr_confidence": 0.96,
+   "start_s": 226.68,
+   "end_s": 227.6
+  },
+  {
+   "index": 39,
+   "speaker": "agent",
+   "text": "You can pay at pay.meridianbank.example, in the Meridian Bank app under Loans, or at any branch. I'll also send a secure payment link by SMS.",
+   "asr_confidence": 0.94,
+   "start_s": 228.79,
+   "end_s": 240.32
+  },
+  {
+   "index": 40,
+   "speaker": "customer",
+   "text": "Why are you saying that?",
+   "asr_confidence": 0.87,
+   "start_s": 240.67,
+   "end_s": 242.98
+  },
+  {
+   "index": 41,
+   "speaker": "agent",
+   "text": "Thank you. For any questions, you can call us on 1800 555 0199. Have a good day.",
+   "asr_confidence": 0.98,
+   "start_s": 249.67,
+   "end_s": 257.52
+  },
+  {
+   "index": 42,
+   "speaker": "customer",
+   "text": "Okay, thanks.",
+   "asr_confidence": 0.95,
+   "start_s": 258.15,
+   "end_s": 259.07
+  }
+ ]
+}

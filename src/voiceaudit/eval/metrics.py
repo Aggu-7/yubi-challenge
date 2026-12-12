@@ -18,6 +18,33 @@ from voiceaudit.policy import Policy
 CRITICAL_RECALL_GATE = 0.98
 
 
+def wilson_interval(successes: int, n: int, z: float = 1.96) -> tuple[float | None, float | None]:
+    """95% Wilson score interval for a proportion; sane at small n and near 0 or 1."""
+    if n == 0:
+        return None, None
+    p = successes / n
+    d = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / d
+    half = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / d
+    return max(0.0, centre - half), min(1.0, centre + half)
+
+
+def _zero_miss_n(target: float) -> int:
+    n = 1
+    while wilson_interval(n, n)[0] < target:
+        n += 1
+    return n
+
+
+def misses_allowed_for(target: float, n: int, z: float = 1.96) -> int | None:
+    """Largest number of misses among n positives whose Wilson lower bound still clears target."""
+    for k in range(n + 1):
+        lo, _ = wilson_interval(n - k, n, z)
+        if lo is None or lo < target:
+            return k - 1 if k else None
+    return n
+
+
 @dataclass
 class Counts:
     tp: int = 0
@@ -87,18 +114,31 @@ class EvalResult:
     flags: dict[str, int] = field(default_factory=dict)
     n_calls: int = 0
 
+    @staticmethod
+    def _gate(critical: Counts) -> dict[str, Any]:
+        """Pass only if the 95% LOWER bound of critical recall clears the gate: a point estimate on
+        a few dozen violations cannot show 98%."""
+        n = critical.tp + critical.fn
+        lo, hi = wilson_interval(critical.tp, n)
+        return {
+            "required_recall": CRITICAL_RECALL_GATE,
+            "recall": critical.recall,
+            "critical_violations": n,
+            "missed": critical.fn,
+            "recall_ci95": [lo, hi],
+            "point_estimate_passed": critical.recall is not None and critical.recall >= CRITICAL_RECALL_GATE,
+            "passed": lo is not None and lo >= CRITICAL_RECALL_GATE,
+            "positives_needed_with_zero_misses": _zero_miss_n(CRITICAL_RECALL_GATE),
+            "note": "passed = Wilson 95% lower bound >= required recall; computed over critical rules this run checked",
+        }
+
     def to_dict(self) -> dict[str, Any]:
         critical = self.breakdowns["severity"].get("critical", Counts())
         return {
             "n_calls": self.n_calls,
             "n_pairs": len(self.pairs),
             "overall": self.overall.as_dict(),
-            "critical_release_gate": {
-                "required_recall": CRITICAL_RECALL_GATE,
-                "recall": critical.recall,
-                "passed": critical.recall is not None and critical.recall >= CRITICAL_RECALL_GATE,
-                "note": "computed over critical rules this run checked; see not_covered",
-            },
+            "critical_release_gate": self._gate(critical),
             "breakdowns": {dim: {k: c.as_dict() for k, c in sorted(groups.items())}
                            for dim, groups in self.breakdowns.items()},
             "evidence_turn_accuracy": self.evidence,
@@ -217,8 +257,12 @@ def format_table(result: EvalResult) -> str:
             lines.append(row(f"  {key}", c))
     gate = d["critical_release_gate"]
     lines.append("")
-    lines.append(f"Critical recall gate (>= {gate['required_recall']:.0%}): "
-                 f"recall={_fmt(gate['recall'])} -> {'PASS' if gate['passed'] else 'FAIL'}")
+    lo, hi = gate["recall_ci95"]
+    lines.append(f"Critical recall gate (>= {gate['required_recall']:.0%}, on the 95% lower bound): "
+                 f"recall={_fmt(gate['recall'])} [{_fmt(lo)}, {_fmt(hi)}] over {gate['critical_violations']} "
+                 f"critical violations, {gate['missed']} missed -> {'PASS' if gate['passed'] else 'FAIL'}"
+                 f"  (proving {gate['required_recall']:.0%} needs >= {gate['positives_needed_with_zero_misses']} "
+                 "critical violations with zero misses)")
     ev = d["evidence_turn_accuracy"]
     lines.append(f"Evidence turn accuracy: {ev['correct']}/{ev['scored']} ({_fmt(ev['accuracy'])})")
     sg = d["safety_gate"]

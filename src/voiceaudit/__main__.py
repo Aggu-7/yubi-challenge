@@ -25,6 +25,7 @@ from voiceaudit.policy import REPO_ROOT, load_calls, load_labels, load_policy
 SUITES = {
     "samples": ("data/samples", "policy/rules_v1.yaml", "12 hand-written calls"),
     "meridian_test": ("data/synthetic/test", "policy/rules_v1.yaml", "held-out synthetic test split"),
+    "meridian_hard": ("data/synthetic_hard/test", "policy/rules_v1.yaml", "held-out paraphrases of critical violations"),
     "northwind_v2": ("data/synthetic_v2/test", "policy/rules_v2_northwind.yaml", "second policy (generalisation)"),
 }
 

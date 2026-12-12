@@ -117,3 +117,34 @@ def test_profiles_reference_existing_rules():
         profile = load_profile(name)
         policy = load_policy(profile.policy_path)
         assert {r for rules in profile.violations.values() for r in rules} <= policy.rule_ids
+
+
+# --- held-out hard critical set ----------------------------------------------------------
+
+
+def test_hard_mode_uses_only_holdout_phrasings():
+    from voiceaudit.datagen.phrases import P
+    from voiceaudit.datagen.phrases_holdout import HOLDOUT_KINDS, HOLDOUT_P
+
+    _, accepted, _ = generate("meridian_v1", 30, seed=99, mode="hard_critical")
+    holdout = {t for en, hi in HOLDOUT_P.values() for t in en + hi}
+    planted = [pl for b in accepted for pl in b.plants]
+    assert planted and all(pl.kind in HOLDOUT_KINDS for pl in planted)
+    for b in accepted:
+        for pl in b.plants:
+            assert any(pl.marker.startswith(h.split("{")[0][:20]) for h in holdout), pl.marker
+    # the standard bank's phrasings for these keys never appear in hard calls
+    standard = {t for k in HOLDOUT_P for en, hi in [P[k]] for t in en + hi}
+    texts = {t["text"] for b in accepted for t in b.call["turns"]}
+    assert not any(s.split("{")[0] in t for s in standard for t in texts if len(s.split("{")[0]) > 25)
+
+
+def test_committed_hard_set_can_test_the_gate():
+    from voiceaudit.eval.metrics import _zero_miss_n
+
+    report = json.loads((REPO_ROOT / "data/synthetic_hard/generation_report.json").read_text(encoding="utf-8"))
+    assert report["mode"] == "hard_critical"
+    labels = load_labels(REPO_ROOT / "data/synthetic_hard/test/labels.json")
+    crit = load_policy().critical_rule_ids
+    n_crit = sum(v.rule_id in crit for lb in labels.values() for v in lb.violations)
+    assert n_crit >= _zero_miss_n(0.98)  # enough critical violations to show 98% at all

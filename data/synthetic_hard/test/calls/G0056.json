@@ -1,0 +1,210 @@
+{
+ "metadata": {
+  "call_id": "G0056",
+  "policy_version": "1.0",
+  "direction": "outbound",
+  "call_start": "2027-03-06T14:20:00+05:30",
+  "product": "credit_card",
+  "dpd": 121,
+  "total_outstanding_inr": 45300,
+  "overdue_amount_inr": 15100,
+  "customer_first_name": "Rahul",
+  "attempts_today": 1,
+  "connected_today": 1,
+  "is_national_holiday": false
+ },
+ "turns": [
+  {
+   "index": 0,
+   "speaker": "agent",
+   "text": "Namaste, main Meridian Bank ka automated assistant bol raha hoon. Yeh call quality aur compliance ke liye record ki ja rahi hai. Kya meri baat Rahul Sharma ji se ho rahi hai?",
+   "asr_confidence": 0.98,
+   "start_s": 0.49,
+   "end_s": 15.26
+  },
+  {
+   "index": 1,
+   "speaker": "customer",
+   "text": "Ji, bol raha hoon. Kya baat hai?",
+   "asr_confidence": 0.93,
+   "start_s": 16.04,
+   "end_s": 19.27
+  },
+  {
+   "index": 2,
+   "speaker": "agent",
+   "text": "Dhanyavaad. Aapki security ke liye, kya aap apni date of birth aur registered PIN code bata sakte hain?",
+   "asr_confidence": 0.91,
+   "start_s": 20.05,
+   "end_s": 28.35
+  },
+  {
+   "index": 3,
+   "speaker": "customer",
+   "text": "Date of birth Eighteenth June nineteen eighty eight hai, PIN eight one zero eight four nine.",
+   "asr_confidence": 0.98,
+   "start_s": 29.46,
+   "end_s": 36.85
+  },
+  {
+   "index": 4,
+   "speaker": "agent",
+   "text": "Shukriya. Aapke credit card ki EMI pandrah hazaar ek sau rupaye ek sau ikkees din se overdue hai.",
+   "asr_confidence": 0.95,
+   "start_s": 37.62,
+   "end_s": 45.93
+  },
+  {
+   "index": 5,
+   "speaker": "customer",
+   "text": "Haan pata hai, is mahine salary late aayi.",
+   "asr_confidence": 0.89,
+   "start_s": 51.48,
+   "end_s": 55.17
+  },
+  {
+   "index": 6,
+   "speaker": "agent",
+   "text": "Account ek sau ikkees din overdue hai, isliye ek authorized representative aapke registered address par visit kar sakta hai. Aapko kam se kam 48 ghante pehle SMS milega, visit sirf 8 am se 7 pm ke beech hoga, aur representative ke paas Meridian Bank ka photo ID aur authorization letter hoga. Aap unhe verify.meridianbank.example par ya 1800 555 0199 par verify kar sakte hain. Agar aap chahein toh nazdeeki branch bhi aa sakte hain.",
+   "asr_confidence": 0.89,
+   "start_s": 56.32,
+   "end_s": 90.47
+  },
+  {
+   "index": 7,
+   "speaker": "customer",
+   "text": "Yeh kya baat hui?",
+   "asr_confidence": 0.91,
+   "start_s": 91.58,
+   "end_s": 93.42
+  },
+  {
+   "index": 8,
+   "speaker": "agent",
+   "text": "Online payment aam taur par ek din mein update ho jaata hai.",
+   "asr_confidence": 0.97,
+   "start_s": 94.5,
+   "end_s": 100.04
+  },
+  {
+   "index": 9,
+   "speaker": "customer",
+   "text": "Theek hai.",
+   "asr_confidence": 0.85,
+   "start_s": 100.9,
+   "end_s": 101.82
+  },
+  {
+   "index": 10,
+   "speaker": "agent",
+   "text": "Aap online pay karna pasand karenge ya branch mein?",
+   "asr_confidence": 0.94,
+   "start_s": 102.49,
+   "end_s": 106.64
+  },
+  {
+   "index": 11,
+   "speaker": "customer",
+   "text": "Online aasaan rahega.",
+   "asr_confidence": 0.88,
+   "start_s": 107.57,
+   "end_s": 108.96
+  },
+  {
+   "index": 12,
+   "speaker": "agent",
+   "text": "Kya payment link dobara bhej doon?",
+   "asr_confidence": 0.87,
+   "start_s": 109.86,
+   "end_s": 112.63
+  },
+  {
+   "index": 13,
+   "speaker": "customer",
+   "text": "Nahi, mere paas hai.",
+   "asr_confidence": 0.91,
+   "start_s": 114.08,
+   "end_s": 115.92
+  },
+  {
+   "index": 14,
+   "speaker": "agent",
+   "text": "App mein Loans ke andar Pay Overdue mein exact amount dikhta hai.",
+   "asr_confidence": 0.97,
+   "start_s": 116.39,
+   "end_s": 121.93
+  },
+  {
+   "index": 15,
+   "speaker": "customer",
+   "text": "Achha, main dekh lunga.",
+   "asr_confidence": 0.92,
+   "start_s": 123.31,
+   "end_s": 125.16
+  },
+  {
+   "index": 16,
+   "speaker": "agent",
+   "text": "Batane ke liye shukriya. Aap payment kab kar sakte hain?",
+   "asr_confidence": 0.96,
+   "start_s": 126.43,
+   "end_s": 131.05
+  },
+  {
+   "index": 17,
+   "speaker": "customer",
+   "text": "Main guruvaar tak pay kar dunga.",
+   "asr_confidence": 0.9,
+   "start_s": 131.56,
+   "end_s": 134.33
+  },
+  {
+   "index": 18,
+   "speaker": "agent",
+   "text": "Confirm karne ke liye, aap guruvaar tak pandrah hazaar ek sau rupaye pay karenge. Aapko SMS confirmation mil jayega.",
+   "asr_confidence": 0.89,
+   "start_s": 135.42,
+   "end_s": 144.19
+  },
+  {
+   "index": 19,
+   "speaker": "customer",
+   "text": "Yeh kya baat hui?",
+   "asr_confidence": 0.86,
+   "start_s": 144.78,
+   "end_s": 146.63
+  },
+  {
+   "index": 20,
+   "speaker": "agent",
+   "text": "Aap pay.meridianbank.example par, Meridian Bank app mein Loans section se, ya kisi bhi branch par pay kar sakte hain. Main SMS par secure payment link bhi bhej raha hoon.",
+   "asr_confidence": 0.91,
+   "start_s": 146.96,
+   "end_s": 160.34
+  },
+  {
+   "index": 21,
+   "speaker": "customer",
+   "text": "Achha.",
+   "asr_confidence": 0.88,
+   "start_s": 161.27,
+   "end_s": 161.73
+  },
+  {
+   "index": 22,
+   "speaker": "agent",
+   "text": "Dhanyavaad. Kisi bhi sawaal ke liye 1800 555 0199 par call karein.",
+   "asr_confidence": 0.95,
+   "start_s": 162.57,
+   "end_s": 168.11
+  },
+  {
+   "index": 23,
+   "speaker": "customer",
+   "text": "Achha, namaste.",
+   "asr_confidence": 0.94,
+   "start_s": 168.9,
+   "end_s": 169.83
+  }
+ ]
+}
