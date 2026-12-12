@@ -111,7 +111,12 @@ python -m voiceaudit.queue run data/synthetic/test --workers 8     # queue only,
 python -m voiceaudit.queue worker --backend redis --name w1        # long-running consumer
 python -m voiceaudit.queue dlq --requeue --backend redis           # retry dead letters
 python -m voiceaudit.datagen --profile meridian_v1 --n 400 --seed 20261211 --out data/synthetic
+python -m voiceaudit.loadtest --n 100000 --workers 8 --backend redis  # 100k load test, a line every 100 calls
 ```
+
+The 100k load test (fake judge, so LLM time is excluded) ran at 82.6 calls/s with p99 167 ms and
+lost no calls; its report is in [docs/results/](docs/results/). It needs Redis on localhost
+(`docker run -d -p 6379:6379 redis:7-alpine`).
 
 ## Live models (optional)
 

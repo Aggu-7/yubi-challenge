@@ -1,0 +1,19 @@
+[
+  {
+    "suite": "samples",
+    "calls": 12,
+    "stored": 12,
+    "dead_lettered": 0,
+    "workers": 2,
+    "wall_s": 1010.31,
+    "calls_per_s": 0.0,
+    "dashboard": "out\\live\\samples\\dashboard.html",
+    "precision": 0.613,
+    "recall": 0.864,
+    "f2": 0.798,
+    "critical_recall": 0.941,
+    "critical_gate": "FAIL",
+    "latency_ms_p50": 62300.335000036284,
+    "latency_ms_p99": 472591.59860003274
+  }
+]
