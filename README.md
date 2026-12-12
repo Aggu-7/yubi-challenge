@@ -15,7 +15,7 @@ make run
 
 This builds the Docker image and runs the full pipeline on the bundled data. It needs no API keys and no
 internet at runtime: the default config uses a deterministic `fake` LLM provider, and the tokenizer is
-cached into the image at build time. It takes about 50 s to build and about 15 s to run.
+cached into the image at build time. It takes about 20–50 s to build and about 30 s to run (checked on a fresh clone).
 
 Without `make` (for example on Windows):
 
@@ -31,12 +31,13 @@ python -m venv .venv && .venv/bin/pip install -r requirements.lock && .venv/bin/
 .venv/bin/python -m voiceaudit run                 # Windows: .venv\Scripts\python
 ```
 
-The run audits three suites:
+The run audits four suites:
 
 | suite | data | policy | purpose |
 |---|---|---|---|
 | `samples` | 12 hand-written calls | Meridian v1 | readable examples, incl. hard negatives |
 | `meridian_test` | 200 synthetic calls, held out | Meridian v1 | the untouched evaluation split |
+| `meridian_hard` | 200 synthetic calls, held out | Meridian v1 | critical violations reworded away from the templates |
 | `northwind_v2` | 60 synthetic calls | Northwind v2 (12 rules) | generalisation to a policy the code was not built against |
 
 Each suite writes `out/<suite>/dashboard.html` (open it in a browser), `metrics.json`, `results.db`
@@ -55,11 +56,12 @@ calls (JSON) ──► queue: Redis Streams consumer group (or in-memory) ──
                   turns), OTP/CVV requests, banned phrases (EN + Hinglish), stated vs system amount,
                   link/UPI/phone allowlist, low ASR confidence
    3 router       token count picks the MINIMUM starting layer: ≤700 → L1, ≤1,500 → L2, else L3; >7,000 → chunk
-   4 LLM judges   one request per rule group (6 groups); strict JSON verdict + confidence + exact quote
+   4 LLM judges   6 rule groups packed into as few requests as fit the provider's cap; strict JSON verdict + confidence + quote
                   L1 Llama 3.1 8B (Ollama, local) · L2 gpt-oss-20b (Groq) · L3 gpt-oss-120b (Groq)
    5 verifier     the quote must exist in that turn of the transcript, else the verdict escalates
    6 escalation   undecided / score in 0.2–0.8 / disagrees with Layer 0 / critical below L3 → next layer;
-                  critical at L3 = 3-vote majority (Gemini tiebreaker); unresolved critical → held VIOLATED + human
+                  critical at L3 = 3 votes, one VIOLATED flags it; a critical flagged with a verified quote skips
+                  the vote and goes straight to a human; unresolved critical → held VIOLATED + human
             ▼
    SQLite results (idempotent upsert) ──► human review queue ──► dashboard
    failures ──► retried by reclaim, then dead-letter stream (never dropped)
@@ -96,7 +98,7 @@ data/synthetic/    400 generated calls: tune/ (for development) and test/ (held 
 data/synthetic_v2/ 60 calls under the Northwind policy
 scripts/token_analysis/   tokens-per-word measurements behind the routing cutoffs
 docs/ai_audit_log.md      every AI-tool mistake found during the build
-tests/             unit, edge-case and invariant tests (≈630)
+tests/             unit, edge-case and invariant tests (714)
 ```
 
 ## Other commands
@@ -127,12 +129,12 @@ lost no calls; its report is in [docs/results/](docs/results/). It needs Redis o
 **No GPU?** The graded run (`make run`, tests) never needs one: it uses the offline fake judge. With
 `config/live.yaml`, Layer 1 runs Llama 3.1 8B locally, and on a CPU that takes about 3 minutes per request
 (15–20 minutes per call). After the first request the run checks where Ollama loaded the model and prints a
-warning if it is on the CPU. Use `config/live_groq_l1.yaml` instead: Layer 1 on Groq `gpt-oss-20b`, Layers 2–3
+warning if it is on the CPU. Use `config/live_groq_l1_packed.yaml` instead: Layer 1 on Groq `gpt-oss-20b`, Layers 2–3
 on `gpt-oss-120b`, no local model needed. The live Ollama test only runs with `VOICEAUDIT_LIVE=1`.
 
 Every provider sits behind a rate limiter (rpm, tpm, rpd, tpd). The free-tier limits in `live.yaml` come
-from third-party reports and are **unverified**; check your console. The live config has not been run end
-to end in this repository: Ollama was not installed on the build machine.
+from third-party reports and are **unverified**; check your console. The Groq path (`live_groq_l1_packed.yaml`)
+was run live on the 12 samples: about 5.4k tokens and 34 s per call; results in [docs/results/](docs/results/).
 
 ## Reading the results honestly
 
