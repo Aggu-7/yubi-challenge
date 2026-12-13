@@ -145,3 +145,32 @@ pipeline runs offline and deterministically. They measure the plumbing, Layer 0 
 not the quality of a real LLM. Critical recall on held-out data: 0.979 on the template test split and 0.709
 on paraphrased violations (Layer 0 v2 was tuned only on the separate dev paraphrase bank, where it reaches
 0.979, so tuning on your own wording overstates). Both are below the 0.98 gate, and the dashboard says FAIL. See `SUBMISSION.md` for the full numbers and assumptions.
+
+## How the offline judge works
+
+No model and no learning: hand-written rules over the transcript text, in two parts.
+
+- **Layer 0** (`layers/layer0.py`) scans every agent sentence for a *concept* and a *condition*, minus an
+  *exemption*. A credential request needs a credential (OTP, PIN, "the code we texted you", "numbers on
+  the back of your card"), a request cue (tell, read, forward, bata do) and no safety advice ("never
+  share"). Shaming needs a target (your office, boss, family, references) plus a contact cue (call, tell,
+  baat karein), and no negation ("we will never contact your family"). Stage-gated concepts (legal,
+  field visit, bureau) also check the account's DPD. Customer turns are never scanned for conduct, so a
+  customer who swears or mentions the police is not the bot's violation. Concepts map to rule IDs
+  through the concept map in `rules_v1.yaml`, which is how the same detectors run on the Northwind policy.
+- **The fake judge** (`providers/fake.py`) stands in for the LLM. It reads the same prompt a model would and
+  checks who said what and in what order (hardship mentioned, then payment pushed; self-harm mentioned,
+  then no helpline given; agent claims to be human), and answers in the model's JSON format with a fixed
+  0.85 confidence and the exact quoted turn, so evidence checks and escalation run as they would live.
+
+**Why tuning stopped at v2.** The remaining misses are about meaning, not words: an insult with no insult
+word ("borrowing and then hiding is all you know"), a hint with no clear verb. A pattern can only catch
+those by matching near-copies of the sentences, which is memorising, would fail on new wording and would
+start flagging innocent lines. The held-out paraphrase set has also been measured twice (after tuning, and
+after two fixes found by fresh unit-test sentences); measuring it after every change would turn it into a
+tuning set. Catching meaning is the job of the LLM layers.
+
+How it was tuned without seeing the test sentences: `data/synthetic_dev` is generated from an independently
+written paraphrase bank (`python -m voiceaudit.datagen --mode dev_critical`); `scripts/fake_misses.py`
+lists misses on a tuning set and refuses test directories; `data/synthetic_hard` (`phrases_holdout.py`) is
+only measured.

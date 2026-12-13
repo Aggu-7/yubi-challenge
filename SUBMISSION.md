@@ -14,10 +14,10 @@ Audit every call of an autonomous collections voice bot (100k/day) against a 45-
 4. Quotes are verified; uncertain, disagreeing or critical verdicts escalate.
 5. Results feed a review queue and dashboard.
 
-Code where checkable, LLMs for judgement; rule-based routing (no training labels).
+Code where checkable, LLMs for judgement; rule-based routing.
 
 ## 3. User Interface Design
-HTML dashboard. **A. Bot behaviour** (no labels): violations per 1k by rule, safety-gate FAIL rate, layer split, review queue. **B. Checker quality** (labels): P/R/F2 breakdowns, release gate with CI, reliability and PR curves.
+Dashboard. **A. Bot behaviour** (no labels): violations per 1k by rule, safety-gate FAIL rate, layer split, review queue. **B. Checker quality** (labels): P/R/F2 breakdowns, release gate with CI, reliability and PR curves.
 
 ## 4. System Architecture & Technical Approach
 - **Score:** s∈[0,1]: <0.2 clean, >0.8 violated, between escalates.
@@ -25,8 +25,8 @@ HTML dashboard. **A. Bot behaviour** (no labels): violations per 1k by rule, saf
 - **Recall-first:** one VIOLATED vote in three flags a critical rule; critical rules not confidently clean at L3 go to a human; live, LLM "clean" on critical rules below L3 escalates.
 - **Routing:** cutoffs from NoLiMa reliable-context results (8B ≈ 1K tokens; 70B/GPT-4o as gpt-oss stand-ins): ≤700 → L1, ≤1,500 → L2, else L3, chunk above 7,000 (minimum layer).
 - **Packing:** rule groups share requests up to each provider's per-request cap; verified critical flags go straight to a human.
-- **Layer 0:** policy-independent detectors mapped to rule IDs; English/Hindi number parsing.
-- **Rate limits:** token buckets; unretryable 429s fail fast to review.
+- **Layer 0:** concept + condition − exemption regexes (EN/Hinglish) mapped to rule IDs.
+- **Rate limits:** token buckets; unretryable 429s fail fast.
 
 ## 5. Invariants, Concurrency & Edge Conditions
 762 tests:
@@ -46,7 +46,7 @@ Synthetic template data (assumed call mix, 130 wpm, 40% Hinglish); tuned on `tun
 | Hand-written samples, 12 (live Groq, before) | 0.613 | 0.864 | 0.798 | 0.941 [0.73, 0.99] |
 | Same, packed + PIN fix | 0.833 | 0.909 | 0.893 | 1.000 [0.82, 1.00] |
 
-- **Rewording:** paraphrase recall 31% → 71% via Layer 0 v2, tuned only on a separate dev bank (98% there: own wording overstates). All rows FAIL the gate.
+- **Rewording:** paraphrase recall 31% → 71% via Layer 0 v2, tuned only on a separate dev bank (98% there: own wording overstates); remaining misses need meaning. All rows FAIL the gate.
 - **Live:** packing cut tokens per call 12.9k → 5.4k and latency 62 → 34 s (p99 473 → 64 s); no false FAILs. The precision gain is mostly a "PIN code" wording fix made between runs.
 - **Live paraphrases:** 120b caught 6/6 criticals on 5 hard calls; 20b confidently cleared 5/8 (veiled threats); its own 3 votes still missed them, so critical rules escalate to 120b.
 - **Load test:** 100,000 calls, 8 workers: 82.6 calls/s (71×), p99 167 ms; 0 lost, 0 dead-lettered (fake judge).
